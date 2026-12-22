@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Odoo invoices by state or ZIP: a related field instead of SQL</title>
+<meta name="description" content="Invoice Analysis in Odoo 18, 19 and 20 has the customer country but not the state or ZIP. A small module with two related fields adds them, and why store=True breaks it.">
+<link rel="canonical" href="https://geoteamjulius.github.io/odoo-invoices-by-state/">
+<style>body{font:18px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:720px;margin:0 auto;padding:48px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em}h2{font-size:23px;line-height:1.3;margin:40px 0 8px}p,ul,ol{margin:0 0 14px}li{margin-bottom:6px}a{color:#1557a8}img{max-width:100%;height:auto;border:1px solid #d5d9de;border-radius:6px;margin:6px 0}figure{margin:0 0 18px}figcaption,.small{font-size:14px;color:#59636e}.small{margin-top:48px}pre{font:14px/1.5 ui-monospace,Consolas,monospace;background:#f3f5f7;border-radius:6px;padding:12px 14px;overflow-x:auto;margin:0 0 14px}code{font-size:.9em}</style>
+</head>
+<body>
+<h1>Group Odoo invoices by state or ZIP</h1>
+<p>Invoice Analysis in Odoo 18, 19 and 20 can group invoices by customer country, but not by state or ZIP code. Many answers tell you to rewrite the SQL behind the report. In these versions you don't have to: a related field is enough, as long as you don't store it.</p>
+
+<h2>The mistake: store=True</h2>
+<p><code>account.invoice.report</code> is a database view, not a table. If you add a field with <code>store=True</code>, the module installs without an error, but grouping by the field fails, because Odoo looks for a column that the view does not have:</p>
+<pre>column account_invoice_report.partner_zip does not exist</pre>
+<p>Without <code>store=True</code>, Odoo joins the customer table when you group by the field.</p>
+
+<h2>The module</h2>
+<p><code>models/account_invoice_report.py</code></p>
+<pre>from odoo import fields, models
+
+
+class AccountInvoiceReport(models.Model):
+    _inherit = "account.invoice.report"
+
+    state_id = fields.Many2one(
+        "res.country.state",
+        string="Customer State",
+        related="commercial_partner_id.state_id",
+    )
+    partner_zip = fields.Char(string="ZIP", related="partner_id.zip")</pre>
+<p><code>views/account_invoice_report_views.xml</code></p>
+<pre>&lt;odoo&gt;
+    &lt;record id="view_invoice_report_search_address" model="ir.ui.view"&gt;
+        &lt;field name="name"&gt;account.invoice.report.search.address&lt;/field&gt;
+        &lt;field name="model"&gt;account.invoice.report&lt;/field&gt;
+        &lt;field name="inherit_id" ref="account.view_account_invoice_report_search"/&gt;
+        &lt;field name="arch" type="xml"&gt;
+            &lt;filter name="partner_id" position="after"&gt;
+                &lt;filter string="Customer State" name="group_state" context="{'group_by': 'state_id'}"/&gt;
+                &lt;filter string="ZIP" name="group_zip" context="{'group_by': 'partner_zip'}"/&gt;
+            &lt;/filter&gt;
+        &lt;/field&gt;
+    &lt;/record&gt;
+&lt;/odoo&gt;</pre>
+<p><code>__manifest__.py</code></p>
+<pre>{
+    "name": "Invoice Analysis by State and ZIP",
+    "version": "1.0",
+    "license": "LGPL-3",
+    "depends": ["account"],
+    "data": ["views/account_invoice_report_views.xml"],
+}</pre>
+<p>Leave the version as <code>1.0</code> or start it with your own Odoo version. With <code>19.0.1.0.0</code>, Odoo 18 and 20 skip the module and only leave a warning in the log.</p>
+<p>Import the model in the two <code>__init__.py</code> files as usual, install the module, and open <b>Reporting → Invoice Analysis</b>. Both fields are now under <b>Group By</b>, also in the pivot view.</p>
+
+<h2>Which address to use</h2>
+<p>An invoice can be addressed to a contact person whose address differs from the company's. <code>commercial_partner_id</code> is the company, <code>partner_id</code> is the contact on the invoice. The report takes the country from the partner on the invoice line, which Odoo fills with the company, so use <code>commercial_partner_id</code> for the state if country and state should agree. The example takes the state from the company and the ZIP from the contact, to show both. If you group by both together, use the same one for both.</p>
+
+<h2>What to watch for</h2>
+<ul>
+<li>The report shows today's address. If a customer moves, old invoices move with them.</li>
+<li>Vendor bills are in the same report with the opposite sign. Keep the <b>Customers</b> filter on.</li>
+<li>In Odoo 20, <code>price_subtotal</code> is kept in each company's own currency and summed with <code>sum_currency</code>. The pivot does this for you. In your own <code>formatted_read_group</code> calls, ask for <code>price_subtotal:sum_currency</code>.</li>
+</ul>
+
+<h2>Tested</h2>
+<p>We installed this module in Odoo Community 18.0, 19.0 and 20.0 and compared the totals per state and per ZIP with the invoice lines in the database. They matched. We have not tested older versions, Enterprise or Odoo.sh.</p>
+
+<p>For sales orders you don't need a module at all: see <a href="/odoo-sales-by-state/">how to see sales by state in Odoo</a>.</p>
+<p class="small">Written with the help of AI by <a href="/">MB Geoteam</a>. We also sell <a href="https://apps.odoo.com/apps/modules/19.0/sales_region_map">Sales Region Map</a>, a paid Odoo module that shows sales on a map. Questions: <a href="mailto:mb-geoteam-support@googlegroups.com">mb-geoteam-support@googlegroups.com</a>. MB Geoteam is not affiliated with Odoo S.A.</p>
+</body>
+</html>
