@@ -1,0 +1,150 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DIV = ["#c22f30", "#ec8a8a", "#d2d2d2", "#84b9f3", "#1b64be"], NONE = "#f4f4f4", NEW = "#8a63b8";
+const SEQ = { 1: ["#338ced"], 2: ["#84b9f3", "#1b64be"], 3: ["#9dc8f7", "#338ced", "#0f4a96"], 4: ["#cce3fd", "#84b9f3", "#257de0", "#0f4a96"], 5: ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"] };
+
+/* Made-up orders. The generator has a fixed seed, so every visitor sees the same numbers. */
+let seed = 20261223;
+const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+const PRODUCTS = [["Office chair", 189], ["Standing desk", 540], ["Desk lamp", 45], ["Filing cabinet", 260]];
+const WEIGHTS = {
+    us: "CA39 TX30 FL22 NY20 PA13 IL12 OH12 GA11 NC11 MI10 NJ9 VA9 WA8 AZ7 TN7 MA7 IN7 MO6 MD6 WI6 CO6 MN6 SC5 AL5 LA5 KY4 OR4 OK4 CT4 UT3 IA3 NV3 AR3 KS3 MS3 NM2 NE2 ID2 WV2 HI1 NH1 ME1 MT1 RI1 DE1",
+    ca: "ON16 QC9 BC6 AB5 MB2 SK2 NS1 NB1 NL1",
+    de: "NW18 BY13 BW11 NI8 HE6 SN4 RP4 BE4 SH3 BB3 ST2 TH2 HH2 MV2 SL1",
+};
+const ORDERS = [];
+const pick = (list) => { let x = rnd() * list.reduce((a, b) => a + b[1], 0); for (const e of list) { if ((x -= e[1]) < 0) { return e[0]; } } return list[0][0]; };
+const trend = {};
+const add = (country, n) => {
+    const list = (WEIGHTS[country] || "").split(" ").filter(Boolean).map((s) => [s.slice(0, 2), +s.slice(2)]);
+    for (let i = 0; i < n; i++) {
+        const state = list.length ? pick(list) : "", key = country + state;
+        trend[key] ??= 0.3 + rnd() * 0.36; // share of the orders that fall in the earlier year
+        const year = rnd() < trend[key] ? 2025 : 2026, p = PRODUCTS[Math.floor(rnd() * PRODUCTS.length)];
+        const qty = 1 + Math.floor(rnd() * 8), day = new Date(Date.UTC(year, 0, 1 + Math.floor(rnd() * 334)));
+        ORDERS.push({ country, state, year, day: day.toISOString().slice(0, 10), product: p[0], qty, net: qty * p[1], gross: Math.round(qty * p[1] * 108) / 100, orders: 1 });
+    }
+};
+add("us", 1500); add("ca", 220); add("de", 260);
+for (const [c, n] of [["mx", 60], ["gb", 90], ["fr", 70], ["es", 45], ["it", 50], ["nl", 40], ["au", 55], ["br", 38], ["jp", 30], ["in", 28], ["za", 14], ["se", 20], ["pl", 24]]) { add(c, n); }
+ORDERS.sort((a, b) => (a.day < b.day ? 1 : -1)).forEach((o, i) => { o.name = "S" + String(ORDERS.length - i).padStart(5, "0"); });
+
+const MEASURE = { net: 1, gross: 1, orders: 0, qty: 0 };
+const fmt = (v, short) => {
+    const m = $("measure").value;
+    if (!MEASURE[m]) { return v.toLocaleString("en-US"); }
+    return short && v >= 1000 ? "$" + Math.round(v / 1000).toLocaleString("en-US") + "k" : v.toLocaleString("en-US", { style: "currency", currency: "USD" });
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function decode(m) {
+    if (m.h > 900) { // tall countries are drawn smaller in the same frame
+        const k = 900 / m.h;
+        m.s = m.s.map((v) => v * k);
+        m.t = [m.t[0] * k + (m.w * (1 - k)) / 2, m.t[1] * k];
+        m.h = 900;
+    }
+    const arcs = m.arcs.map((a) => { let x = 0, y = 0; return a.map((d) => { x += d[0]; y += d[1]; return [Math.round((x * m.s[0] + m.t[0]) * 10) / 10, Math.round((y * m.s[1] + m.t[1]) * 10) / 10]; }); });
+    for (const r of m.f) {
+        let best = -1;
+        r.d = "";
+        for (const poly of r.p) {
+            poly.forEach((ring, ri) => {
+                let pts = [];
+                for (const i of ring) { const a = i < 0 ? arcs[~i].slice().reverse() : arcs[i]; pts = pts.concat(pts.length ? a.slice(1) : a); }
+                r.d += "M" + pts.join("L") + "Z";
+                if (ri) { return; }
+                let A = 0, cx = 0, cy = 0;
+                for (let i = 0; i < pts.length - 1; i++) { const q = pts[i][0] * pts[i + 1][1] - pts[i + 1][0] * pts[i][1]; A += q; cx += (pts[i][0] + pts[i + 1][0]) * q; cy += (pts[i][1] + pts[i + 1][1]) * q; }
+                if (A && Math.abs(A) > best) { best = Math.abs(A); const xs = pts.map((p) => p[0]); r.c = [cx / (3 * A), cy / (3 * A)]; r.box = [Math.max(...xs) - Math.min(...xs), best / 2]; }
+            });
+        }
+    }
+    m.by = Object.fromEntries(m.f.map((r) => [r.i, r]));
+    return m;
+}
+const cache = {};
+const load = (key) => (cache[key] ||= fetch(key + ".json").then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(decode).catch((e) => { delete cache[key]; throw e; }));
+
+function change(v, p) {
+    if (!p) { return { col: v ? NEW : NONE, text: v ? "new" : "" }; }
+    const c = (v - p) / p, n = Math.round(Math.abs(c) * 100);
+    return { col: DIV[c < -0.2 ? 0 : c < -0.05 ? 1 : c <= 0.05 ? 2 : c <= 0.2 ? 3 : 4], text: (n ? (c > 0 ? "+" : "\u2212") : "") + n + "%" };
+}
+const dark = (hex) => { const c = [1, 3, 5].map((i) => { const x = parseInt(hex.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.3; };
+
+let view = null;
+const idOf = (m, o) => (m.key === "world" ? o.country.toUpperCase() : o.country === m.key ? (m.by[o.state] ? o.state : m.key.toUpperCase() + "-" + o.state) : null);
+
+async function draw() {
+    const key = $("map").value;
+    let m;
+    try { m = await load(key); } catch { $("side").textContent = "The map could not be loaded. Reload the page to try again."; return; }
+    if ($("map").value !== key) { return; }
+    const k = $("measure").value, year = $("compare").checked, product = $("product").value, out = {}, left = {};
+    let total = 0, shown = 0, past = 0;
+    for (const o of ORDERS) {
+        if (product && o.product !== product) { continue; }
+        const now = o.year === 2026, id = idOf(m, o), hit = id && m.by[id];
+        if (now) { total += o[k]; }
+        if (!hit) { if (now) { left[o.country] = (left[o.country] || 0) + o[k]; } continue; }
+        const e = (out[id] ||= { v: 0, p: 0, rows: [] });
+        if (now) { e.v += o[k]; shown += o[k]; e.rows.push(o); } else { e.p += o[k]; past += o[k]; }
+    }
+    if (!year) { for (const id in out) { if (!out[id].v) { delete out[id]; } } }
+    const ids = Object.keys(out), legend = [];
+    if (year) {
+        for (const id of ids) { Object.assign(out[id], change(out[id].v, out[id].p)); }
+        ["Down over 20%", "Down 5 to 20%", "Within 5%", "Up 5 to 20%", "Up over 20%"].forEach((t, i) => legend.push([DIV[i], t]));
+        legend.push([NEW, "New"]);
+    } else {
+        const v = ids.map((id) => out[id].v).sort((a, b) => a - b), n = Math.min(5, new Set(v).size);
+        let b = [];
+        for (let i = 1; i < n; i++) { b.push(v[Math.floor((v.length * i) / n)]); }
+        b = b.filter((x, i) => x > v[0] && (!i || x > b[i - 1]));
+        const col = SEQ[b.length + 1];
+        for (const id of ids) { let i = 0; while (i < b.length && out[id].v >= b[i]) { i++; } out[id].col = col[i]; out[id].text = ""; }
+        col.forEach((c, i) => legend.push([c, !b.length ? fmt(v[0] || 0, true) : !i ? "Under " + fmt(b[0], true) : i === b.length ? fmt(b[i - 1], true) + " or more" : fmt(b[i - 1], true) + " to " + fmt(b[i], true)]));
+    }
+    if (m.f.length > ids.length) { legend.push([NONE, "No sales"]); }
+    view = { m, out, year };
+    const step = Math.min(155, 925 / legend.length);
+    const paths = m.f.slice().sort((a, b) => !!out[a.i] - !!out[b.i]).map((r) => { const o = out[r.i]; return `<path d="${r.d}" data-r="${esc(r.i)}" fill="${o ? o.col : NONE}" stroke="${o ? "#ffffff" : "#c4c4c4"}"${o ? ' class="hit"' : ""}/>`; }).join("");
+    const texts = !$("labels").checked ? "" : m.f.filter((r) => out[r.i] && r.c).map((r) => {
+        const o = out[r.i], l = [m.key === "us" ? r.i : r.n, year ? o.text : fmt(o.v, true)], w = Math.max(...l.map((s) => s.length)) * 6.6;
+        return r.box[0] > w && r.box[1] > w * 26 ? `<text fill="${dark(o.col) ? "#fff" : "#191919"}"><tspan x="${r.c[0]}" y="${r.c[1] - 2}">${esc(l[0])}</tspan><tspan x="${r.c[0]}" y="${r.c[1] + 11}">${esc(l[1])}</tspan></text>` : "";
+    }).join("");
+    const leg = legend.map(([c, t], i) => `<rect x="${10 + i * step}" y="${m.h + 12}" width="14" height="14" rx="3" fill="${c}" stroke="#bdbdbd"/><text x="${30 + i * step}" y="${m.h + 23.5}">${esc(t)}</text>`).join("");
+    $("stage").querySelector("svg")?.remove();
+    $("stage").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${m.w} ${m.h + 34}" role="img" aria-label="${esc(m.title)}" font-family="Arial, sans-serif"><g stroke-width="0.8" stroke-linejoin="round">${paths}</g><g font-size="11" text-anchor="middle" pointer-events="none">${texts}</g><g font-size="12" fill="#191919">${leg}</g></svg>`);
+    const top = ids.sort((a, b) => out[b].v - out[a].v).map((id) => `<tr><td><button class="r" data-r="${esc(id)}">${esc(m.by[id].n)}</button></td><td class="n">${fmt(out[id].v)}</td>${year ? `<td class="n muted">${out[id].text}</td>` : ""}</tr>`).join("");
+    const names = new Intl.DisplayNames(["en"], { type: "region" });
+    const rest = Object.entries(left).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<tr><td>Other country: ${esc(names.of(c.toUpperCase()))}</td><td class="n">${fmt(v)}</td></tr>`).join("");
+    $("side").innerHTML = `<b>${fmt(shown)}</b> on the map<div class="muted">of ${fmt(total)} in 2026</div>${year ? `<div class="muted">A year earlier on the map: ${fmt(past)} (${change(shown, past).text})</div>` : ""}<table>${top}</table>${rest ? `<p style="margin:16px 0 0"><b>Not on the map</b></p><table>${rest}</table>` : ""}`;
+    $("lines").hidden = true;
+    $("tip").hidden = true;
+}
+
+function openRegion(id) {
+    const o = view && view.out[id];
+    if (!o) { return; }
+    const rows = o.rows, max = 12;
+    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th><th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td><td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${r.net.toLocaleString("en-US", { style: "currency", currency: "USD" })}</td></tr>`).join("")}</table>`;
+    $("lines").hidden = false;
+    $("lines").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+PRODUCTS.forEach(([n]) => $("product").add(new Option("Product: " + n, n)));
+for (const id of ["map", "measure", "product", "labels", "compare"]) { $(id).addEventListener("change", draw); }
+document.addEventListener("click", (ev) => { const id = ev.target.getAttribute?.("data-r"); if (id) { openRegion(id); } });
+$("stage").addEventListener("mousemove", (ev) => {
+    const id = ev.target.getAttribute("data-r"), tip = $("tip");
+    if (!id || !view) { tip.hidden = true; return; }
+    const o = view.out[id], box = $("stage").getBoundingClientRect();
+    tip.innerHTML = `<b>${esc(view.m.by[id].n)}</b><br>${o ? fmt(o.v) : "No sales"}${o && view.year ? `<br>A year earlier: ${fmt(o.p)} (${o.text})` : ""}`;
+    tip.hidden = false;
+    tip.style.left = Math.min(ev.clientX - box.left + 12, box.width - tip.offsetWidth - 4) + "px";
+    tip.style.top = ev.clientY - box.top + 12 + "px";
+});
+$("stage").addEventListener("mouseleave", () => { $("tip").hidden = true; });
+draw();

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Region Map for Odoo: live demo with sample data</title>
+<meta name="description" content="Try the sales map for Odoo in your browser. Switch between US states, Canada, Germany and the world, compare with a year earlier, and click a state to see its orders. Sample data, no sign-up.">
+<link rel="canonical" href="https://geoteamjulius.github.io/sales-region-map-demo/">
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;margin:0}
+main{max-width:1180px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px}
+h2{font-size:21px;margin:36px 0 6px}
+p{margin:0 0 12px;max-width:760px}
+a{color:#1557a8}
+.demo{display:flex;border:1px solid #d5d9de;border-radius:8px;overflow:hidden;margin:20px 0 8px}
+.left{flex:1;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid #e3e6ea;font-size:15px}
+.bar label{display:flex;gap:6px;align-items:center}
+select,button{font:inherit;padding:5px 8px;border:1px solid #b9bfc6;border-radius:5px;background:#fff;color:inherit}
+button{cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;margin:0}
+:focus-visible{outline:2px solid #1557a8;outline-offset:2px}
+.stage{position:relative;padding:8px}
+svg{display:block;width:100%;height:auto}
+path.hit{cursor:pointer}
+path.hit:hover{stroke:#1d2126;stroke-width:1.6}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:5px 8px;font-size:13px;white-space:nowrap}
+.side{width:310px;border-left:1px solid #e3e6ea;padding:14px;font-size:15px;max-height:640px;overflow-y:auto}
+.muted{color:#59636e}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+td,th{padding:4px 0;border-bottom:1px solid #eceff2;text-align:left;font-weight:400}
+th{color:#59636e;font-size:14px}
+.n{text-align:right;font-variant-numeric:tabular-nums;padding-left:10px;white-space:nowrap}
+.side button.r{border:0;padding:0;text-align:left;background:none;color:#1557a8}
+#lines{border:1px solid #d5d9de;border-radius:8px;padding:14px;margin-top:12px;overflow-x:auto}
+#lines h2{margin:0}
+#lines td,#lines th{padding-right:14px}
+.buy a{display:inline-block;margin-right:16px;font-weight:600}
+.small{font-size:14px;color:#59636e;margin-top:40px}
+@media(max-width:820px){.demo{flex-direction:column}.side{width:100%;border-left:0;border-top:1px solid #e3e6ea;max-height:none}main{padding:24px 14px 40px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Sales Region Map for Odoo: try it here</h1>
+<p>This is a browser copy of the map from our Odoo module, filled with <b>made-up orders</b>. Change the map, tick the year-earlier box, or click a colored region to see the orders behind it.</p>
+
+<div class="demo">
+<div class="left">
+<div class="bar">
+<select id="map" aria-label="Map"><option value="us">United States</option><option value="ca">Canada</option><option value="de">Germany</option><option value="world">World</option></select>
+<select id="measure" aria-label="Measure"><option value="net">Untaxed Total</option><option value="gross">Total</option><option value="orders">Orders</option><option value="qty">Quantity Ordered</option></select>
+<select id="product" aria-label="Filter by product"><option value="">Filter: all products</option></select>
+<label><input type="checkbox" id="labels" checked> Labels</label>
+<label><input type="checkbox" id="compare"> Change from a year earlier</label>
+</div>
+<div class="stage" id="stage"><div class="tip" id="tip" hidden></div></div>
+</div>
+<div class="side" id="side" aria-live="polite"></div>
+</div>
+<div id="lines" hidden></div>
+
+<h2>What the module adds to this</h2>
+<p>In Odoo the map reads your own orders and follows the normal search bar: filters, date ranges and saved favorites. A click opens the real sales or invoice lines. There is a second map for invoices and vendor bills, a PNG download, and 49 maps in total. The product filter above only stands in for the Odoo search bar.</p>
+<p>The module runs inside your Odoo and sends nothing to outside services. It is tested on Odoo Community, not yet on Enterprise or Odoo.sh.</p>
+<p class="buy">69 EUR on the Odoo Apps Store:<br>
+<a href="https://apps.odoo.com/apps/modules/18.0/sales_region_map">Odoo 18</a><a href="https://apps.odoo.com/apps/modules/19.0/sales_region_map">Odoo 19</a><a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Odoo 20</a></p>
+<p>Need only a table? <a href="/odoo-sales-by-state/">Odoo can group sales by state without any add-on</a>.</p>
+<p class="small">Made with the help of AI by <a href="/">MB Geoteam</a>, the maker of Sales Region Map. Questions: <a href="mailto:mb-geoteam-support@googlegroups.com">mb-geoteam-support@googlegroups.com</a>. Boundaries: US Census Bureau and Natural Earth, simplified for display. MB Geoteam is not affiliated with Odoo S.A.</p>
+</main>
+<script src="demo.js"></script>
+</body>
+</html>
