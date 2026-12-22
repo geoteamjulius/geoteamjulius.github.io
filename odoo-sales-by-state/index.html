@@ -28,14 +28,18 @@
 <p>Those customers have no state on their contact. The report reads the state from the customer of the order, not from the delivery address. Open <b>Contacts</b>, fill in the state, and past orders move to the right row too, because the report looks the state up each time.</p>
 <p>If a country has no states to choose from, an administrator can add them under <b>Contacts → Configuration → Fed. States</b>. Odoo 18, for example, comes without states for Austria, Poland and Nigeria.</p>
 
+<h2>Invoices by state</h2>
+<p>Invoice Analysis has the customer country but no state in Odoo 18, 19 and 20, so the steps above do not work there. A developer can add it with a small module: one related field on <code>account.invoice.report</code>, <code>state_id = fields.Many2one("res.country.state", related="commercial_partner_id.state_id")</code>, without <code>store=True</code>. After that you can group invoices by state. We tested this field in Odoo Community 18, 19 and 20: the totals per state matched the journal entries.</p>
+
 <h2>The same numbers on a map</h2>
-<p>There are two ways to turn the table into a map.</p>
+<p>There are three ways to see it on a map.</p>
 <ul>
-<li><b>Free:</b> download the xlsx file and make a filled map in Excel, or paste the two columns into Google Sheets and insert a geo chart. You repeat this each time the numbers change.</li>
+<li><b>Free, countries only:</b> in Odoo 19 and 20 the standard Sales dashboard (the <b>Dashboards</b> app) has a world map of sales by country. It does not go down to states, and the Odoo 18 dashboard has no map.</li>
+<li><b>Free, by hand:</b> download the xlsx file and make a filled map in Excel, or paste the two columns into Google Sheets and insert a geo chart. You repeat this each time the numbers change.</li>
 <li><b>Inside Odoo:</b> our module <b>Sales Region Map</b> adds a map to the Sales reports. It uses the same data and filters as Sales Analysis, and a click on a state opens its sales. It can also color each state by the change from a year earlier. It costs 69 EUR on the Odoo Apps Store: <a href="https://apps.odoo.com/apps/modules/18.0/sales_region_map">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/sales_region_map">Odoo 19</a>, <a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Odoo 20</a>. We have tested it on Odoo Community, not yet on Enterprise or Odoo.sh.</li>
 </ul>
 <figure><img src="map.png" alt="US map in Odoo colored by untaxed sales per state, with a ranked list of states beside it"><figcaption>Sales Region Map with test data.</figcaption></figure>
 
-<p class="small">Written with the help of AI by <a href="/">MB Geoteam</a>, the maker of Sales Region Map. We ran steps 1 to 4 in Odoo Community 18, 19 and 20 on 22 December 2026. Questions: <a href="mailto:mb-geoteam-support@googlegroups.com">mb-geoteam-support@googlegroups.com</a>. MB Geoteam is not affiliated with Odoo S.A.</p>
+<p class="small">Written with the help of AI by <a href="/">MB Geoteam</a>, the maker of Sales Region Map. We ran steps 1 to 4 in Odoo Community 18, 19 and 20 on 22 December 2026 and added the invoice part on 23 December. Questions: <a href="mailto:mb-geoteam-support@googlegroups.com">mb-geoteam-support@googlegroups.com</a>. MB Geoteam is not affiliated with Odoo S.A.</p>
 </body>
 </html>
