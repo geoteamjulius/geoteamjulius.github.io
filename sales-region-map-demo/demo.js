@@ -29,6 +29,20 @@ add("us", 1500); add("ca", 220); add("de", 260);
 for (const [c, n] of [["mx", 60], ["gb", 90], ["fr", 70], ["es", 45], ["it", 50], ["nl", 40], ["au", 55], ["br", 38], ["jp", 30], ["in", 28], ["za", 14], ["se", 20], ["pl", 24]]) { add(c, n); }
 ORDERS.sort((a, b) => (a.day < b.day ? 1 : -1)).forEach((o, i) => { o.name = "S" + String(ORDERS.length - i).padStart(5, "0"); });
 
+/* Every US order also gets a made-up ZIP code in its state, once the ZIP map is opened. A generator of its own keeps the other numbers as they were. */
+let zipSeed = 20261224;
+const zipRnd = () => { zipSeed = (zipSeed * 1103515245 + 12345) % 2147483648; return zipSeed / 2147483648; };
+function addZips(m) {
+    const areas = {};
+    for (const r of m.f) { (areas[r.s] ||= []).push(r.i); }
+    for (const s in areas) { areas[s] = areas[s].map((i) => [zipRnd(), i]).sort((a, b) => a[0] - b[0]).map((e) => e[1]); }
+    for (const o of ORDERS) {
+        if (o.country !== "us") { continue; }
+        const list = areas[o.state]; // some areas buy more than others
+        o.zip = list[Math.floor(list.length * zipRnd() ** 1.6)] + String(1 + Math.floor(zipRnd() * 60)).padStart(2, "0");
+    }
+}
+
 const MEASURE = { net: 1, gross: 1, orders: 0, qty: 0 };
 const fmt = (v, short) => {
     const m = $("measure").value;
@@ -44,8 +58,8 @@ function decode(m) {
         m.t = [m.t[0] * k + (m.w * (1 - k)) / 2, m.t[1] * k];
         m.h = 900;
     }
-    const arcs = m.arcs.map((a) => { let x = 0, y = 0; return a.map((d) => { x += d[0]; y += d[1]; return [Math.round((x * m.s[0] + m.t[0]) * 10) / 10, Math.round((y * m.s[1] + m.t[1]) * 10) / 10]; }); });
-    for (const r of m.f) {
+    const arcs = m.arcs.map((a) => { let x = 0, y = 0; const step = (dx, dy) => { x += dx; y += dy; return [Math.round((x * m.s[0] + m.t[0]) * 10) / 10, Math.round((y * m.s[1] + m.t[1]) * 10) / 10]; }; if (a[0].length) { return a.map((d) => step(d[0], d[1])); } const pts = []; for (let i = 0; i < a.length; i += 2) { pts.push(step(a[i], a[i + 1])); } return pts; });
+    for (const r of m.f.concat(m.st || [])) {
         let best = -1;
         r.d = "";
         for (const poly of r.p) {
@@ -61,6 +75,8 @@ function decode(m) {
         }
     }
     m.by = Object.fromEntries(m.f.map((r) => [r.i, r]));
+    m.outline = (m.st || []).map((r) => r.d).join("");
+    if (m.key === "uszip") { addZips(m); }
     return m;
 }
 const cache = {};
@@ -74,7 +90,7 @@ function change(v, p) {
 const dark = (hex) => { const c = [1, 3, 5].map((i) => { const x = parseInt(hex.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.3; };
 
 let view = null;
-const idOf = (m, o) => (m.key === "world" ? o.country.toUpperCase() : o.country === m.key ? (m.by[o.state] ? o.state : m.key.toUpperCase() + "-" + o.state) : null);
+const idOf = (m, o) => (m.key === "uszip" ? (o.zip ? o.zip.slice(0, 3) : null) : m.key === "world" ? o.country.toUpperCase() : o.country === m.key ? (m.by[o.state] ? o.state : m.key.toUpperCase() + "-" + o.state) : null);
 
 async function draw() {
     const key = $("map").value;
@@ -111,12 +127,12 @@ async function draw() {
     const step = Math.min(155, 925 / legend.length);
     const paths = m.f.slice().sort((a, b) => !!out[a.i] - !!out[b.i]).map((r) => { const o = out[r.i]; return `<path d="${r.d}" data-r="${esc(r.i)}" fill="${o ? o.col : NONE}" stroke="${o ? "#ffffff" : "#c4c4c4"}"${o ? ' class="hit"' : ""}/>`; }).join("");
     const texts = !$("labels").checked ? "" : m.f.filter((r) => out[r.i] && r.c).map((r) => {
-        const o = out[r.i], l = [m.key === "us" ? r.i : r.n, year ? o.text : fmt(o.v, true)], w = Math.max(...l.map((s) => s.length)) * 6.6;
-        return r.box[0] > w && r.box[1] > w * 26 ? `<text fill="${dark(o.col) ? "#fff" : "#191919"}"><tspan x="${r.c[0]}" y="${r.c[1] - 2}">${esc(l[0])}</tspan><tspan x="${r.c[0]}" y="${r.c[1] + 11}">${esc(l[1])}</tspan></text>` : "";
+        const o = out[r.i], l = [m.key === "us" || m.outline ? r.i : r.n, year ? o.text : fmt(o.v, true)], w = Math.max(...l.map((s) => s.length)) * 6.6;
+        return r.box[0] > w && r.box[1] > w * (m.outline ? 60 : 26) ? `<text fill="${dark(o.col) ? "#fff" : "#191919"}"><tspan x="${r.c[0]}" y="${r.c[1] - 2}">${esc(l[0])}</tspan><tspan x="${r.c[0]}" y="${r.c[1] + 11}">${esc(l[1])}</tspan></text>` : "";
     }).join("");
     const leg = legend.map(([c, t], i) => `<rect x="${10 + i * step}" y="${m.h + 12}" width="14" height="14" rx="3" fill="${c}" stroke="#bdbdbd"/><text x="${30 + i * step}" y="${m.h + 23.5}">${esc(t)}</text>`).join("");
     $("stage").querySelector("svg")?.remove();
-    $("stage").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${m.w} ${m.h + 34}" role="img" aria-label="${esc(m.title)}" font-family="Arial, sans-serif"><g stroke-width="0.8" stroke-linejoin="round">${paths}</g><g font-size="11" text-anchor="middle" pointer-events="none">${texts}</g><g font-size="12" fill="#191919">${leg}</g></svg>`);
+    $("stage").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${m.w} ${m.h + 34}" role="img" aria-label="${esc(m.title)}" font-family="Arial, sans-serif">${m.outline ? `<path d="${m.outline}" fill="${NONE}"/>` : ""}<g stroke-width="${m.outline ? 0.3 : 0.8}" stroke-linejoin="round">${paths}</g>${m.outline ? `<path d="${m.outline}" fill="none" stroke="#5f6368" stroke-width="0.7" stroke-linejoin="round" pointer-events="none"/>` : ""}<g font-size="11" text-anchor="middle" pointer-events="none">${texts}</g><g font-size="12" fill="#191919">${leg}</g></svg>`);
     const top = ids.sort((a, b) => out[b].v - out[a].v).map((id) => `<tr><td><button class="r" data-r="${esc(id)}">${esc(m.by[id].n)}</button></td><td class="n">${fmt(out[id].v)}</td>${year ? `<td class="n muted">${out[id].text}</td>` : ""}</tr>`).join("");
     const names = new Intl.DisplayNames(["en"], { type: "region" });
     const rest = Object.entries(left).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<tr><td>Other country: ${esc(names.of(c.toUpperCase()))}</td><td class="n">${fmt(v)}</td></tr>`).join("");
@@ -129,7 +145,7 @@ function openRegion(id) {
     const o = view && view.out[id];
     if (!o) { return; }
     const rows = o.rows, max = 12;
-    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th><th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td><td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${r.net.toLocaleString("en-US", { style: "currency", currency: "USD" })}</td></tr>`).join("")}</table>`;
+    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th>${view.m.outline ? "<th>ZIP</th>" : ""}<th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td>${view.m.outline ? `<td>${r.zip}</td>` : ""}<td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${r.net.toLocaleString("en-US", { style: "currency", currency: "USD" })}</td></tr>`).join("")}</table>`;
     $("lines").hidden = false;
     $("lines").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
@@ -147,4 +163,5 @@ $("stage").addEventListener("mousemove", (ev) => {
     tip.style.top = ev.clientY - box.top + 12 + "px";
 });
 $("stage").addEventListener("mouseleave", () => { $("tip").hidden = true; });
+if ([...$("map").options].some((o) => "#" + o.value === location.hash)) { $("map").value = location.hash.slice(1); } // a link can open one map
 draw();
