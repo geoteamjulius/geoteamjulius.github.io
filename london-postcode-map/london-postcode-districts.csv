@@ -1,0 +1,270 @@
+﻿district,places,boroughs,postcodes
+E1,"Whitechapel, St George in the East, Wapping",Tower Hamlets,1949
+E2,"Haggerston, Globe Town, Bethnal Green","Tower Hamlets, Hackney",976
+E3,"Bromley, Mile End, Bow Common",Tower Hamlets,1178
+E4,"Highams Park, Chingford Green, Friday Hill","Waltham Forest, Epping Forest",967
+E5,"Lower Clapton, Clapton Park, Lea Bridge",Hackney,662
+E6,"Beckton, Plashet, Upton Park",Newham,902
+E7,"Wanstead Flats, Forest Gate",Newham,533
+E8,"Dalston, Shacklewell, Hackney",Hackney,730
+E9,"Hackney Wick, Homerton, Hackney Marsh","Hackney, Tower Hamlets",682
+E10,"Leyton Marshes, Temple Mills, Leyton",Waltham Forest,603
+E11,"Leytonstone, Snaresbrook, Aldersbrook","Redbridge, Waltham Forest",840
+E12,"Manor Park, Little Ilford",Newham,397
+E13,"Plaistow, Upton",Newham,585
+E14,"Millwall, Cubitt Town, Blackwall",Tower Hamlets,1907
+E15,"Stratford Marsh, Stratford New Town, Mill Meads",Newham,820
+E16,"Canning Town, Docklands, Silvertown",Newham,1072
+E17,"Upper Walthamstow, Walthamstow Forest, Higham Hill",Waltham Forest,1534
+E18,South Woodford,Redbridge,364
+E20,Queen Elizabeth Olympic Park,,233
+EC1,"St Luke's, Clerkenwell",Islington,1672
+EC2,"City of London, Shoreditch","City and County of the City of London, Hackney",876
+EC3,"Monument, Tower Hill, Aldgate",,409
+EC4,"St Paul's, Blackfriars, Fleet Street",,606
+N1,"Canonbury, Barnsbury, St Pancras","Islington, Hackney",3030
+N2,"East Finchley, Coldfall","Haringey, Barnet",545
+N3,"Church End, Finchley",Barnet,629
+N4,"Finsbury Park, Stroud Green, Brownswood Park","Hackney, Haringey",870
+N5,Highbury,Islington,414
+N6,"Highgate, Parliament Hill, Dartmouth Park","Camden, Haringey",494
+N7,"Lower Holloway, Tufnell Park",Islington,902
+N8,"Crouch End, Hornsey",Haringey,698
+N9,"Lower Edmonton, Edmonton",Enfield,879
+N10,"Muswell Hill, Fortis Green, Cranley Gardens",Haringey,508
+N11,"New Southgate, Bounds Green, Brunswick Park","Barnet, Haringey",610
+N12,"North Finchley, Woodside Park, Friern Barnet",Barnet,698
+N13,Palmers Green,Enfield,529
+N14,"Oakwood, Osidge, Southgate","Enfield, Barnet",686
+N15,"Harringay, South Tottenham, West Green",Haringey,715
+N16,"Upper Clapton, Stamford Hill, Craven Walk",Hackney,1125
+N17,Tottenham Hale,Haringey,1126
+N18,Upper Edmonton,Enfield,548
+N19,Upper Holloway,Islington,642
+N20,"Totteridge, Whetstone, Oakleigh Park",Barnet,534
+N21,"Winchmore Hill, Grange Park, Highlands Village",Enfield,561
+N22,"Alexandra Park, Bowes Park, Noel Park","Haringey, Enfield",719
+NW1,"Regent's Park, Somers Town, Primrose Hill",Camden,2695
+NW2,"Cricklewood, Dollis Hill, Welsh Harp","Brent, Barnet",1331
+NW3,"Gospel Oak, Maitland Park, North End","Camden, Barnet",1317
+NW4,"West Hendon, Hendon",Barnet,758
+NW5,Kentish Town,Camden,896
+NW6,"South Hampstead, West Hampstead, Kilburn","Camden, Brent",1295
+NW7,Mill Hill,Barnet,803
+NW8,"St John's Wood, Lisson Grove",City of Westminster,835
+NW9,"Kingsbury, Queensbury, Colindale","Barnet, Brent",1484
+NW10,"North Acton, Neasden, Willesden Green","Brent, Ealing",1848
+NW11,"Golders Green, Hampstead Heath, Hampstead Garden Suburb",Barnet,833
+SE1,"Lambeth, North Southwark, The Borough","Southwark, Lambeth",2941
+SE2,"Abbey Wood, Lesnes Abbey, Bostall Heath","Greenwich, Bexley",466
+SE3,"Kidbrooke, Blackheath, Blackheath Park","Greenwich, Lewisham",797
+SE4,Brockley,Lewisham,465
+SE5,Camberwell,Southwark,880
+SE6,"Bellingham, Catford",Lewisham,860
+SE7,"Charlton, New Charlton",Greenwich,433
+SE8,"St John's, Deptford",Lewisham,589
+SE9,"New Eltham, Mottingham, Avery Hill","Greenwich, Bromley",1211
+SE10,"North Greenwich, Greenwich, Cripps Yard",Greenwich,849
+SE11,Vauxhall,Lambeth,496
+SE12,"Lee, Grove Park",Lewisham,516
+SE13,"Ladywell, Hither Green, Lewisham",Lewisham,733
+SE14,New Cross,Lewisham,420
+SE15,"Peckham, Nunhead",Southwark,1196
+SE16,"Rotherhithe, Tavern Quay",Southwark,1104
+SE17,"Walworth, Newington",Southwark,682
+SE18,"Plumstead, Shooters Hill, Plumstead Common",Greenwich,1458
+SE19,"Upper Norwood, Norwood New Town",Croydon,599
+SE20,"Anerley, Penge",Bromley,484
+SE21,"Dulwich, West Dulwich, Dulwich Village","Southwark, Lambeth",298
+SE22,East Dulwich,Southwark,507
+SE23,"Forest Hill, Honor Oak, Honor Oak Park","Lewisham, Southwark",626
+SE24,"Brockwell Park, Herne Hill","Lambeth, Southwark",295
+SE25,"South Norwood, Woodside",Croydon,638
+SE26,"Upper Sydenham, Lower Sydenham, Bell Green",Lewisham,627
+SE27,"West Norwood, Tulse Hill",Lambeth,377
+SE28,"Thamesmead, West Thamesmead",Greenwich,438
+SW1,"Westminster, Pimlico, Belgravia",City of Westminster,2563
+SW2,Streatham Hill,Lambeth,1035
+SW3,Chelsea,Kensington and Chelsea,867
+SW4,"Clapham Park, Clapham Common, Stockwell","Lambeth, Wandsworth",936
+SW5,Earl's Court,Kensington and Chelsea,306
+SW6,"Sands End, Walham Green, Parsons Green",Hammersmith and Fulham,1506
+SW7,"South Kensington, Knightsbridge, Brompton","Kensington and Chelsea, City of Westminster",638
+SW8,"Nine Elms, South Lambeth","Wandsworth, Lambeth",862
+SW9,"Brixton, Kennington",Lambeth,970
+SW10,West Brompton,Kensington and Chelsea,467
+SW11,"Wandsworth Common, Clapham Junction, Battersea",Wandsworth,1526
+SW12,Balham,Wandsworth,594
+SW13,Barnes,Richmond upon Thames,371
+SW14,"East Sheen, Mortlake",Richmond upon Thames,366
+SW15,"Roehampton, Putney Heath, Putney Vale","Wandsworth, Kingston upon Thames",1224
+SW16,"Streatham Vale, Streatham Park, Streatham","Lambeth, Wandsworth",1356
+SW17,"Upper Tooting, Tooting Graveney, Tooting Bec Common",Wandsworth,1004
+SW18,"Southfields, Earlsfield, Wandsworth",Wandsworth,1241
+SW19,"Wimbledon Common, Wimbledon Park, Collier's Wood","Merton, Wandsworth",1651
+SW20,"Raynes Park, Copse Hill, Bushey Mead",Merton,570
+W1,"Marylebone, Mayfair, Fitzrovia","City of Westminster, Camden",8130
+W2,"Bayswater, Paddington",City of Westminster,1125
+W3,"East Acton, West Acton, South Acton","Ealing, Hammersmith and Fulham",1160
+W4,"Grove Park, Gunnersbury, Bedford Park","Hounslow, Ealing",1020
+W5,Ealing,Ealing,1004
+W6,"Brook Green, Hammersmith",Hammersmith and Fulham,775
+W7,Hanwell,Ealing,511
+W8,Kensington,Kensington and Chelsea,685
+W9,"West Kilburn, Maida Vale, Westbourne Green",City of Westminster,579
+W10,"North Kensington, Kensal Town",Kensington and Chelsea,693
+W11,Notting Hill,Kensington and Chelsea,731
+W12,"Shepherd's Bush, Wormwood Scrubs",Hammersmith and Fulham,822
+W13,West Ealing,Ealing,594
+W14,West Kensington,Hammersmith and Fulham,640
+WC1,"Bloomsbury, Finsbury","Islington, Camden",1491
+WC2,"Strand, Holborn, St Giles","City of Westminster, Camden",1049
+HA0,"Sudbury, Alperton",Brent,862
+HA1,"Harrow on the Hill, Greenhill, Harrow",Harrow,957
+HA2,"Headstone, South Harrow, West Harrow",Harrow,966
+HA3,"Harrow Weald, Wealdstone, Belmont",Harrow,1261
+HA4,"South Ruislip, Ruislip Manor, West Ruislip",Hillingdon,1135
+HA5,"Eastcote, Hatch End, Pinner Green","Harrow, Hillingdon",1095
+HA6,"Northwood Hills, Northwood, Eastbury","Three Rivers, Hillingdon",719
+HA7,Stanmore,Harrow,847
+HA8,"Burnt Oak, Little Stanmore, Canons Park","Barnet, Harrow",1400
+HA9,"Wembley Park, North Wembley, Preston",Brent,1006
+UB1,"Dormer's Wells, Southall",Ealing,616
+UB2,"Norwood Green, North Hyde","Hounslow, Ealing",532
+UB3,"Cranford, Harlington, Hayes",Hillingdon,993
+UB4,Hayes,,704
+UB5,"Yeading, Northolt",Ealing,837
+UB6,"Perivale, Greenford",Ealing,861
+UB7,"Sipson, Harmondsworth, Longford",Hillingdon,631
+UB8,"Colham Green, Cowley, Cowley Peachey",Hillingdon,821
+UB9,"Denham Green, Harefield, New Denham","Buckinghamshire, Hillingdon",431
+UB10,"Ickenham, North Hillingdon, Hayes End",Hillingdon,713
+UB11,Stockley Park,,18
+TW1,"St Margarets, Twickenham",Richmond upon Thames,664
+TW2,Whitton,Richmond upon Thames,558
+TW3,"Hounslow West, Lampton, Hounslow",Hounslow,785
+TW4,Hounslow Heath,,428
+TW5,Heston,Hounslow,401
+TW6,Hatton,Hillingdon,123
+TW7,"Osterley, Spring Grove, Woodlands",Hounslow,763
+TW8,"Brentford End, Brentford",Hounslow,536
+TW9,"Kew, North Sheen, Richmond upon Thames",Richmond upon Thames,597
+TW10,"Ham, Petersham",Richmond upon Thames,518
+TW11,Teddington,Richmond upon Thames,557
+TW12,"Hampton Hill, Hampton",Richmond upon Thames,561
+TW13,"Hanworth, Lower Feltham, Feltham",Hounslow,692
+TW14,"East Bedfont, North Feltham",Hounslow,477
+TW15,"Ashford, Chattern Hill, Ashford Common",Spelthorne,658
+TW16,"Sunbury-on-Thames, Sunbury Common, Kempton Park",Spelthorne,539
+TW17,"Lower Halliford, Towpath, Ash Estates","Spelthorne, Elmbridge",417
+TW18,"Staines-upon-Thames, Church Lammas, Knowle Green","Spelthorne, Windsor and Maidenhead",745
+TW19,"Sunnymeads, Wraysbury, Stanwell","Spelthorne, Windsor and Maidenhead",386
+TW20,"Egham, Englefield Green, Egham Hythe",Runnymede,659
+KT1,"Hampton Wick, Norbiton, Kingston upon Thames","Kingston upon Thames, Richmond upon Thames",684
+KT2,Kingston Hill,Kingston upon Thames,685
+KT3,"Coombe, Old Malden, Motspur Park","Kingston upon Thames, Merton",751
+KT4,Worcester Park,"Epsom and Ewell, Kingston upon Thames",519
+KT5,"Tolworth, Berrylands",Kingston upon Thames,374
+KT6,"Southborough, Seething Wells, Long Ditton","Kingston upon Thames, Elmbridge",748
+KT7,"Thames Ditton, Weston Green",Elmbridge,259
+KT8,"Hampton Court, West Molesey, East Molesey","Elmbridge, Richmond upon Thames",434
+KT9,"Chessington, Hook, Malden Rushett",Kingston upon Thames,392
+KT10,"Esher, Lower Green, West End",Elmbridge,633
+KT11,"Fairmile, Stoke D'Abernon, Hatchford","Elmbridge, Guildford",525
+KT12,"Walton-on-Thames, Ashley Park, Rydens",Elmbridge,1000
+KT13,"Weybridge, Oatlands Park, Hamm Court Estate","Elmbridge, Runnymede",797
+KT14,"West Byfleet, Byfleet",Woking,398
+KT15,"Addlestone, Hamm Moor, Addlestonemoor",Runnymede,759
+KT16,"Chertsey, St Ann's Hill, Fan Grove",Runnymede,634
+KT17,"Ewell, East Ewell, Nork","Epsom and Ewell, Reigate and Banstead",731
+KT18,"Woodcote, The Wells, Headley","Epsom and Ewell, Mole Valley",510
+KT19,"Epsom, West Ewell, Manor Park",Epsom and Ewell,729
+KT20,"Kingswood Warren, Hogden Bottom, Kingswood","Reigate and Banstead, Mole Valley",671
+KT21,"Lower Ashtead, Ashtead Common, Ashtead",Mole Valley,376
+KT22,"Leatherhead, Tyrrell's Wood, Givons Grove","Mole Valley, Elmbridge",900
+KT23,"Little Bookham, Great Bookham, Isle of Wight",Mole Valley,376
+KT24,"Effingham Common, Effingham Junction, West Horsley",Guildford,388
+SM1,"Rosehill, Benhilton, Sutton",Sutton,847
+SM2,"Cheam, Carshalton Beeches, Belmont",Sutton,591
+SM3,North Cheam,Sutton,380
+SM4,"Lower Morden, Morden Park, Morden",Merton,581
+SM5,"Little Woodcote, St Helier, The Wrythe",Sutton,709
+SM6,"South Beddington, Roundshaw, Hackbridge",Sutton,754
+SM7,"Banstead, Woodmansterne",Reigate and Banstead,468
+CR0,"Beddington, New Addington, Monks Orchard","Croydon, Sutton",2792
+CR2,"Sanderstead, South Croydon, Selsdon",Croydon,998
+CR3,"Caterham, The Ridge, Chaldon",Tandridge,772
+CR4,"Beddington Corner, Mitcham","Merton, Sutton",912
+CR5,"Old Coulsdon, Chipstead, Hooley","Reigate and Banstead, Croydon",701
+CR6,"Warlingham, Greatpark, Farleigh",Tandridge,257
+CR7,"Thornton Heath, Norbury",Croydon,609
+CR8,"Kenley, Woodcote, Russell Hill",Croydon,804
+CR9,Croydon,Croydon,125
+BR1,"Downham, Bickley, Sundridge","Bromley, Lewisham",1256
+BR2,"Bromley Common, Shortlands, Hayes",Bromley,1007
+BR3,"Park Langley, Eden Park, Elmers End",Bromley,1123
+BR4,"West Wickham, Coney Hall",Bromley,371
+BR5,"St Paul's Cray, Petts Wood, St Mary Cray",Bromley,934
+BR6,"Chelsfield, Locksbottom, Crofton","Bromley, Sevenoaks",1133
+BR7,"Chislehurst West, Elmstead, Chislehurst",Bromley,461
+BR8,"Swanley, Hextable, Crockenhill","Sevenoaks, Bromley",488
+DA1,"Dartford Marshes, The Bridge, Temple Hill","Dartford, Bexley",1264
+DA2,"Dartford, Wilmington, Crossways",Dartford,516
+DA3,"Hartley Hill, Whitehill, Hartley","Sevenoaks, Dartford",355
+DA4,"Eynsford, Farningham, Sutton at Hone","Sevenoaks, Dartford",243
+DA5,"Old Bexley, Joyden's Wood, Coldblow","Bexley, Dartford",439
+DA6,Bexleyheath,,250
+DA7,"Bexleyheath, Barnehurst, West Heath",Bexley,673
+DA8,"Slade Green, Northumberland Heath, North End","Bexley, Dartford",659
+DA9,"Swanscombe, Greenhithe, Knockhall",Dartford,344
+DA10,Ebbsfleet Valley,Dartford,287
+DA11,"Gravesend, Northfleet, New House",Gravesham,855
+DA12,"Singlewell, Riverview Park, Denton",Gravesham,960
+DA13,"Hook Green, Meopham Green, Meopham","Gravesham, Dartford",377
+DA14,"Foots Cray, North Cray, Upper Ruxley","Bexley, Bromley",510
+DA15,"Blackfen, Longlands, Sidcup",Bexley,498
+DA16,"Welling, Falconwood, East Wickham","Bexley, Greenwich",566
+DA17,"Lower Belvedere, Upper Belvedere, Lessness Heath",Bexley,342
+DA18,Erith Marshes,,68
+RM1,"Rise Park, Chase Cross, Romford",Havering,517
+RM2,Gidea Park,Havering,268
+RM3,"Harold Hill, Harold Wood, Noak Hill",Havering,925
+RM4,"Havering-atte-Bower, Stapleford Abbotts, Lambourne End","Epping Forest, Havering",160
+RM5,"Collier Row, Marks Gate","Havering, Barking and Dagenham",380
+RM6,"Chadwell Heath, Little Heath","Barking and Dagenham, Redbridge",530
+RM7,Rush Green,Havering,570
+RM8,Becontree Heath,Barking and Dagenham,587
+RM9,Becontree,Barking and Dagenham,575
+RM10,Dagenham,Barking and Dagenham,582
+RM11,"Emerson Park, Ardleigh Green, Hornchurch",Havering,571
+RM12,Elm Park,Havering,624
+RM13,"South Hornchurch, Wennington, Rainham",Havering,658
+RM14,"Cranham, Corbets Tey, Bulphan","Havering, Thurrock",618
+RM15,"Aveley, South Ockendon",Thurrock,574
+RM16,"South Stifford, Chadwell St Mary, Chafford Hundred",Thurrock,698
+RM17,"Grays, Little Thurrock",Thurrock,533
+RM18,"Tilbury, Thurrock Park, East Tilbury",Thurrock,333
+RM19,Purfleet-on-Thames,Thurrock,143
+RM20,West Thurrock,Thurrock,161
+IG1,"Cranbrook, Loxford, Ilford",Redbridge,912
+IG2,"Aldborough Hatch, Gants Hill, Newbury Park",Redbridge,413
+IG3,"Goodmayes, Seven Kings",Redbridge,491
+IG4,Redbridge,Redbridge,138
+IG5,Clayhall,Redbridge,238
+IG6,"Barkingside, Fairlop, Fullwell Cross",Redbridge,568
+IG7,"Chigwell, Hainault, Grange Hill","Epping Forest, Redbridge",499
+IG8,"Woodford Green, Woodford Wells, Woodford Bridge","Redbridge, Waltham Forest",793
+IG9,Buckhurst Hill,Epping Forest,291
+IG10,"Loughton, Debden Green, High Beech",Epping Forest,735
+IG11,"Barking Riverside, Creekmouth, Barking",Barking and Dagenham,1025
+EN1,"Enfield Town, Bush Hill Park, Forty Hill",Enfield,956
+EN2,"World's End, Crews Hill, Botany Bay",Enfield,835
+EN3,"Ponders End, Enfield Highway, Enfield Wash",Enfield,1003
+EN4,"Hadley Wood, Cockfosters, Barnet","Enfield, Barnet",568
+EN5,"Chipping Barnet, New Barnet, Arkley","Barnet, Hertsmere",1045
+EN6,"Potters Bar, Little Heath, Swanley Bar","Hertsmere, Welwyn Hatfield",872
+EN7,"Rosedale, Hammond Street, Flamstead End",Broxbourne,514
+EN8,"Cheshunt, Waltham Cross, Holdbrook",Broxbourne,914
+EN9,"Waltham Abbey, Nazeing Gate, Lower Nazeing",Epping Forest,685
+EN10,"Broxbourne, Turnford, Wormley","Broxbourne, East Hertfordshire",432
+EN11,"Hoddesdon, Rye Park, Dobb's Weir","Broxbourne, Epping Forest",659

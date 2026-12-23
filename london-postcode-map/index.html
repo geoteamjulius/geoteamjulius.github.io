@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London postcode map: all districts, free PDF, SVG and heat map</title>
+<meta name="description" content="Free London postcode map with 269 districts, from E1 to WC2 and out to Croydon, Harrow and Romford. Places and boroughs for every district. Download PDF, SVG or PNG, or colour it from your list.">
+<link rel="canonical" href="https://geoteamjulius.github.io/london-postcode-map/">
+<meta property="og:title" content="London postcode map: all districts, free PDF, SVG and heat map">
+<meta property="og:image" content="https://geoteamjulius.github.io/london-postcode-map/london-postcode-map.png">
+<link rel="icon" href="/img/logo-96.png">
+<style>*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:960px;margin:0 auto;padding:24px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}h2{font-size:23px;line-height:1.3;margin:36px 0 8px}p,ul{margin:0 0 14px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}figure{margin:20px 0}figure svg{display:block;width:100%;height:auto;max-height:80vh}figure path:hover{fill:#8fc1f3}.files{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;list-style:none}.files a{display:block;padding:8px 14px;border:1px solid #1557a8;border-radius:6px;text-decoration:none}.files a.main{background:#1557a8;color:#fff}.wide{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,420px)}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #d5d9de;vertical-align:top}th{font-size:14px;color:#59636e}.maps{columns:3 220px;padding:0;list-style:none}.maps li{margin-bottom:6px;break-inside:avoid}@media(max-width:600px){h1{font-size:28px}}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}
+#map{position:relative;margin:12px 0 20px;aspect-ratio:960/809}#map svg,#map img{display:block;width:100%;height:auto}#map path[data-z]:hover{stroke:#1d2126}
+#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:4px 8px;font-size:14px;max-width:260px}#tip[hidden]{display:none}
+#tools{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:16px}#tools[hidden]{display:none}#tools label{display:flex;gap:8px;align-items:center}
+select,button,textarea{font:inherit;color:inherit;border:1px solid #8b949e;border-radius:6px;background:#fff;padding:6px 10px;max-width:100%}button{cursor:pointer;border-color:#1557a8;color:#1557a8}textarea{display:block;width:100%;max-width:720px;font-size:15px;margin:6px 0 10px}input[type=checkbox]{width:18px;height:18px;margin:0}
+:focus-visible{outline:2px solid #1557a8;outline-offset:2px}#bad{font-size:15px;max-height:180px;overflow-y:auto}#bad:empty{display:none}.tall{max-height:520px;overflow:auto;border:1px solid #d5d9de;border-radius:6px;padding:0 14px}.tall thead th{position:sticky;top:0;background:#fff}#listing:not(.sums) :is(th,td):nth-child(5),#listing:not(.boroughs) :is(th,td):nth-child(3){display:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"London postcode districts","description":"Simplified borders of 269 postcode districts in and around Greater London with their main places and boroughs, made from OS Code-Point Open and OS Open Names.","url":"https://geoteamjulius.github.io/london-postcode-map/","license":"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"MB Geoteam","url":"https://geoteamjulius.github.io/"},"spatialCoverage":"Greater London","creditText":"Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026","isBasedOn":"https://www.ordnancesurvey.co.uk/products/code-point-open","distribution":[{"@type":"DataDownload","name":"Greater London, PDF, A3","encodingFormat":"application/pdf","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/london-postcode-map.pdf"},{"@type":"DataDownload","name":"Inner London, PDF, A3","encodingFormat":"application/pdf","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/inner-london-postcode-map.pdf"},{"@type":"DataDownload","name":"Labelled SVG","encodingFormat":"image/svg+xml","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/london-postcode-map-labelled.svg"},{"@type":"DataDownload","name":"Blank SVG","encodingFormat":"image/svg+xml","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/london-postcode-map.svg"},{"@type":"DataDownload","name":"Labelled PNG","encodingFormat":"image/png","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/london-postcode-map-labelled.png"},{"@type":"DataDownload","name":"Blank PNG","encodingFormat":"image/png","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/london-postcode-map.png"},{"@type":"DataDownload","name":"Inner London, labelled SVG","encodingFormat":"image/svg+xml","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/inner-london-postcode-map-labelled.svg"},{"@type":"DataDownload","name":"List of districts, CSV","encodingFormat":"text/csv","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/london-postcode-districts.csv"},{"@type":"DataDownload","name":"Districts as GeoJSON","encodingFormat":"application/geo+json","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/london-postcode-districts.geojson"}]},{"@type":"ImageObject","contentUrl":"https://geoteamjulius.github.io/london-postcode-map/london-postcode-map-labelled.png","license":"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/","acquireLicensePage":"https://geoteamjulius.github.io/london-postcode-map/","creditText":"Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026","creator":{"@type":"Organization","name":"MB Geoteam","url":"https://geoteamjulius.github.io/"},"copyrightNotice":"Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026"}]}</script>
+</head>
+<body>
+<header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>
+<h1>London postcode map</h1>
+<p class="text">All 269 postcode districts in and around Greater London: the inner ones that start with E, EC, N, NW, SE, SW, W and WC, and the outer areas such as Croydon (CR), Harrow (HA) and Romford (RM). Colour the map from your own list of postcodes, or download it.</p>
+<div id="tools" hidden>
+<label for="view">Show <select id="view"><option value="UK">United Kingdom, all areas</option><option value="LONDON" selected>Greater London, districts</option><option value="INNER">Inner London (E to WC), districts</option><optgroup label="Districts of one area"><option value="AB">AB Aberdeen</option><option value="AL">AL St Albans</option><option value="B">B Birmingham</option><option value="BA">BA Bath</option><option value="BB">BB Blackburn</option><option value="BD">BD Bradford</option><option value="BH">BH Bournemouth</option><option value="BL">BL Bolton</option><option value="BN">BN Brighton</option><option value="BR">BR Bromley</option><option value="BS">BS Bristol</option><option value="CA">CA Carlisle</option><option value="CB">CB Cambridge</option><option value="CF">CF Cardiff</option><option value="CH">CH Chester</option><option value="CM">CM Chelmsford</option><option value="CO">CO Colchester</option><option value="CR">CR Croydon</option><option value="CT">CT Canterbury</option><option value="CV">CV Coventry</option><option value="CW">CW Crewe</option><option value="DA">DA Dartford</option><option value="DD">DD Dundee</option><option value="DE">DE Derby</option><option value="DG">DG Dumfries</option><option value="DH">DH Durham</option><option value="DL">DL Darlington</option><option value="DN">DN Doncaster</option><option value="DT">DT Dorchester</option><option value="DY">DY Dudley</option><option value="E">E London East</option><option value="EC">EC London East Central</option><option value="EH">EH Edinburgh</option><option value="EN">EN Enfield</option><option value="EX">EX Exeter</option><option value="FK">FK Falkirk</option><option value="FY">FY Blackpool</option><option value="G">G Glasgow</option><option value="GL">GL Gloucester</option><option value="GU">GU Guildford</option><option value="HA">HA Harrow</option><option value="HD">HD Huddersfield</option><option value="HG">HG Harrogate</option><option value="HP">HP Hemel Hempstead</option><option value="HR">HR Hereford</option><option value="HS">HS Outer Hebrides</option><option value="HU">HU Hull</option><option value="HX">HX Halifax</option><option value="IG">IG Ilford</option><option value="IP">IP Ipswich</option><option value="IV">IV Inverness</option><option value="KA">KA Kilmarnock</option><option value="KT">KT Kingston upon Thames</option><option value="KW">KW Kirkwall</option><option value="KY">KY Kirkcaldy</option><option value="L">L Liverpool</option><option value="LA">LA Lancaster</option><option value="LD">LD Llandrindod Wells</option><option value="LE">LE Leicester</option><option value="LL">LL Llandudno</option><option value="LN">LN Lincoln</option><option value="LS">LS Leeds</option><option value="LU">LU Luton</option><option value="M">M Manchester</option><option value="ME">ME Medway</option><option value="MK">MK Milton Keynes</option><option value="ML">ML Motherwell</option><option value="N">N London North</option><option value="NE">NE Newcastle upon Tyne</option><option value="NG">NG Nottingham</option><option value="NN">NN Northampton</option><option value="NP">NP Newport</option><option value="NR">NR Norwich</option><option value="NW">NW London North West</option><option value="OL">OL Oldham</option><option value="OX">OX Oxford</option><option value="PA">PA Paisley</option><option value="PE">PE Peterborough</option><option value="PH">PH Perth</option><option value="PL">PL Plymouth</option><option value="PO">PO Portsmouth</option><option value="PR">PR Preston</option><option value="RG">RG Reading</option><option value="RH">RH Redhill</option><option value="RM">RM Romford</option><option value="S">S Sheffield</option><option value="SA">SA Swansea</option><option value="SE">SE London South East</option><option value="SG">SG Stevenage</option><option value="SK">SK Stockport</option><option value="SL">SL Slough</option><option value="SM">SM Sutton</option><option value="SN">SN Swindon</option><option value="SO">SO Southampton</option><option value="SP">SP Salisbury</option><option value="SR">SR Sunderland</option><option value="SS">SS Southend-on-Sea</option><option value="ST">ST Stoke-on-Trent</option><option value="SW">SW London South West</option><option value="SY">SY Shrewsbury</option><option value="TA">TA Taunton</option><option value="TD">TD Galashiels</option><option value="TF">TF Telford</option><option value="TN">TN Tonbridge</option><option value="TQ">TQ Torquay</option><option value="TR">TR Truro</option><option value="TS">TS Middlesbrough</option><option value="TW">TW Twickenham</option><option value="UB">UB Southall</option><option value="W">W London West</option><option value="WA">WA Warrington</option><option value="WC">WC London West Central</option><option value="WD">WD Watford</option><option value="WF">WF Wakefield</option><option value="WN">WN Wigan</option><option value="WR">WR Worcester</option><option value="WS">WS Walsall</option><option value="WV">WV Wolverhampton</option><option value="YO">YO York</option><option value="ZE">ZE Lerwick</option></optgroup></select></label>
+<label><input type="checkbox" id="labels" checked> Postcode letters</label>
+<span><button type="button" id="svg">Save as SVG</button> <button type="button" id="png">Save as PNG</button></span>
+</div>
+<div id="map" data-view="LONDON" data-areas="AB AL B BA BB BD BH BL BN BR BS BT CA CB CF CH CM CO CR CT CV CW DA DD DE DG DH DL DN DT DY E EC EH EN EX FK FY G GL GU HA HD HG HP HR HS HU HX IG IP IV KA KT KW KY L LA LD LE LL LN LS LU M ME MK ML N NE NG NN NP NR NW OL OX PA PE PH PL PO PR RG RH RM S SA SE SG SK SL SM SN SO SP SR SS ST SW SY TA TD TF TN TQ TR TS TW UB W WA WC WD WF WN WR WS WV YO ZE"><img src="london-postcode-map-labelled.png" width="4800" height="4045" alt="Map of 269 London postcode districts"></div>
+<section id="color" hidden>
+<h2>Make a London postcode heat map from your list</h2>
+<label for="data">Paste two columns from a spreadsheet: the postcode and one number. With postcodes only, the map counts them.</label>
+<textarea id="data" rows="6" spellcheck="false" placeholder="SW1A 1AA&#9;2100&#10;M1 1AE&#9;4700"></textarea>
+<p><button type="button" id="sample">Use example data</button></p>
+<p class="text" id="result" role="status"></p>
+<ul id="bad"></ul>
+<p class="text small">Full postcodes (SW1A 1AA, sw1a1aa) and the first half (SW1A) both work. Lines that are not UK postcodes are listed, never guessed. The list stays in your browser and is not sent anywhere.</p>
+</section>
+<h2>Download the London postcode map</h2>
+<ul class="files">
+<li><a class="main" href="london-postcode-map.pdf" download>Greater London, PDF, A3 (191 KB)</a></li>
+<li><a class="main" href="inner-london-postcode-map.pdf" download>Inner London, PDF, A3 (94 KB)</a></li>
+<li><a href="london-postcode-map-labelled.svg" download>Labelled SVG (435 KB)</a></li>
+<li><a href="london-postcode-map.svg" download>Blank SVG (421 KB)</a></li>
+<li><a href="london-postcode-map-labelled.png" download>Labelled PNG (676 KB)</a></li>
+<li><a href="london-postcode-map.png" download>Blank PNG (154 KB)</a></li>
+<li><a href="inner-london-postcode-map-labelled.svg" download>Inner London, labelled SVG (182 KB)</a></li>
+<li><a href="london-postcode-districts.csv" download>List of districts, CSV (15 KB)</a></li>
+<li><a href="london-postcode-districts.geojson" download>Districts as GeoJSON (417 KB)</a></li>
+</ul>
+<p class="text">In the SVG files every district is a separate shape with an id such as <code>postcode-SW11</code>. Central districts are small: for them, take the inner London files or choose inner London above the map. The GeoJSON has real coordinates for QGIS, Leaflet and other mapping tools.</p>
+<p class="text">Free for any use, also commercial. The data licence asks for one thing: keep the line with the sources (“Contains OS data ©…”) with the map or in your credits.</p>
+<h2 id="count">269 postcode districts: Greater London, districts</h2>
+<p class="text">Places are the largest named places in each district, and the borough is where most of those places are. A district can reach into other boroughs. In central London the letter after the number (SW1A, EC2M) is left out: SW1A and SW1P are both SW1.</p>
+<div class="tall" tabindex="0" role="region" aria-label="List of postcodes"><table id="listing" class="boroughs">
+<thead><tr><th scope="col" id="first">District</th><th scope="col" id="second">Places</th><th scope="col">Borough or council</th><th scope="col">Postcodes in use</th><th scope="col">Your total</th></tr></thead>
+<tbody id="list">
+<tr><td>E1</td><td>Whitechapel, St George in the East, Wapping</td><td>Tower Hamlets</td><td>1,949</td><td></td></tr>
+<tr><td>E2</td><td>Haggerston, Globe Town, Bethnal Green</td><td>Tower Hamlets, Hackney</td><td>976</td><td></td></tr>
+<tr><td>E3</td><td>Bromley, Mile End, Bow Common</td><td>Tower Hamlets</td><td>1,178</td><td></td></tr>
+<tr><td>E4</td><td>Highams Park, Chingford Green, Friday Hill</td><td>Waltham Forest, Epping Forest</td><td>967</td><td></td></tr>
+<tr><td>E5</td><td>Lower Clapton, Clapton Park, Lea Bridge</td><td>Hackney</td><td>662</td><td></td></tr>
+<tr><td>E6</td><td>Beckton, Plashet, Upton Park</td><td>Newham</td><td>902</td><td></td></tr>
+<tr><td>E7</td><td>Wanstead Flats, Forest Gate</td><td>Newham</td><td>533</td><td></td></tr>
+<tr><td>E8</td><td>Dalston, Shacklewell, Hackney</td><td>Hackney</td><td>730</td><td></td></tr>
+<tr><td>E9</td><td>Hackney Wick, Homerton, Hackney Marsh</td><td>Hackney, Tower Hamlets</td><td>682</td><td></td></tr>
+<tr><td>E10</td><td>Leyton Marshes, Temple Mills, Leyton</td><td>Waltham Forest</td><td>603</td><td></td></tr>
+<tr><td>E11</td><td>Leytonstone, Snaresbrook, Aldersbrook</td><td>Redbridge, Waltham Forest</td><td>840</td><td></td></tr>
+<tr><td>E12</td><td>Manor Park, Little Ilford</td><td>Newham</td><td>397</td><td></td></tr>
+<tr><td>E13</td><td>Plaistow, Upton</td><td>Newham</td><td>585</td><td></td></tr>
+<tr><td>E14</td><td>Millwall, Cubitt Town, Blackwall</td><td>Tower Hamlets</td><td>1,907</td><td></td></tr>
+<tr><td>E15</td><td>Stratford Marsh, Stratford New Town, Mill Meads</td><td>Newham</td><td>820</td><td></td></tr>
+<tr><td>E16</td><td>Canning Town, Docklands, Silvertown</td><td>Newham</td><td>1,072</td><td></td></tr>
+<tr><td>E17</td><td>Upper Walthamstow, Walthamstow Forest, Higham Hill</td><td>Waltham Forest</td><td>1,534</td><td></td></tr>
+<tr><td>E18</td><td>South Woodford</td><td>Redbridge</td><td>364</td><td></td></tr>
+<tr><td>E20</td><td>Queen Elizabeth Olympic Park</td><td></td><td>233</td><td></td></tr>
+<tr><td>EC1</td><td>St Luke's, Clerkenwell</td><td>Islington</td><td>1,672</td><td></td></tr>
+<tr><td>EC2</td><td>City of London, Shoreditch</td><td>City and County of the City of London, Hackney</td><td>876</td><td></td></tr>
+<tr><td>EC3</td><td>Monument, Tower Hill, Aldgate</td><td></td><td>409</td><td></td></tr>
+<tr><td>EC4</td><td>St Paul's, Blackfriars, Fleet Street</td><td></td><td>606</td><td></td></tr>
+<tr><td>N1</td><td>Canonbury, Barnsbury, St Pancras</td><td>Islington, Hackney</td><td>3,030</td><td></td></tr>
+<tr><td>N2</td><td>East Finchley, Coldfall</td><td>Haringey, Barnet</td><td>545</td><td></td></tr>
+<tr><td>N3</td><td>Church End, Finchley</td><td>Barnet</td><td>629</td><td></td></tr>
+<tr><td>N4</td><td>Finsbury Park, Stroud Green, Brownswood Park</td><td>Hackney, Haringey</td><td>870</td><td></td></tr>
+<tr><td>N5</td><td>Highbury</td><td>Islington</td><td>414</td><td></td></tr>
+<tr><td>N6</td><td>Highgate, Parliament Hill, Dartmouth Park</td><td>Camden, Haringey</td><td>494</td><td></td></tr>
+<tr><td>N7</td><td>Lower Holloway, Tufnell Park</td><td>Islington</td><td>902</td><td></td></tr>
+<tr><td>N8</td><td>Crouch End, Hornsey</td><td>Haringey</td><td>698</td><td></td></tr>
+<tr><td>N9</td><td>Lower Edmonton, Edmonton</td><td>Enfield</td><td>879</td><td></td></tr>
+<tr><td>N10</td><td>Muswell Hill, Fortis Green, Cranley Gardens</td><td>Haringey</td><td>508</td><td></td></tr>
+<tr><td>N11</td><td>New Southgate, Bounds Green, Brunswick Park</td><td>Barnet, Haringey</td><td>610</td><td></td></tr>
+<tr><td>N12</td><td>North Finchley, Woodside Park, Friern Barnet</td><td>Barnet</td><td>698</td><td></td></tr>
+<tr><td>N13</td><td>Palmers Green</td><td>Enfield</td><td>529</td><td></td></tr>
+<tr><td>N14</td><td>Oakwood, Osidge, Southgate</td><td>Enfield, Barnet</td><td>686</td><td></td></tr>
+<tr><td>N15</td><td>Harringay, South Tottenham, West Green</td><td>Haringey</td><td>715</td><td></td></tr>
+<tr><td>N16</td><td>Upper Clapton, Stamford Hill, Craven Walk</td><td>Hackney</td><td>1,125</td><td></td></tr>
+<tr><td>N17</td><td>Tottenham Hale</td><td>Haringey</td><td>1,126</td><td></td></tr>
+<tr><td>N18</td><td>Upper Edmonton</td><td>Enfield</td><td>548</td><td></td></tr>
+<tr><td>N19</td><td>Upper Holloway</td><td>Islington</td><td>642</td><td></td></tr>
+<tr><td>N20</td><td>Totteridge, Whetstone, Oakleigh Park</td><td>Barnet</td><td>534</td><td></td></tr>
+<tr><td>N21</td><td>Winchmore Hill, Grange Park, Highlands Village</td><td>Enfield</td><td>561</td><td></td></tr>
+<tr><td>N22</td><td>Alexandra Park, Bowes Park, Noel Park</td><td>Haringey, Enfield</td><td>719</td><td></td></tr>
+<tr><td>NW1</td><td>Regent's Park, Somers Town, Primrose Hill</td><td>Camden</td><td>2,695</td><td></td></tr>
+<tr><td>NW2</td><td>Cricklewood, Dollis Hill, Welsh Harp</td><td>Brent, Barnet</td><td>1,331</td><td></td></tr>
+<tr><td>NW3</td><td>Gospel Oak, Maitland Park, North End</td><td>Camden, Barnet</td><td>1,317</td><td></td></tr>
+<tr><td>NW4</td><td>West Hendon, Hendon</td><td>Barnet</td><td>758</td><td></td></tr>
+<tr><td>NW5</td><td>Kentish Town</td><td>Camden</td><td>896</td><td></td></tr>
+<tr><td>NW6</td><td>South Hampstead, West Hampstead, Kilburn</td><td>Camden, Brent</td><td>1,295</td><td></td></tr>
+<tr><td>NW7</td><td>Mill Hill</td><td>Barnet</td><td>803</td><td></td></tr>
+<tr><td>NW8</td><td>St John's Wood, Lisson Grove</td><td>City of Westminster</td><td>835</td><td></td></tr>
+<tr><td>NW9</td><td>Kingsbury, Queensbury, Colindale</td><td>Barnet, Brent</td><td>1,484</td><td></td></tr>
+<tr><td>NW10</td><td>North Acton, Neasden, Willesden Green</td><td>Brent, Ealing</td><td>1,848</td><td></td></tr>
+<tr><td>NW11</td><td>Golders Green, Hampstead Heath, Hampstead Garden Suburb</td><td>Barnet</td><td>833</td><td></td></tr>
+<tr><td>SE1</td><td>Lambeth, North Southwark, The Borough</td><td>Southwark, Lambeth</td><td>2,941</td><td></td></tr>
+<tr><td>SE2</td><td>Abbey Wood, Lesnes Abbey, Bostall Heath</td><td>Greenwich, Bexley</td><td>466</td><td></td></tr>
+<tr><td>SE3</td><td>Kidbrooke, Blackheath, Blackheath Park</td><td>Greenwich, Lewisham</td><td>797</td><td></td></tr>
+<tr><td>SE4</td><td>Brockley</td><td>Lewisham</td><td>465</td><td></td></tr>
+<tr><td>SE5</td><td>Camberwell</td><td>Southwark</td><td>880</td><td></td></tr>
+<tr><td>SE6</td><td>Bellingham, Catford</td><td>Lewisham</td><td>860</td><td></td></tr>
+<tr><td>SE7</td><td>Charlton, New Charlton</td><td>Greenwich</td><td>433</td><td></td></tr>
+<tr><td>SE8</td><td>St John's, Deptford</td><td>Lewisham</td><td>589</td><td></td></tr>
+<tr><td>SE9</td><td>New Eltham, Mottingham, Avery Hill</td><td>Greenwich, Bromley</td><td>1,211</td><td></td></tr>
+<tr><td>SE10</td><td>North Greenwich, Greenwich, Cripps Yard</td><td>Greenwich</td><td>849</td><td></td></tr>
+<tr><td>SE11</td><td>Vauxhall</td><td>Lambeth</td><td>496</td><td></td></tr>
+<tr><td>SE12</td><td>Lee, Grove Park</td><td>Lewisham</td><td>516</td><td></td></tr>
+<tr><td>SE13</td><td>Ladywell, Hither Green, Lewisham</td><td>Lewisham</td><td>733</td><td></td></tr>
+<tr><td>SE14</td><td>New Cross</td><td>Lewisham</td><td>420</td><td></td></tr>
+<tr><td>SE15</td><td>Peckham, Nunhead</td><td>Southwark</td><td>1,196</td><td></td></tr>
+<tr><td>SE16</td><td>Rotherhithe, Tavern Quay</td><td>Southwark</td><td>1,104</td><td></td></tr>
+<tr><td>SE17</td><td>Walworth, Newington</td><td>Southwark</td><td>682</td><td></td></tr>
+<tr><td>SE18</td><td>Plumstead, Shooters Hill, Plumstead Common</td><td>Greenwich</td><td>1,458</td><td></td></tr>
+<tr><td>SE19</td><td>Upper Norwood, Norwood New Town</td><td>Croydon</td><td>599</td><td></td></tr>
+<tr><td>SE20</td><td>Anerley, Penge</td><td>Bromley</td><td>484</td><td></td></tr>
+<tr><td>SE21</td><td>Dulwich, West Dulwich, Dulwich Village</td><td>Southwark, Lambeth</td><td>298</td><td></td></tr>
+<tr><td>SE22</td><td>East Dulwich</td><td>Southwark</td><td>507</td><td></td></tr>
+<tr><td>SE23</td><td>Forest Hill, Honor Oak, Honor Oak Park</td><td>Lewisham, Southwark</td><td>626</td><td></td></tr>
+<tr><td>SE24</td><td>Brockwell Park, Herne Hill</td><td>Lambeth, Southwark</td><td>295</td><td></td></tr>
+<tr><td>SE25</td><td>South Norwood, Woodside</td><td>Croydon</td><td>638</td><td></td></tr>
+<tr><td>SE26</td><td>Upper Sydenham, Lower Sydenham, Bell Green</td><td>Lewisham</td><td>627</td><td></td></tr>
+<tr><td>SE27</td><td>West Norwood, Tulse Hill</td><td>Lambeth</td><td>377</td><td></td></tr>
+<tr><td>SE28</td><td>Thamesmead, West Thamesmead</td><td>Greenwich</td><td>438</td><td></td></tr>
+<tr><td>SW1</td><td>Westminster, Pimlico, Belgravia</td><td>City of Westminster</td><td>2,563</td><td></td></tr>
+<tr><td>SW2</td><td>Streatham Hill</td><td>Lambeth</td><td>1,035</td><td></td></tr>
+<tr><td>SW3</td><td>Chelsea</td><td>Kensington and Chelsea</td><td>867</td><td></td></tr>
+<tr><td>SW4</td><td>Clapham Park, Clapham Common, Stockwell</td><td>Lambeth, Wandsworth</td><td>936</td><td></td></tr>
+<tr><td>SW5</td><td>Earl's Court</td><td>Kensington and Chelsea</td><td>306</td><td></td></tr>
+<tr><td>SW6</td><td>Sands End, Walham Green, Parsons Green</td><td>Hammersmith and Fulham</td><td>1,506</td><td></td></tr>
+<tr><td>SW7</td><td>South Kensington, Knightsbridge, Brompton</td><td>Kensington and Chelsea, City of Westminster</td><td>638</td><td></td></tr>
+<tr><td>SW8</td><td>Nine Elms, South Lambeth</td><td>Wandsworth, Lambeth</td><td>862</td><td></td></tr>
+<tr><td>SW9</td><td>Brixton, Kennington</td><td>Lambeth</td><td>970</td><td></td></tr>
+<tr><td>SW10</td><td>West Brompton</td><td>Kensington and Chelsea</td><td>467</td><td></td></tr>
+<tr><td>SW11</td><td>Wandsworth Common, Clapham Junction, Battersea</td><td>Wandsworth</td><td>1,526</td><td></td></tr>
+<tr><td>SW12</td><td>Balham</td><td>Wandsworth</td><td>594</td><td></td></tr>
+<tr><td>SW13</td><td>Barnes</td><td>Richmond upon Thames</td><td>371</td><td></td></tr>
+<tr><td>SW14</td><td>East Sheen, Mortlake</td><td>Richmond upon Thames</td><td>366</td><td></td></tr>
+<tr><td>SW15</td><td>Roehampton, Putney Heath, Putney Vale</td><td>Wandsworth, Kingston upon Thames</td><td>1,224</td><td></td></tr>
+<tr><td>SW16</td><td>Streatham Vale, Streatham Park, Streatham</td><td>Lambeth, Wandsworth</td><td>1,356</td><td></td></tr>
+<tr><td>SW17</td><td>Upper Tooting, Tooting Graveney, Tooting Bec Common</td><td>Wandsworth</td><td>1,004</td><td></td></tr>
+<tr><td>SW18</td><td>Southfields, Earlsfield, Wandsworth</td><td>Wandsworth</td><td>1,241</td><td></td></tr>
+<tr><td>SW19</td><td>Wimbledon Common, Wimbledon Park, Collier's Wood</td><td>Merton, Wandsworth</td><td>1,651</td><td></td></tr>
+<tr><td>SW20</td><td>Raynes Park, Copse Hill, Bushey Mead</td><td>Merton</td><td>570</td><td></td></tr>
+<tr><td>W1</td><td>Marylebone, Mayfair, Fitzrovia</td><td>City of Westminster, Camden</td><td>8,130</td><td></td></tr>
+<tr><td>W2</td><td>Bayswater, Paddington</td><td>City of Westminster</td><td>1,125</td><td></td></tr>
+<tr><td>W3</td><td>East Acton, West Acton, South Acton</td><td>Ealing, Hammersmith and Fulham</td><td>1,160</td><td></td></tr>
+<tr><td>W4</td><td>Grove Park, Gunnersbury, Bedford Park</td><td>Hounslow, Ealing</td><td>1,020</td><td></td></tr>
+<tr><td>W5</td><td>Ealing</td><td>Ealing</td><td>1,004</td><td></td></tr>
+<tr><td>W6</td><td>Brook Green, Hammersmith</td><td>Hammersmith and Fulham</td><td>775</td><td></td></tr>
+<tr><td>W7</td><td>Hanwell</td><td>Ealing</td><td>511</td><td></td></tr>
+<tr><td>W8</td><td>Kensington</td><td>Kensington and Chelsea</td><td>685</td><td></td></tr>
+<tr><td>W9</td><td>West Kilburn, Maida Vale, Westbourne Green</td><td>City of Westminster</td><td>579</td><td></td></tr>
+<tr><td>W10</td><td>North Kensington, Kensal Town</td><td>Kensington and Chelsea</td><td>693</td><td></td></tr>
+<tr><td>W11</td><td>Notting Hill</td><td>Kensington and Chelsea</td><td>731</td><td></td></tr>
+<tr><td>W12</td><td>Shepherd's Bush, Wormwood Scrubs</td><td>Hammersmith and Fulham</td><td>822</td><td></td></tr>
+<tr><td>W13</td><td>West Ealing</td><td>Ealing</td><td>594</td><td></td></tr>
+<tr><td>W14</td><td>West Kensington</td><td>Hammersmith and Fulham</td><td>640</td><td></td></tr>
+<tr><td>WC1</td><td>Bloomsbury, Finsbury</td><td>Islington, Camden</td><td>1,491</td><td></td></tr>
+<tr><td>WC2</td><td>Strand, Holborn, St Giles</td><td>City of Westminster, Camden</td><td>1,049</td><td></td></tr>
+<tr><td>HA0</td><td>Sudbury, Alperton</td><td>Brent</td><td>862</td><td></td></tr>
+<tr><td>HA1</td><td>Harrow on the Hill, Greenhill, Harrow</td><td>Harrow</td><td>957</td><td></td></tr>
+<tr><td>HA2</td><td>Headstone, South Harrow, West Harrow</td><td>Harrow</td><td>966</td><td></td></tr>
+<tr><td>HA3</td><td>Harrow Weald, Wealdstone, Belmont</td><td>Harrow</td><td>1,261</td><td></td></tr>
+<tr><td>HA4</td><td>South Ruislip, Ruislip Manor, West Ruislip</td><td>Hillingdon</td><td>1,135</td><td></td></tr>
+<tr><td>HA5</td><td>Eastcote, Hatch End, Pinner Green</td><td>Harrow, Hillingdon</td><td>1,095</td><td></td></tr>
+<tr><td>HA6</td><td>Northwood Hills, Northwood, Eastbury</td><td>Three Rivers, Hillingdon</td><td>719</td><td></td></tr>
+<tr><td>HA7</td><td>Stanmore</td><td>Harrow</td><td>847</td><td></td></tr>
+<tr><td>HA8</td><td>Burnt Oak, Little Stanmore, Canons Park</td><td>Barnet, Harrow</td><td>1,400</td><td></td></tr>
+<tr><td>HA9</td><td>Wembley Park, North Wembley, Preston</td><td>Brent</td><td>1,006</td><td></td></tr>
+<tr><td>UB1</td><td>Dormer's Wells, Southall</td><td>Ealing</td><td>616</td><td></td></tr>
+<tr><td>UB2</td><td>Norwood Green, North Hyde</td><td>Hounslow, Ealing</td><td>532</td><td></td></tr>
+<tr><td>UB3</td><td>Cranford, Harlington, Hayes</td><td>Hillingdon</td><td>993</td><td></td></tr>
+<tr><td>UB4</td><td>Hayes</td><td></td><td>704</td><td></td></tr>
+<tr><td>UB5</td><td>Yeading, Northolt</td><td>Ealing</td><td>837</td><td></td></tr>
+<tr><td>UB6</td><td>Perivale, Greenford</td><td>Ealing</td><td>861</td><td></td></tr>
+<tr><td>UB7</td><td>Sipson, Harmondsworth, Longford</td><td>Hillingdon</td><td>631</td><td></td></tr>
+<tr><td>UB8</td><td>Colham Green, Cowley, Cowley Peachey</td><td>Hillingdon</td><td>821</td><td></td></tr>
+<tr><td>UB9</td><td>Denham Green, Harefield, New Denham</td><td>Buckinghamshire, Hillingdon</td><td>431</td><td></td></tr>
+<tr><td>UB10</td><td>Ickenham, North Hillingdon, Hayes End</td><td>Hillingdon</td><td>713</td><td></td></tr>
+<tr><td>UB11</td><td>Stockley Park</td><td></td><td>18</td><td></td></tr>
+<tr><td>TW1</td><td>St Margarets, Twickenham</td><td>Richmond upon Thames</td><td>664</td><td></td></tr>
+<tr><td>TW2</td><td>Whitton</td><td>Richmond upon Thames</td><td>558</td><td></td></tr>
+<tr><td>TW3</td><td>Hounslow West, Lampton, Hounslow</td><td>Hounslow</td><td>785</td><td></td></tr>
+<tr><td>TW4</td><td>Hounslow Heath</td><td></td><td>428</td><td></td></tr>
+<tr><td>TW5</td><td>Heston</td><td>Hounslow</td><td>401</td><td></td></tr>
+<tr><td>TW6</td><td>Hatton</td><td>Hillingdon</td><td>123</td><td></td></tr>
+<tr><td>TW7</td><td>Osterley, Spring Grove, Woodlands</td><td>Hounslow</td><td>763</td><td></td></tr>
+<tr><td>TW8</td><td>Brentford End, Brentford</td><td>Hounslow</td><td>536</td><td></td></tr>
+<tr><td>TW9</td><td>Kew, North Sheen, Richmond upon Thames</td><td>Richmond upon Thames</td><td>597</td><td></td></tr>
+<tr><td>TW10</td><td>Ham, Petersham</td><td>Richmond upon Thames</td><td>518</td><td></td></tr>
+<tr><td>TW11</td><td>Teddington</td><td>Richmond upon Thames</td><td>557</td><td></td></tr>
+<tr><td>TW12</td><td>Hampton Hill, Hampton</td><td>Richmond upon Thames</td><td>561</td><td></td></tr>
+<tr><td>TW13</td><td>Hanworth, Lower Feltham, Feltham</td><td>Hounslow</td><td>692</td><td></td></tr>
+<tr><td>TW14</td><td>East Bedfont, North Feltham</td><td>Hounslow</td><td>477</td><td></td></tr>
+<tr><td>TW15</td><td>Ashford, Chattern Hill, Ashford Common</td><td>Spelthorne</td><td>658</td><td></td></tr>
+<tr><td>TW16</td><td>Sunbury-on-Thames, Sunbury Common, Kempton Park</td><td>Spelthorne</td><td>539</td><td></td></tr>
+<tr><td>TW17</td><td>Lower Halliford, Towpath, Ash Estates</td><td>Spelthorne, Elmbridge</td><td>417</td><td></td></tr>
+<tr><td>TW18</td><td>Staines-upon-Thames, Church Lammas, Knowle Green</td><td>Spelthorne, Windsor and Maidenhead</td><td>745</td><td></td></tr>
+<tr><td>TW19</td><td>Sunnymeads, Wraysbury, Stanwell</td><td>Spelthorne, Windsor and Maidenhead</td><td>386</td><td></td></tr>
+<tr><td>TW20</td><td>Egham, Englefield Green, Egham Hythe</td><td>Runnymede</td><td>659</td><td></td></tr>
+<tr><td>KT1</td><td>Hampton Wick, Norbiton, Kingston upon Thames</td><td>Kingston upon Thames, Richmond upon Thames</td><td>684</td><td></td></tr>
+<tr><td>KT2</td><td>Kingston Hill</td><td>Kingston upon Thames</td><td>685</td><td></td></tr>
+<tr><td>KT3</td><td>Coombe, Old Malden, Motspur Park</td><td>Kingston upon Thames, Merton</td><td>751</td><td></td></tr>
+<tr><td>KT4</td><td>Worcester Park</td><td>Epsom and Ewell, Kingston upon Thames</td><td>519</td><td></td></tr>
+<tr><td>KT5</td><td>Tolworth, Berrylands</td><td>Kingston upon Thames</td><td>374</td><td></td></tr>
+<tr><td>KT6</td><td>Southborough, Seething Wells, Long Ditton</td><td>Kingston upon Thames, Elmbridge</td><td>748</td><td></td></tr>
+<tr><td>KT7</td><td>Thames Ditton, Weston Green</td><td>Elmbridge</td><td>259</td><td></td></tr>
+<tr><td>KT8</td><td>Hampton Court, West Molesey, East Molesey</td><td>Elmbridge, Richmond upon Thames</td><td>434</td><td></td></tr>
+<tr><td>KT9</td><td>Chessington, Hook, Malden Rushett</td><td>Kingston upon Thames</td><td>392</td><td></td></tr>
+<tr><td>KT10</td><td>Esher, Lower Green, West End</td><td>Elmbridge</td><td>633</td><td></td></tr>
+<tr><td>KT11</td><td>Fairmile, Stoke D'Abernon, Hatchford</td><td>Elmbridge, Guildford</td><td>525</td><td></td></tr>
+<tr><td>KT12</td><td>Walton-on-Thames, Ashley Park, Rydens</td><td>Elmbridge</td><td>1,000</td><td></td></tr>
+<tr><td>KT13</td><td>Weybridge, Oatlands Park, Hamm Court Estate</td><td>Elmbridge, Runnymede</td><td>797</td><td></td></tr>
+<tr><td>KT14</td><td>West Byfleet, Byfleet</td><td>Woking</td><td>398</td><td></td></tr>
+<tr><td>KT15</td><td>Addlestone, Hamm Moor, Addlestonemoor</td><td>Runnymede</td><td>759</td><td></td></tr>
+<tr><td>KT16</td><td>Chertsey, St Ann's Hill, Fan Grove</td><td>Runnymede</td><td>634</td><td></td></tr>
+<tr><td>KT17</td><td>Ewell, East Ewell, Nork</td><td>Epsom and Ewell, Reigate and Banstead</td><td>731</td><td></td></tr>
+<tr><td>KT18</td><td>Woodcote, The Wells, Headley</td><td>Epsom and Ewell, Mole Valley</td><td>510</td><td></td></tr>
+<tr><td>KT19</td><td>Epsom, West Ewell, Manor Park</td><td>Epsom and Ewell</td><td>729</td><td></td></tr>
+<tr><td>KT20</td><td>Kingswood Warren, Hogden Bottom, Kingswood</td><td>Reigate and Banstead, Mole Valley</td><td>671</td><td></td></tr>
+<tr><td>KT21</td><td>Lower Ashtead, Ashtead Common, Ashtead</td><td>Mole Valley</td><td>376</td><td></td></tr>
+<tr><td>KT22</td><td>Leatherhead, Tyrrell's Wood, Givons Grove</td><td>Mole Valley, Elmbridge</td><td>900</td><td></td></tr>
+<tr><td>KT23</td><td>Little Bookham, Great Bookham, Isle of Wight</td><td>Mole Valley</td><td>376</td><td></td></tr>
+<tr><td>KT24</td><td>Effingham Common, Effingham Junction, West Horsley</td><td>Guildford</td><td>388</td><td></td></tr>
+<tr><td>SM1</td><td>Rosehill, Benhilton, Sutton</td><td>Sutton</td><td>847</td><td></td></tr>
+<tr><td>SM2</td><td>Cheam, Carshalton Beeches, Belmont</td><td>Sutton</td><td>591</td><td></td></tr>
+<tr><td>SM3</td><td>North Cheam</td><td>Sutton</td><td>380</td><td></td></tr>
+<tr><td>SM4</td><td>Lower Morden, Morden Park, Morden</td><td>Merton</td><td>581</td><td></td></tr>
+<tr><td>SM5</td><td>Little Woodcote, St Helier, The Wrythe</td><td>Sutton</td><td>709</td><td></td></tr>
+<tr><td>SM6</td><td>South Beddington, Roundshaw, Hackbridge</td><td>Sutton</td><td>754</td><td></td></tr>
+<tr><td>SM7</td><td>Banstead, Woodmansterne</td><td>Reigate and Banstead</td><td>468</td><td></td></tr>
+<tr><td>CR0</td><td>Beddington, New Addington, Monks Orchard</td><td>Croydon, Sutton</td><td>2,792</td><td></td></tr>
+<tr><td>CR2</td><td>Sanderstead, South Croydon, Selsdon</td><td>Croydon</td><td>998</td><td></td></tr>
+<tr><td>CR3</td><td>Caterham, The Ridge, Chaldon</td><td>Tandridge</td><td>772</td><td></td></tr>
+<tr><td>CR4</td><td>Beddington Corner, Mitcham</td><td>Merton, Sutton</td><td>912</td><td></td></tr>
+<tr><td>CR5</td><td>Old Coulsdon, Chipstead, Hooley</td><td>Reigate and Banstead, Croydon</td><td>701</td><td></td></tr>
+<tr><td>CR6</td><td>Warlingham, Greatpark, Farleigh</td><td>Tandridge</td><td>257</td><td></td></tr>
+<tr><td>CR7</td><td>Thornton Heath, Norbury</td><td>Croydon</td><td>609</td><td></td></tr>
+<tr><td>CR8</td><td>Kenley, Woodcote, Russell Hill</td><td>Croydon</td><td>804</td><td></td></tr>
+<tr><td>CR9</td><td>Croydon</td><td>Croydon</td><td>125</td><td></td></tr>
+<tr><td>BR1</td><td>Downham, Bickley, Sundridge</td><td>Bromley, Lewisham</td><td>1,256</td><td></td></tr>
+<tr><td>BR2</td><td>Bromley Common, Shortlands, Hayes</td><td>Bromley</td><td>1,007</td><td></td></tr>
+<tr><td>BR3</td><td>Park Langley, Eden Park, Elmers End</td><td>Bromley</td><td>1,123</td><td></td></tr>
+<tr><td>BR4</td><td>West Wickham, Coney Hall</td><td>Bromley</td><td>371</td><td></td></tr>
+<tr><td>BR5</td><td>St Paul's Cray, Petts Wood, St Mary Cray</td><td>Bromley</td><td>934</td><td></td></tr>
+<tr><td>BR6</td><td>Chelsfield, Locksbottom, Crofton</td><td>Bromley, Sevenoaks</td><td>1,133</td><td></td></tr>
+<tr><td>BR7</td><td>Chislehurst West, Elmstead, Chislehurst</td><td>Bromley</td><td>461</td><td></td></tr>
+<tr><td>BR8</td><td>Swanley, Hextable, Crockenhill</td><td>Sevenoaks, Bromley</td><td>488</td><td></td></tr>
+<tr><td>DA1</td><td>Dartford Marshes, The Bridge, Temple Hill</td><td>Dartford, Bexley</td><td>1,264</td><td></td></tr>
+<tr><td>DA2</td><td>Dartford, Wilmington, Crossways</td><td>Dartford</td><td>516</td><td></td></tr>
+<tr><td>DA3</td><td>Hartley Hill, Whitehill, Hartley</td><td>Sevenoaks, Dartford</td><td>355</td><td></td></tr>
+<tr><td>DA4</td><td>Eynsford, Farningham, Sutton at Hone</td><td>Sevenoaks, Dartford</td><td>243</td><td></td></tr>
+<tr><td>DA5</td><td>Old Bexley, Joyden's Wood, Coldblow</td><td>Bexley, Dartford</td><td>439</td><td></td></tr>
+<tr><td>DA6</td><td>Bexleyheath</td><td></td><td>250</td><td></td></tr>
+<tr><td>DA7</td><td>Bexleyheath, Barnehurst, West Heath</td><td>Bexley</td><td>673</td><td></td></tr>
+<tr><td>DA8</td><td>Slade Green, Northumberland Heath, North End</td><td>Bexley, Dartford</td><td>659</td><td></td></tr>
+<tr><td>DA9</td><td>Swanscombe, Greenhithe, Knockhall</td><td>Dartford</td><td>344</td><td></td></tr>
+<tr><td>DA10</td><td>Ebbsfleet Valley</td><td>Dartford</td><td>287</td><td></td></tr>
+<tr><td>DA11</td><td>Gravesend, Northfleet, New House</td><td>Gravesham</td><td>855</td><td></td></tr>
+<tr><td>DA12</td><td>Singlewell, Riverview Park, Denton</td><td>Gravesham</td><td>960</td><td></td></tr>
+<tr><td>DA13</td><td>Hook Green, Meopham Green, Meopham</td><td>Gravesham, Dartford</td><td>377</td><td></td></tr>
+<tr><td>DA14</td><td>Foots Cray, North Cray, Upper Ruxley</td><td>Bexley, Bromley</td><td>510</td><td></td></tr>
+<tr><td>DA15</td><td>Blackfen, Longlands, Sidcup</td><td>Bexley</td><td>498</td><td></td></tr>
+<tr><td>DA16</td><td>Welling, Falconwood, East Wickham</td><td>Bexley, Greenwich</td><td>566</td><td></td></tr>
+<tr><td>DA17</td><td>Lower Belvedere, Upper Belvedere, Lessness Heath</td><td>Bexley</td><td>342</td><td></td></tr>
+<tr><td>DA18</td><td>Erith Marshes</td><td></td><td>68</td><td></td></tr>
+<tr><td>RM1</td><td>Rise Park, Chase Cross, Romford</td><td>Havering</td><td>517</td><td></td></tr>
+<tr><td>RM2</td><td>Gidea Park</td><td>Havering</td><td>268</td><td></td></tr>
+<tr><td>RM3</td><td>Harold Hill, Harold Wood, Noak Hill</td><td>Havering</td><td>925</td><td></td></tr>
+<tr><td>RM4</td><td>Havering-atte-Bower, Stapleford Abbotts, Lambourne End</td><td>Epping Forest, Havering</td><td>160</td><td></td></tr>
+<tr><td>RM5</td><td>Collier Row, Marks Gate</td><td>Havering, Barking and Dagenham</td><td>380</td><td></td></tr>
+<tr><td>RM6</td><td>Chadwell Heath, Little Heath</td><td>Barking and Dagenham, Redbridge</td><td>530</td><td></td></tr>
+<tr><td>RM7</td><td>Rush Green</td><td>Havering</td><td>570</td><td></td></tr>
+<tr><td>RM8</td><td>Becontree Heath</td><td>Barking and Dagenham</td><td>587</td><td></td></tr>
+<tr><td>RM9</td><td>Becontree</td><td>Barking and Dagenham</td><td>575</td><td></td></tr>
+<tr><td>RM10</td><td>Dagenham</td><td>Barking and Dagenham</td><td>582</td><td></td></tr>
+<tr><td>RM11</td><td>Emerson Park, Ardleigh Green, Hornchurch</td><td>Havering</td><td>571</td><td></td></tr>
+<tr><td>RM12</td><td>Elm Park</td><td>Havering</td><td>624</td><td></td></tr>
+<tr><td>RM13</td><td>South Hornchurch, Wennington, Rainham</td><td>Havering</td><td>658</td><td></td></tr>
+<tr><td>RM14</td><td>Cranham, Corbets Tey, Bulphan</td><td>Havering, Thurrock</td><td>618</td><td></td></tr>
+<tr><td>RM15</td><td>Aveley, South Ockendon</td><td>Thurrock</td><td>574</td><td></td></tr>
+<tr><td>RM16</td><td>South Stifford, Chadwell St Mary, Chafford Hundred</td><td>Thurrock</td><td>698</td><td></td></tr>
+<tr><td>RM17</td><td>Grays, Little Thurrock</td><td>Thurrock</td><td>533</td><td></td></tr>
+<tr><td>RM18</td><td>Tilbury, Thurrock Park, East Tilbury</td><td>Thurrock</td><td>333</td><td></td></tr>
+<tr><td>RM19</td><td>Purfleet-on-Thames</td><td>Thurrock</td><td>143</td><td></td></tr>
+<tr><td>RM20</td><td>West Thurrock</td><td>Thurrock</td><td>161</td><td></td></tr>
+<tr><td>IG1</td><td>Cranbrook, Loxford, Ilford</td><td>Redbridge</td><td>912</td><td></td></tr>
+<tr><td>IG2</td><td>Aldborough Hatch, Gants Hill, Newbury Park</td><td>Redbridge</td><td>413</td><td></td></tr>
+<tr><td>IG3</td><td>Goodmayes, Seven Kings</td><td>Redbridge</td><td>491</td><td></td></tr>
+<tr><td>IG4</td><td>Redbridge</td><td>Redbridge</td><td>138</td><td></td></tr>
+<tr><td>IG5</td><td>Clayhall</td><td>Redbridge</td><td>238</td><td></td></tr>
+<tr><td>IG6</td><td>Barkingside, Fairlop, Fullwell Cross</td><td>Redbridge</td><td>568</td><td></td></tr>
+<tr><td>IG7</td><td>Chigwell, Hainault, Grange Hill</td><td>Epping Forest, Redbridge</td><td>499</td><td></td></tr>
+<tr><td>IG8</td><td>Woodford Green, Woodford Wells, Woodford Bridge</td><td>Redbridge, Waltham Forest</td><td>793</td><td></td></tr>
+<tr><td>IG9</td><td>Buckhurst Hill</td><td>Epping Forest</td><td>291</td><td></td></tr>
+<tr><td>IG10</td><td>Loughton, Debden Green, High Beech</td><td>Epping Forest</td><td>735</td><td></td></tr>
+<tr><td>IG11</td><td>Barking Riverside, Creekmouth, Barking</td><td>Barking and Dagenham</td><td>1,025</td><td></td></tr>
+<tr><td>EN1</td><td>Enfield Town, Bush Hill Park, Forty Hill</td><td>Enfield</td><td>956</td><td></td></tr>
+<tr><td>EN2</td><td>World's End, Crews Hill, Botany Bay</td><td>Enfield</td><td>835</td><td></td></tr>
+<tr><td>EN3</td><td>Ponders End, Enfield Highway, Enfield Wash</td><td>Enfield</td><td>1,003</td><td></td></tr>
+<tr><td>EN4</td><td>Hadley Wood, Cockfosters, Barnet</td><td>Enfield, Barnet</td><td>568</td><td></td></tr>
+<tr><td>EN5</td><td>Chipping Barnet, New Barnet, Arkley</td><td>Barnet, Hertsmere</td><td>1,045</td><td></td></tr>
+<tr><td>EN6</td><td>Potters Bar, Little Heath, Swanley Bar</td><td>Hertsmere, Welwyn Hatfield</td><td>872</td><td></td></tr>
+<tr><td>EN7</td><td>Rosedale, Hammond Street, Flamstead End</td><td>Broxbourne</td><td>514</td><td></td></tr>
+<tr><td>EN8</td><td>Cheshunt, Waltham Cross, Holdbrook</td><td>Broxbourne</td><td>914</td><td></td></tr>
+<tr><td>EN9</td><td>Waltham Abbey, Nazeing Gate, Lower Nazeing</td><td>Epping Forest</td><td>685</td><td></td></tr>
+<tr><td>EN10</td><td>Broxbourne, Turnford, Wormley</td><td>Broxbourne, East Hertfordshire</td><td>432</td><td></td></tr>
+<tr><td>EN11</td><td>Hoddesdon, Rye Park, Dobb's Weir</td><td>Broxbourne, Epping Forest</td><td>659</td><td></td></tr>
+</tbody>
+</table></div>
+<h2>What the letters mean</h2>
+<p class="text">E is East, EC East Central, N North, NW North West, SE South East, SW South West, W West and WC West Central. In each group the number 1 is the district nearest the centre. The others were numbered by the alphabet of their old sorting offices and not by distance: SE2 is Abbey Wood, at the edge of the city, while SE11 is Kennington, close to the centre. Outer areas use the letters of a town: BR Bromley, CR Croydon, DA Dartford, EN Enfield, HA Harrow, IG Ilford, KT Kingston, RM Romford, SM Sutton, TW Twickenham and UB Southall (Uxbridge). Some of their districts lie outside Greater London.</p>
+<h2>About the data</h2>
+<p class="text">There is no free official file of postcode borders. We drew these from the 1,744,923 postcodes in Code-Point Open, the open list of Ordnance Survey: every place belongs to the district of the nearest postcode. The lines are therefore close to the real ones, but not official. As a check we left out one postcode in fifty: 94.8% of those in London fell inside their own district and 99.7% within 500 metres of it.</p>
+<p class="text">Postcodes that belong to a single company or sorting office, such as E98 or SW95, are not drawn. Northern Ireland is one area, BT, because its postcodes are not in the open list. Jersey, Guernsey and the Isle of Man are not on the map.</p>
+<p class="text small">Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026. Used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. The coast and Northern Ireland come from Natural Earth (public domain).</p>
+<h2>The same map with your sales data</h2>
+<p class="text">In Odoo, our <a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Sales Region Map</a> colours the postcode areas from your orders and invoices.</p>
+<p class="text"><a href="/uk-postcode-map/">Postcode map of the whole UK</a> · <a href="/maps/">Free maps of 55 countries</a> · <a href="/3-digit-zip-code-map/">US ZIP code map</a></p>
+<p class="small">Made with the help of AI by Geoteam, MB, company code 307156072, Lithuania. If you find a mistake, <a href="mailto:support@geoteam.app">tell us</a>. <a href="/">Our products</a></p>
+<script src="/3-digit-zip-code-map/map.js"></script>
+<script src="/uk-postcode-map/uk.js"></script>
+<script src="/uk-postcode-map/app.js"></script>
+</body>
+</html>

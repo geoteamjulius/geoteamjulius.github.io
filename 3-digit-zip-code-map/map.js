@@ -1,5 +1,5 @@
 "use strict";
-/* Drawing and reading of the 3-digit ZIP map. Used by the page and by tools/zip3-pages.mjs, which writes the files. */
+/* Drawing and reading of the 3-digit ZIP map and, with uk-postcode-map/uk.js, of the UK postcode maps. Used by the pages and by tools/zip3-pages.mjs and tools/uk-pages.mjs, which write the files. */
 const ZIP3 = (() => {
     const SEQ = { 1: ["#338ced"], 2: ["#84b9f3", "#1b64be"], 3: ["#9dc8f7", "#338ced", "#0f4a96"], 4: ["#cce3fd", "#84b9f3", "#1e6fce", "#0f4a96"], 5: ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"] };
     const NONE = "#e6e9ed";
@@ -42,23 +42,36 @@ const ZIP3 = (() => {
         for (const c of l) { if (c === '"') { quoted = !quoted; } else if (c === sep && !quoted) { out.push(cell); cell = ""; } else { cell += c; } }
         return [...out, cell].map((c) => c.trim());
     }
-    function read(m, text) {
+    /* US ZIP codes. Another kind of code brings its own three functions: split a line, tell a heading, and find {id} or {why}. */
+    const US = {
+        cells, heading: (zip) => !/\d/.test(zip),
+        place(m, rows) {
+            const short = rows.length > 0 && rows.every((r) => !/\d{4}/.test(r.zip));
+            return (r) => {
+                const c = short ? /^(\d{1,3})$/.exec(r.zip) : /^(\d{4,5})(?:[-\s]*\d{4})?-?$/.exec(r.zip), five = c && c[1].padStart(short ? 3 : 5, "0"), id = c && five.slice(0, 3);
+                return /^\d{5} \d{4}$/.test(r.line) ? { why: "a ZIP+4 code or a number? Put a tab or a semicolon between them" } : !id ? { why: "not a US ZIP code" } : !m.by[id] || five === "96799" ? { why: "this ZIP code is not on the map" } : { id };
+            };
+        },
+        columns: "more than one column after the ZIP code",
+    };
+    function read(m, text, kind = US) {
         const rows = text.split(/\r?\n/).map((l, i) => ({ n: i + 1, line: l.trim() })).filter((e) => e.line);
-        for (const r of rows) { const [zip, ...rest] = cells(r.line); r.zip = zip.replace(/^'/, ""); r.vals = rest.filter(Boolean); r.unclear = /^\d{5} \d{4}$/.test(r.line); }
-        if (rows.length && !/\d/.test(rows[0].zip) && rows[0].vals.every((v) => number(v) === null)) { rows.shift(); } // heading
+        for (const r of rows) { const [zip, ...rest] = kind.cells(r.line); r.zip = zip.replace(/^'/, ""); r.vals = rest.filter(Boolean); }
+        if (rows.length && kind.heading(rows[0].zip) && rows[0].vals.every((v) => number(v) === null)) { rows.shift(); } // heading
         const plain = rows.filter((r) => r.vals.length === 1).map((r) => (bare(r.vals[0]) || { t: "" }).t), eu = plain.some((t) => EU_ONLY.test(t)), mixed = eu && plain.some((t) => US_ONLY.test(t));
-        const short = rows.length > 0 && rows.every((r) => !/\d{4}/.test(r.zip)), counted = rows.every((r) => !r.vals.length), sums = {}, bad = [];
-        let used = 0, total = 0, three = "";
+        const place = kind.place(m, rows), counted = rows.every((r) => !r.vals.length), sums = {}, bad = [];
+        let used = 0, total = 0, three = "", out = 0;
         for (const r of rows) {
-            const c = short ? /^(\d{1,3})$/.exec(r.zip) : /^(\d{4,5})(?:[-\s]*\d{4})?-?$/.exec(r.zip), five = c && c[1].padStart(short ? 3 : 5, "0"), id = c && five.slice(0, 3), t = r.vals.length === 1 ? (bare(r.vals[0]) || { t: "" }).t : "";
+            const at = place(r), id = at.id, t = r.vals.length === 1 ? (bare(r.vals[0]) || { t: "" }).t : "";
             const v = counted ? 1 : r.vals.length === 1 && !(mixed && /[.,]/.test(t)) ? number(r.vals[0], eu) : null;
-            const why = r.unclear ? "a ZIP+4 code or a number? Put a tab or a semicolon between them" : !id ? "not a US ZIP code" : !m.by[id] || five === "96799" ? "this ZIP code is not on the map" : r.vals.length > 1 ? "more than one column after the ZIP code" : v === null ? (mixed && t ? "1.234,5 and 1,234.5 are mixed in this list" : "no number") : "";
+            if (at.out) { out++; continue; } // a good code in a part of the country that this map does not show
+            const why = at.why ? at.why : r.vals.length > 1 ? kind.columns : v === null ? (mixed && t ? "1.234,5 and 1,234.5 are mixed in this list" : "no number") : "";
             if (why) { bad.push([r.n, r.line, why]); continue; }
             if (!eu && !three && THREE.test(t)) { three = t; }
             sums[id] = (sums[id] || 0) + v; used++; total += v;
         }
         const note = three ? `${three} was read as a decimal number. If you mean ${three.replace(".", "")}, remove the dots.` : eu && !mixed ? "Numbers were read the European way: 1.234,5 is 1,234.5." : "";
-        return { sums, bad, used, total, counted, note, rows: rows.length };
+        return { sums, bad, used, total, out, counted, note, rows: rows.length };
     }
     const show = (v) => v.toLocaleString("en-US", { maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 2 });
     function classes(sums) {
@@ -71,13 +84,13 @@ const ZIP3 = (() => {
     }
 
     /* view: [x, y, w, h] in map units; px: width on screen, which limits the text size. */
-    function svg(m, { labels = false, fill = null, legend = [], view = null, px = m.w, plain = "#d0d8e1", ids = false, title = "" } = {}) {
-        const v = view || [0, 0, m.w, m.h], k = px / v[2], u = 1 / k, cap = 13 * u, need = 44 + 6.8 * Math.max(0, ...legend.map((l) => l[1].length)), cols = Math.max(1, Math.min(legend.length, Math.floor((px - 10) / need))), step = Math.min(170, Math.max(need, (px - 20) / cols)) * u, foot = legend.length ? (12 + 22 * Math.ceil(legend.length / cols)) * u : 0;
+    function svg(m, { labels = false, fill = null, legend = [], view = null, px = m.w, plain = "#d0d8e1", ids = false, prefix = "zip", credit = "", title = "" } = {}) {
+        const v = view || [0, 0, m.w, m.h], k = px / v[2], u = 1 / k, cap = 13 * u, need = 44 + 6.8 * Math.max(0, ...legend.map((l) => l[1].length)), cols = Math.max(1, Math.min(legend.length, Math.floor((px - 10) / need))), step = Math.min(170, Math.max(need, (px - 20) / cols)) * u, foot = legend.length ? (12 + 22 * Math.ceil(legend.length / cols)) * u : 0, by = !credit ? [] : px < 760 ? credit.split(/(?<=, )(?=Royal|National)/) : [credit], line = by.length ? (4 + 10 * by.length) * u : 0;
         const inside = (r) => r.box[2] > v[0] && r.box[0] < v[0] + v[2] && r.box[3] > v[1] && r.box[1] < v[1] + v[3], list = m.f.filter(inside), of = (r) => (fill ? fill[r.i] || NONE : plain);
-        const paths = list.map((r) => `<path ${ids ? `id="zip-${r.i}"` : `data-z="${r.i}"`} d="${r.d}" fill="${of(r)}">${ids ? `<title>${esc(r.n)}</title>` : ""}</path>`).join("");
+        const paths = list.map((r) => `<path ${ids ? `id="${prefix}-${r.i}"` : `data-z="${r.i}"`} d="${r.d}" fill="${of(r)}">${ids ? `<title>${esc(r.n)}</title>` : ""}</path>`).join("");
         const text = labels ? list.filter((r) => r.c).map((r) => { const f = Math.min(r.c[2], cap); return `<text x="${r.c[0]}" y="${(r.c[1] + f * 0.36).toFixed(2)}" font-size="${+f.toFixed(2)}"${dark(of(r)) ? ' fill="#fff"' : ""}>${r.i}</text>`; }).join("") : "";
         const leg = legend.map(([c, t], i) => `<rect x="${v[0] + 10 * u + (i % cols) * step}" y="${v[1] + v[3] + (10 + 22 * Math.floor(i / cols)) * u}" width="${14 * u}" height="${14 * u}" fill="${c}" stroke="#bdbdbd" stroke-width="${u}"/><text x="${v[0] + 30 * u + (i % cols) * step}" y="${v[1] + v[3] + (21.5 + 22 * Math.floor(i / cols)) * u}" font-size="${12 * u}">${esc(t)}</text>`).join("");
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v[0]} ${v[1]} ${v[2]} ${+(v[3] + foot).toFixed(3)}" role="img" aria-label="${esc(title || "Map of US 3-digit ZIP code areas")}" font-family="Arial, Helvetica, sans-serif"><g fill="${fill ? NONE : plain}"><path d="${m.st.map((r) => r.d).join("")}"/></g><g stroke="#fff" stroke-width="${(0.5 * u).toFixed(3)}" stroke-linejoin="round">${paths}</g><path d="${m.st.map((r) => r.d).join("")}" fill="none" stroke="#4a5560" stroke-width="${u.toFixed(3)}" stroke-linejoin="round" pointer-events="none"/>${text ? `<g fill="#1d2126" text-anchor="middle" pointer-events="none">${text}</g>` : ""}${leg ? `<rect x="${v[0]}" y="${v[1] + v[3]}" width="${v[2]}" height="${foot * 1.5}" fill="#fff"/><g fill="#1d2126">${leg}</g>` : ""}</svg>`;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v[0]} ${v[1]} ${v[2]} ${+(v[3] + foot + line).toFixed(3)}" role="img" aria-label="${esc(title || "Map of US 3-digit ZIP code areas")}" font-family="Arial, Helvetica, sans-serif">${m.frames ? "" : `<g fill="${fill ? NONE : plain}"><path d="${m.st.map((r) => r.d).join("")}"/></g>`}<g stroke="#fff" stroke-width="${(0.5 * u).toFixed(3)}" stroke-linejoin="round">${paths}</g><path d="${m.st.map((r) => r.d).join("")}" fill="none" stroke="#4a5560" stroke-width="${u.toFixed(3)}" stroke-linejoin="round" pointer-events="none"/>${text ? `<g fill="#1d2126" text-anchor="middle" pointer-events="none">${text}</g>` : ""}${leg ? `<rect x="${v[0]}" y="${v[1] + v[3]}" width="${v[2]}" height="${foot * 1.5}" fill="#fff"/><g fill="#1d2126">${leg}</g>` : ""}${by.map((t, i) => `<text x="${v[0] + v[2] - 4 * u}" y="${v[1] + v[3] + foot + (9 + 10 * i) * u}" font-size="${8 * u}" fill="#59636e" text-anchor="end">${esc(t.trim())}</text>`).join("")}</svg>`;
     }
     function viewOf(m, state) {
         const s = m.st.find((r) => r.i === state);
@@ -87,6 +100,6 @@ const ZIP3 = (() => {
         if (w / h < ratio) { x -= (h * ratio - w) / 2; w = h * ratio; } else { y -= (w / ratio - h) / 2; h = w / ratio; }
         return [x, y, w, h].map((n) => Math.round(n * 1000) / 1000);
     }
-    return { decode, read, classes, svg, viewOf, show, esc };
+    return { decode, read, cells, classes, svg, viewOf, show, esc };
 })();
 if (typeof module !== "undefined") { module.exports = ZIP3; }

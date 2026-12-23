@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK postcode map: areas and districts, free PDF, SVG and heat map</title>
+<meta name="description" content="Free UK postcode map with all 121 postcode areas and 2,683 districts. Colour it from your own list of postcodes, or download PDF, SVG, PNG and CSV. No account.">
+<link rel="canonical" href="https://geoteamjulius.github.io/uk-postcode-map/">
+<meta property="og:title" content="UK postcode map: areas and districts, free PDF, SVG and heat map">
+<meta property="og:image" content="https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-area-map.png">
+<link rel="icon" href="/img/logo-96.png">
+<style>*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:960px;margin:0 auto;padding:24px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}h2{font-size:23px;line-height:1.3;margin:36px 0 8px}p,ul{margin:0 0 14px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}figure{margin:20px 0}figure svg{display:block;width:100%;height:auto;max-height:80vh}figure path:hover{fill:#8fc1f3}.files{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;list-style:none}.files a{display:block;padding:8px 14px;border:1px solid #1557a8;border-radius:6px;text-decoration:none}.files a.main{background:#1557a8;color:#fff}.wide{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,420px)}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #d5d9de;vertical-align:top}th{font-size:14px;color:#59636e}.maps{columns:3 220px;padding:0;list-style:none}.maps li{margin-bottom:6px;break-inside:avoid}@media(max-width:600px){h1{font-size:28px}}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}
+#map{position:relative;margin:12px 0 20px;aspect-ratio:960/900}#map svg,#map img{display:block;width:100%;height:auto}#map path[data-z]:hover{stroke:#1d2126}
+#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:4px 8px;font-size:14px;max-width:260px}#tip[hidden]{display:none}
+#tools{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:16px}#tools[hidden]{display:none}#tools label{display:flex;gap:8px;align-items:center}
+select,button,textarea{font:inherit;color:inherit;border:1px solid #8b949e;border-radius:6px;background:#fff;padding:6px 10px;max-width:100%}button{cursor:pointer;border-color:#1557a8;color:#1557a8}textarea{display:block;width:100%;max-width:720px;font-size:15px;margin:6px 0 10px}input[type=checkbox]{width:18px;height:18px;margin:0}
+:focus-visible{outline:2px solid #1557a8;outline-offset:2px}#bad{font-size:15px;max-height:180px;overflow-y:auto}#bad:empty{display:none}.tall{max-height:520px;overflow:auto;border:1px solid #d5d9de;border-radius:6px;padding:0 14px}.tall thead th{position:sticky;top:0;background:#fff}#listing:not(.sums) :is(th,td):nth-child(5),#listing:not(.boroughs) :is(th,td):nth-child(3){display:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"UK postcode areas and districts","description":"Simplified borders of the 121 postcode areas of the United Kingdom and a list of 2,683 postcode districts with their main places, made from OS Code-Point Open and OS Open Names.","url":"https://geoteamjulius.github.io/uk-postcode-map/","license":"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"MB Geoteam","url":"https://geoteamjulius.github.io/"},"spatialCoverage":"United Kingdom","creditText":"Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026","isBasedOn":"https://www.ordnancesurvey.co.uk/products/code-point-open","distribution":[{"@type":"DataDownload","name":"PDF, A3","encodingFormat":"application/pdf","contentUrl":"https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-area-map.pdf"},{"@type":"DataDownload","name":"Labelled SVG","encodingFormat":"image/svg+xml","contentUrl":"https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-area-map-labelled.svg"},{"@type":"DataDownload","name":"Blank SVG","encodingFormat":"image/svg+xml","contentUrl":"https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-area-map.svg"},{"@type":"DataDownload","name":"Labelled PNG","encodingFormat":"image/png","contentUrl":"https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-area-map-labelled.png"},{"@type":"DataDownload","name":"Blank PNG","encodingFormat":"image/png","contentUrl":"https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-area-map.png"},{"@type":"DataDownload","name":"List of districts, CSV","encodingFormat":"text/csv","contentUrl":"https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-districts.csv"},{"@type":"DataDownload","name":"Areas as GeoJSON","encodingFormat":"application/geo+json","contentUrl":"https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-areas.geojson"}]},{"@type":"ImageObject","contentUrl":"https://geoteamjulius.github.io/uk-postcode-map/uk-postcode-area-map-labelled.png","license":"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/","acquireLicensePage":"https://geoteamjulius.github.io/uk-postcode-map/","creditText":"Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026","creator":{"@type":"Organization","name":"MB Geoteam","url":"https://geoteamjulius.github.io/"},"copyrightNotice":"Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026"}]}</script>
+</head>
+<body>
+<header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>
+<h1>UK postcode map</h1>
+<p class="text">A postcode starts with one or two letters that name an area: M is Manchester, EH is Edinburgh. This map shows all 121 areas, with London enlarged. Click an area to see its districts, colour the map from your own list, or download it.</p>
+<div id="tools" hidden>
+<label for="view">Show <select id="view"><option value="UK" selected>United Kingdom, all areas</option><option value="LONDON">Greater London, districts</option><option value="INNER">Inner London (E to WC), districts</option><optgroup label="Districts of one area"><option value="AB">AB Aberdeen</option><option value="AL">AL St Albans</option><option value="B">B Birmingham</option><option value="BA">BA Bath</option><option value="BB">BB Blackburn</option><option value="BD">BD Bradford</option><option value="BH">BH Bournemouth</option><option value="BL">BL Bolton</option><option value="BN">BN Brighton</option><option value="BR">BR Bromley</option><option value="BS">BS Bristol</option><option value="CA">CA Carlisle</option><option value="CB">CB Cambridge</option><option value="CF">CF Cardiff</option><option value="CH">CH Chester</option><option value="CM">CM Chelmsford</option><option value="CO">CO Colchester</option><option value="CR">CR Croydon</option><option value="CT">CT Canterbury</option><option value="CV">CV Coventry</option><option value="CW">CW Crewe</option><option value="DA">DA Dartford</option><option value="DD">DD Dundee</option><option value="DE">DE Derby</option><option value="DG">DG Dumfries</option><option value="DH">DH Durham</option><option value="DL">DL Darlington</option><option value="DN">DN Doncaster</option><option value="DT">DT Dorchester</option><option value="DY">DY Dudley</option><option value="E">E London East</option><option value="EC">EC London East Central</option><option value="EH">EH Edinburgh</option><option value="EN">EN Enfield</option><option value="EX">EX Exeter</option><option value="FK">FK Falkirk</option><option value="FY">FY Blackpool</option><option value="G">G Glasgow</option><option value="GL">GL Gloucester</option><option value="GU">GU Guildford</option><option value="HA">HA Harrow</option><option value="HD">HD Huddersfield</option><option value="HG">HG Harrogate</option><option value="HP">HP Hemel Hempstead</option><option value="HR">HR Hereford</option><option value="HS">HS Outer Hebrides</option><option value="HU">HU Hull</option><option value="HX">HX Halifax</option><option value="IG">IG Ilford</option><option value="IP">IP Ipswich</option><option value="IV">IV Inverness</option><option value="KA">KA Kilmarnock</option><option value="KT">KT Kingston upon Thames</option><option value="KW">KW Kirkwall</option><option value="KY">KY Kirkcaldy</option><option value="L">L Liverpool</option><option value="LA">LA Lancaster</option><option value="LD">LD Llandrindod Wells</option><option value="LE">LE Leicester</option><option value="LL">LL Llandudno</option><option value="LN">LN Lincoln</option><option value="LS">LS Leeds</option><option value="LU">LU Luton</option><option value="M">M Manchester</option><option value="ME">ME Medway</option><option value="MK">MK Milton Keynes</option><option value="ML">ML Motherwell</option><option value="N">N London North</option><option value="NE">NE Newcastle upon Tyne</option><option value="NG">NG Nottingham</option><option value="NN">NN Northampton</option><option value="NP">NP Newport</option><option value="NR">NR Norwich</option><option value="NW">NW London North West</option><option value="OL">OL Oldham</option><option value="OX">OX Oxford</option><option value="PA">PA Paisley</option><option value="PE">PE Peterborough</option><option value="PH">PH Perth</option><option value="PL">PL Plymouth</option><option value="PO">PO Portsmouth</option><option value="PR">PR Preston</option><option value="RG">RG Reading</option><option value="RH">RH Redhill</option><option value="RM">RM Romford</option><option value="S">S Sheffield</option><option value="SA">SA Swansea</option><option value="SE">SE London South East</option><option value="SG">SG Stevenage</option><option value="SK">SK Stockport</option><option value="SL">SL Slough</option><option value="SM">SM Sutton</option><option value="SN">SN Swindon</option><option value="SO">SO Southampton</option><option value="SP">SP Salisbury</option><option value="SR">SR Sunderland</option><option value="SS">SS Southend-on-Sea</option><option value="ST">ST Stoke-on-Trent</option><option value="SW">SW London South West</option><option value="SY">SY Shrewsbury</option><option value="TA">TA Taunton</option><option value="TD">TD Galashiels</option><option value="TF">TF Telford</option><option value="TN">TN Tonbridge</option><option value="TQ">TQ Torquay</option><option value="TR">TR Truro</option><option value="TS">TS Middlesbrough</option><option value="TW">TW Twickenham</option><option value="UB">UB Southall</option><option value="W">W London West</option><option value="WA">WA Warrington</option><option value="WC">WC London West Central</option><option value="WD">WD Watford</option><option value="WF">WF Wakefield</option><option value="WN">WN Wigan</option><option value="WR">WR Worcester</option><option value="WS">WS Walsall</option><option value="WV">WV Wolverhampton</option><option value="YO">YO York</option><option value="ZE">ZE Lerwick</option></optgroup></select></label>
+<label><input type="checkbox" id="labels" checked> Postcode letters</label>
+<span><button type="button" id="svg">Save as SVG</button> <button type="button" id="png">Save as PNG</button></span>
+</div>
+<div id="map" data-view="UK" data-areas="AB AL B BA BB BD BH BL BN BR BS BT CA CB CF CH CM CO CR CT CV CW DA DD DE DG DH DL DN DT DY E EC EH EN EX FK FY G GL GU HA HD HG HP HR HS HU HX IG IP IV KA KT KW KY L LA LD LE LL LN LS LU M ME MK ML N NE NG NN NP NR NW OL OX PA PE PH PL PO PR RG RH RM S SA SE SG SK SL SM SN SO SP SR SS ST SW SY TA TD TF TN TQ TR TS TW UB W WA WC WD WF WN WR WS WV YO ZE"><img src="uk-postcode-area-map-labelled.png" width="4800" height="4500" alt="Map of the United Kingdom divided into 121 postcode areas, with Greater London enlarged"></div>
+<section id="color" hidden>
+<h2>Make a postcode heat map from your list</h2>
+<label for="data">Paste two columns from a spreadsheet: the postcode and one number. With postcodes only, the map counts them.</label>
+<textarea id="data" rows="6" spellcheck="false" placeholder="SW1A 1AA&#9;2100&#10;M1 1AE&#9;4700"></textarea>
+<p><button type="button" id="sample">Use example data</button></p>
+<p class="text" id="result" role="status"></p>
+<ul id="bad"></ul>
+<p class="text small">Full postcodes (SW1A 1AA, sw1a1aa) and the first half (SW1A) both work. Lines that are not UK postcodes are listed, never guessed. The list stays in your browser and is not sent anywhere.</p>
+</section>
+<h2>Download the UK postcode map</h2>
+<ul class="files">
+<li><a class="main" href="uk-postcode-area-map.pdf" download>PDF, A3 (136 KB)</a></li>
+<li><a class="main" href="uk-postcode-area-map-labelled.svg" download>Labelled SVG (247 KB)</a></li>
+<li><a href="uk-postcode-area-map.svg" download>Blank SVG (240 KB)</a></li>
+<li><a href="uk-postcode-area-map-labelled.png" download>Labelled PNG (362 KB)</a></li>
+<li><a href="uk-postcode-area-map.png" download>Blank PNG (105 KB)</a></li>
+<li><a href="uk-postcode-districts.csv" download>List of districts, CSV (143 KB)</a></li>
+<li><a href="uk-postcode-areas.geojson" download>Areas as GeoJSON (573 KB)</a></li>
+</ul>
+<p class="text">In the SVG files every area is a separate shape with an id such as <code>postcode-SW</code>, so you can recolour it in Illustrator, Inkscape or PowerPoint. The GeoJSON has real coordinates for QGIS, Leaflet and other mapping tools. To save the districts of one area, choose it above the map and press Save.</p>
+<p class="text">Free for any use, also commercial. The data licence asks for one thing: keep the line with the sources (“Contains OS data ©…”) with the map or in your credits.</p>
+<h2 id="count">121 postcode areas: United Kingdom, all areas</h2>
+<p class="text">The main town gives the area its letters in most cases. The next column counts the postcodes in use today.</p>
+<div class="tall" tabindex="0" role="region" aria-label="List of postcodes"><table id="listing">
+<thead><tr><th scope="col" id="first">Area</th><th scope="col" id="second">Main town</th><th scope="col">Borough or council</th><th scope="col">Postcodes in use</th><th scope="col">Your total</th></tr></thead>
+<tbody id="list">
+<tr><td>AB</td><td>Aberdeen</td><td></td><td>17,398</td><td></td></tr>
+<tr><td>AL</td><td>St Albans</td><td></td><td>7,795</td><td></td></tr>
+<tr><td>B</td><td>Birmingham</td><td></td><td>41,840</td><td></td></tr>
+<tr><td>BA</td><td>Bath</td><td></td><td>15,498</td><td></td></tr>
+<tr><td>BB</td><td>Blackburn</td><td></td><td>13,611</td><td></td></tr>
+<tr><td>BD</td><td>Bradford</td><td></td><td>17,279</td><td></td></tr>
+<tr><td>BH</td><td>Bournemouth</td><td></td><td>15,274</td><td></td></tr>
+<tr><td>BL</td><td>Bolton</td><td></td><td>10,379</td><td></td></tr>
+<tr><td>BN</td><td>Brighton</td><td></td><td>22,479</td><td></td></tr>
+<tr><td>BR</td><td>Bromley</td><td></td><td>6,773</td><td></td></tr>
+<tr><td>BS</td><td>Bristol</td><td></td><td>27,375</td><td></td></tr>
+<tr><td>BT</td><td>Northern Ireland</td><td></td><td></td><td></td></tr>
+<tr><td>CA</td><td>Carlisle</td><td></td><td>12,898</td><td></td></tr>
+<tr><td>CB</td><td>Cambridge</td><td></td><td>11,262</td><td></td></tr>
+<tr><td>CF</td><td>Cardiff</td><td></td><td>23,418</td><td></td></tr>
+<tr><td>CH</td><td>Chester</td><td></td><td>18,876</td><td></td></tr>
+<tr><td>CM</td><td>Chelmsford</td><td></td><td>18,556</td><td></td></tr>
+<tr><td>CO</td><td>Colchester</td><td></td><td>13,744</td><td></td></tr>
+<tr><td>CR</td><td>Croydon</td><td></td><td>7,970</td><td></td></tr>
+<tr><td>CT</td><td>Canterbury</td><td></td><td>15,367</td><td></td></tr>
+<tr><td>CV</td><td>Coventry</td><td></td><td>21,264</td><td></td></tr>
+<tr><td>CW</td><td>Crewe</td><td></td><td>9,871</td><td></td></tr>
+<tr><td>DA</td><td>Dartford</td><td></td><td>9,206</td><td></td></tr>
+<tr><td>DD</td><td>Dundee</td><td></td><td>9,130</td><td></td></tr>
+<tr><td>DE</td><td>Derby</td><td></td><td>18,014</td><td></td></tr>
+<tr><td>DG</td><td>Dumfries</td><td></td><td>6,866</td><td></td></tr>
+<tr><td>DH</td><td>Durham</td><td></td><td>9,176</td><td></td></tr>
+<tr><td>DL</td><td>Darlington</td><td></td><td>13,659</td><td></td></tr>
+<tr><td>DN</td><td>Doncaster</td><td></td><td>22,382</td><td></td></tr>
+<tr><td>DT</td><td>Dorchester</td><td></td><td>7,964</td><td></td></tr>
+<tr><td>DY</td><td>Dudley</td><td></td><td>11,099</td><td></td></tr>
+<tr><td>E</td><td>London East</td><td></td><td>16,934</td><td></td></tr>
+<tr><td>EC</td><td>London East Central</td><td></td><td>3,563</td><td></td></tr>
+<tr><td>EH</td><td>Edinburgh</td><td></td><td>25,453</td><td></td></tr>
+<tr><td>EN</td><td>Enfield</td><td></td><td>8,483</td><td></td></tr>
+<tr><td>EX</td><td>Exeter</td><td></td><td>22,942</td><td></td></tr>
+<tr><td>FK</td><td>Falkirk</td><td></td><td>7,787</td><td></td></tr>
+<tr><td>FY</td><td>Blackpool</td><td></td><td>7,387</td><td></td></tr>
+<tr><td>G</td><td>Glasgow</td><td></td><td>32,382</td><td></td></tr>
+<tr><td>GL</td><td>Gloucester</td><td></td><td>21,660</td><td></td></tr>
+<tr><td>GU</td><td>Guildford</td><td></td><td>22,607</td><td></td></tr>
+<tr><td>HA</td><td>Harrow</td><td></td><td>10,248</td><td></td></tr>
+<tr><td>HD</td><td>Huddersfield</td><td></td><td>7,207</td><td></td></tr>
+<tr><td>HG</td><td>Harrogate</td><td></td><td>4,528</td><td></td></tr>
+<tr><td>HP</td><td>Hemel Hempstead</td><td></td><td>14,109</td><td></td></tr>
+<tr><td>HR</td><td>Hereford</td><td></td><td>6,524</td><td></td></tr>
+<tr><td>HS</td><td>Outer Hebrides</td><td></td><td>980</td><td></td></tr>
+<tr><td>HU</td><td>Hull</td><td></td><td>11,390</td><td></td></tr>
+<tr><td>HX</td><td>Halifax</td><td></td><td>5,720</td><td></td></tr>
+<tr><td>IG</td><td>Ilford</td><td></td><td>6,103</td><td></td></tr>
+<tr><td>IP</td><td>Ipswich</td><td></td><td>21,898</td><td></td></tr>
+<tr><td>IV</td><td>Inverness</td><td></td><td>7,549</td><td></td></tr>
+<tr><td>KA</td><td>Kilmarnock</td><td></td><td>11,721</td><td></td></tr>
+<tr><td>KT</td><td>Kingston upon Thames</td><td></td><td>14,273</td><td></td></tr>
+<tr><td>KW</td><td>Kirkwall</td><td></td><td>1,853</td><td></td></tr>
+<tr><td>KY</td><td>Kirkcaldy</td><td></td><td>10,320</td><td></td></tr>
+<tr><td>L</td><td>Liverpool</td><td></td><td>20,774</td><td></td></tr>
+<tr><td>LA</td><td>Lancaster</td><td></td><td>11,942</td><td></td></tr>
+<tr><td>LD</td><td>Llandrindod Wells</td><td></td><td>2,214</td><td></td></tr>
+<tr><td>LE</td><td>Leicester</td><td></td><td>23,278</td><td></td></tr>
+<tr><td>LL</td><td>Llandudno</td><td></td><td>20,333</td><td></td></tr>
+<tr><td>LN</td><td>Lincoln</td><td></td><td>9,580</td><td></td></tr>
+<tr><td>LS</td><td>Leeds</td><td></td><td>22,168</td><td></td></tr>
+<tr><td>LU</td><td>Luton</td><td></td><td>6,468</td><td></td></tr>
+<tr><td>M</td><td>Manchester</td><td></td><td>32,331</td><td></td></tr>
+<tr><td>ME</td><td>Medway</td><td></td><td>17,279</td><td></td></tr>
+<tr><td>MK</td><td>Milton Keynes</td><td></td><td>16,170</td><td></td></tr>
+<tr><td>ML</td><td>Motherwell</td><td></td><td>9,889</td><td></td></tr>
+<tr><td>N</td><td>London North</td><td></td><td>17,462</td><td></td></tr>
+<tr><td>NE</td><td>Newcastle upon Tyne</td><td></td><td>33,730</td><td></td></tr>
+<tr><td>NG</td><td>Nottingham</td><td></td><td>29,897</td><td></td></tr>
+<tr><td>NN</td><td>Northampton</td><td></td><td>17,164</td><td></td></tr>
+<tr><td>NP</td><td>Newport</td><td></td><td>13,891</td><td></td></tr>
+<tr><td>NR</td><td>Norwich</td><td></td><td>24,307</td><td></td></tr>
+<tr><td>NW</td><td>London North West</td><td></td><td>14,095</td><td></td></tr>
+<tr><td>OL</td><td>Oldham</td><td></td><td>13,223</td><td></td></tr>
+<tr><td>OX</td><td>Oxford</td><td></td><td>20,560</td><td></td></tr>
+<tr><td>PA</td><td>Paisley</td><td></td><td>9,457</td><td></td></tr>
+<tr><td>PE</td><td>Peterborough</td><td></td><td>27,799</td><td></td></tr>
+<tr><td>PH</td><td>Perth</td><td></td><td>6,202</td><td></td></tr>
+<tr><td>PL</td><td>Plymouth</td><td></td><td>17,869</td><td></td></tr>
+<tr><td>PO</td><td>Portsmouth</td><td></td><td>24,490</td><td></td></tr>
+<tr><td>PR</td><td>Preston</td><td></td><td>13,674</td><td></td></tr>
+<tr><td>RG</td><td>Reading</td><td></td><td>23,839</td><td></td></tr>
+<tr><td>RH</td><td>Redhill</td><td></td><td>16,323</td><td></td></tr>
+<tr><td>RM</td><td>Romford</td><td></td><td>10,007</td><td></td></tr>
+<tr><td>S</td><td>Sheffield</td><td></td><td>34,205</td><td></td></tr>
+<tr><td>SA</td><td>Swansea</td><td></td><td>23,215</td><td></td></tr>
+<tr><td>SE</td><td>London South East</td><td></td><td>20,985</td><td></td></tr>
+<tr><td>SG</td><td>Stevenage</td><td></td><td>12,134</td><td></td></tr>
+<tr><td>SK</td><td>Stockport</td><td></td><td>16,691</td><td></td></tr>
+<tr><td>SL</td><td>Slough</td><td></td><td>10,626</td><td></td></tr>
+<tr><td>SM</td><td>Sutton</td><td></td><td>4,330</td><td></td></tr>
+<tr><td>SN</td><td>Swindon</td><td></td><td>14,574</td><td></td></tr>
+<tr><td>SO</td><td>Southampton</td><td></td><td>18,604</td><td></td></tr>
+<tr><td>SP</td><td>Salisbury</td><td></td><td>8,761</td><td></td></tr>
+<tr><td>SR</td><td>Sunderland</td><td></td><td>6,690</td><td></td></tr>
+<tr><td>SS</td><td>Southend-on-Sea</td><td></td><td>11,893</td><td></td></tr>
+<tr><td>ST</td><td>Stoke-on-Trent</td><td></td><td>17,799</td><td></td></tr>
+<tr><td>SW</td><td>London South West</td><td></td><td>20,053</td><td></td></tr>
+<tr><td>SY</td><td>Shrewsbury</td><td></td><td>14,640</td><td></td></tr>
+<tr><td>TA</td><td>Taunton</td><td></td><td>12,056</td><td></td></tr>
+<tr><td>TD</td><td>Galashiels</td><td></td><td>4,545</td><td></td></tr>
+<tr><td>TF</td><td>Telford</td><td></td><td>7,236</td><td></td></tr>
+<tr><td>TN</td><td>Tonbridge</td><td></td><td>23,182</td><td></td></tr>
+<tr><td>TQ</td><td>Torquay</td><td></td><td>10,108</td><td></td></tr>
+<tr><td>TR</td><td>Truro</td><td></td><td>12,557</td><td></td></tr>
+<tr><td>TS</td><td>Middlesbrough</td><td></td><td>17,871</td><td></td></tr>
+<tr><td>TW</td><td>Twickenham</td><td></td><td>11,064</td><td></td></tr>
+<tr><td>UB</td><td>Southall</td><td></td><td>7,157</td><td></td></tr>
+<tr><td>W</td><td>London West</td><td></td><td>18,469</td><td></td></tr>
+<tr><td>WA</td><td>Warrington</td><td></td><td>18,324</td><td></td></tr>
+<tr><td>WC</td><td>London West Central</td><td></td><td>2,540</td><td></td></tr>
+<tr><td>WD</td><td>Watford</td><td></td><td>7,372</td><td></td></tr>
+<tr><td>WF</td><td>Wakefield</td><td></td><td>14,742</td><td></td></tr>
+<tr><td>WN</td><td>Wigan</td><td></td><td>7,292</td><td></td></tr>
+<tr><td>WR</td><td>Worcester</td><td></td><td>8,994</td><td></td></tr>
+<tr><td>WS</td><td>Walsall</td><td></td><td>10,305</td><td></td></tr>
+<tr><td>WV</td><td>Wolverhampton</td><td></td><td>9,567</td><td></td></tr>
+<tr><td>YO</td><td>York</td><td></td><td>19,222</td><td></td></tr>
+<tr><td>ZE</td><td>Lerwick</td><td></td><td>661</td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2>About the data</h2>
+<p class="text">There is no free official file of postcode borders. We drew these from the 1,744,923 postcodes in Code-Point Open, the open list of Ordnance Survey: every place belongs to the district of the nearest postcode. The lines are therefore close to the real ones, but not official. As a check we left out one postcode in fifty: 97.8% of them fell inside their own area and 99.9% within 5 km of it.</p>
+<p class="text">Postcodes that belong to a single company or sorting office, such as BS99 or LS98, are not drawn. Northern Ireland is one area, BT, because its postcodes are not in the open list. Jersey, Guernsey and the Isle of Man are not on the map.</p>
+<p class="text small">Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026. Used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. The coast and Northern Ireland come from Natural Earth (public domain).</p>
+<h2>The same map with your sales data</h2>
+<p class="text">In Odoo, our <a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Sales Region Map</a> colours the postcode areas from your orders and invoices.</p>
+<p class="text"><a href="/london-postcode-map/">London postcode map with districts</a> · <a href="/maps/">Free maps of 55 countries</a> · <a href="/3-digit-zip-code-map/">US ZIP code map</a></p>
+<p class="small">Made with the help of AI by Geoteam, MB, company code 307156072, Lithuania. If you find a mistake, <a href="mailto:support@geoteam.app">tell us</a>. <a href="/">Our products</a></p>
+<script src="/3-digit-zip-code-map/map.js"></script>
+<script src="/uk-postcode-map/uk.js"></script>
+<script src="/uk-postcode-map/app.js"></script>
+</body>
+</html>
