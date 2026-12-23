@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free clickable map generator: US states, countries, HTML code</title>
+<meta name="description" content="Make a map where every state, province or country links to its own page. Paste your list, copy the HTML. No JavaScript, no account, 56 maps, free.">
+<link rel="canonical" href="https://geoteamjulius.github.io/clickable-map/">
+<style>
+*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:1120px;margin:0 auto;padding:40px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}h2{font-size:23px;line-height:1.3;margin:40px 0 8px}p,ul{margin:0 0 14px}li{margin-bottom:6px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}
+.tool{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin:24px 0}.tool label{font-size:15px}select,button,textarea,input[type=search],.row input:not([type=color]){font:inherit;font-size:15px;padding:7px 10px;border:1px solid #aab2bb;border-radius:6px;background:#fff;color:inherit;min-width:0}select,textarea,input[type=search]{width:100%}button{cursor:pointer}button.main{background:#1557a8;border-color:#1557a8;color:#fff}
+#preview{margin:14px 0}#preview svg{display:block;max-height:560px;margin:0 auto}#preview path{cursor:pointer}#preview path:hover{opacity:.7}.colors{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}input[type=color]{width:34px;height:28px;padding:2px;border:1px solid #aab2bb;border-radius:6px;background:#fff;vertical-align:middle}
+#list{height:430px;overflow:auto;margin-top:10px;border:1px solid #d5d9de;border-radius:6px;position:relative}.row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:6px;align-items:center;padding:5px 8px;border-bottom:1px solid #eceef1;font-size:15px}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row.on{background:#e8f1fc}.row input.bad{border-color:#b3261e}
+details{margin:12px 0}summary{cursor:pointer}details p{margin:8px 0}textarea{font-family:ui-monospace,Consolas,monospace;font-size:13px}.result{white-space:pre-line}.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+@media(max-width:800px){.tool{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.row{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr)}.row span{grid-column:2/4}.row input:not([type=color]){grid-row:2}.row input:nth-of-type(2){grid-column:1/3}.row input:nth-of-type(3){grid-column:3}}
+</style>
+</head>
+<body>
+<h1>Clickable map generator</h1>
+<p class="text">Make a map where each state, province or country opens its own page. Add your links, copy the HTML and paste it into your website. The code is one SVG image with ordinary links: no JavaScript and nothing loaded from our server. It is free, also for business websites, and needs no account.</p>
+
+<div class="tool">
+<div>
+<label for="map">Map</label>
+<select id="map"></select>
+<div id="preview"></div>
+<div class="colors">
+<label><input type="color" id="linked"> With link</label>
+<label><input type="color" id="fill"> Without link</label>
+<label><input type="color" id="border"> Borders</label>
+<label><input type="checkbox" id="codes"> Show codes (TX, CA)</label>
+<label><input type="checkbox" id="newTab"> Open links in a new tab</label>
+</div>
+<p id="codesNote" class="small"></p>
+</div>
+<div>
+<label for="search">Click the map or find a region here</label>
+<input id="search" type="search">
+<div id="list" role="list"></div>
+<p id="status" class="small" role="status"></p>
+<details>
+<summary>Paste a list from a spreadsheet</summary>
+<p class="small">One region per line: name or code, link, hover text, color. The last two are optional.</p>
+<textarea id="rows" rows="5" spellcheck="false" aria-label="List of regions" placeholder="Texas, /locations/texas, 12 stores in Texas&#10;CA, https://example.com/ca, , #1b64be"></textarea>
+<div class="bar"><button id="useList" type="button">Use this list</button></div>
+<p id="listResult" class="small result" role="status"></p>
+</details>
+<details>
+<summary>Change a map you made earlier</summary>
+<p class="small">Paste its code from your website.</p>
+<textarea id="old" rows="4" spellcheck="false" aria-label="Code of an earlier map"></textarea>
+<div class="bar"><button id="useCode" type="button">Open this map</button></div>
+<p id="codeResult" class="small" role="status"></p>
+</details>
+</div>
+</div>
+
+<h2>Your code</h2>
+<div class="bar"><button id="copy" type="button" class="main">Copy HTML</button><button id="download" type="button">Download SVG</button><button id="reset" type="button">Start over</button><span id="copied" role="status"></span></div>
+<textarea id="code" rows="6" readonly spellcheck="false" aria-label="HTML code of the map"></textarea>
+<p id="size" class="small"></p>
+
+<div class="text">
+<h2>Where to paste it</h2>
+<ul>
+<li><b>WordPress:</b> a Custom HTML block. If the map disappears when you save, your user account is not allowed to add raw HTML, so ask an administrator.</li>
+<li><b>Squarespace:</b> a Code block set to HTML.</li>
+<li><b>Shopify:</b> a Custom Liquid section or block in the theme editor.</li>
+<li><b>Wix:</b> Embed Code, then Embed HTML. Wix shows such code in a frame, so use full addresses that start with https:// and tick “Open links in a new tab”.</li>
+<li><b>Webflow:</b> a Code Embed element. It takes up to 50,000 characters, and the length of your code is shown above.</li>
+<li><b>Your own HTML:</b> anywhere inside the body. The map fills the width of the element around it.</li>
+</ul>
+<p>We tested the code in Chrome on a plain HTML page, not inside each of these website builders. If it misbehaves in yours, <a href="mailto:mb-geoteam-support@googlegroups.com">tell us</a>.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Each region is a normal link, so it works with a keyboard and search engines can follow it.</li>
+<li>On a phone the smallest states are hard to tap. Put a plain list of the same links under the map.</li>
+<li>Use the downloaded SVG file for print or design programs. If you add it to a page as an image, the links don't work. Paste the HTML instead.</li>
+<li>Your links stay in this browser. We don't receive them.</li>
+<li>State borders come from the US Census Bureau, other borders from Natural Earth. They are simplified for the screen.</li>
+</ul>
+<p>Need to color a map by numbers? See <a href="/region-map/">Region Map Maker</a> for Google Sheets and <a href="/odoo-sales-by-state/">sales by state in Odoo</a>.</p>
+<p class="small">Made by Geoteam, MB, company code 307156072, Lithuania. <a href="/">Our other products</a> · <a href="mailto:mb-geoteam-support@googlegroups.com">mb-geoteam-support@googlegroups.com</a></p>
+</div>
+<script src="core.js"></script>
+<script src="embed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
