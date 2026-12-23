@@ -103,7 +103,7 @@ async function draw() {
         if (product && o.product !== product) { continue; }
         const now = o.year === 2026, id = idOf(m, o), hit = id && m.by[id];
         if (now) { total += o[k]; }
-        if (!hit) { if (now) { left[o.country] = (left[o.country] || 0) + o[k]; } continue; }
+        if (!hit) { const e = (left[o.country] ||= [0, 0]); e[now ? 0 : 1] += o[k]; continue; }
         const e = (out[id] ||= { v: 0, p: 0, rows: [] });
         if (now) { e.v += o[k]; shown += o[k]; e.rows.push(o); } else { e.p += o[k]; past += o[k]; }
     }
@@ -128,14 +128,14 @@ async function draw() {
     const paths = m.f.slice().sort((a, b) => !!out[a.i] - !!out[b.i]).map((r) => { const o = out[r.i]; return `<path d="${r.d}" data-r="${esc(r.i)}" fill="${o ? o.col : NONE}" stroke="${o ? "#ffffff" : "#c4c4c4"}"${o ? ' class="hit"' : ""}/>`; }).join("");
     const texts = !$("labels").checked ? "" : m.f.filter((r) => out[r.i] && r.c).map((r) => {
         const o = out[r.i], l = [m.key === "us" || m.outline ? r.i : r.n, year ? o.text : fmt(o.v, true)], w = Math.max(...l.map((s) => s.length)) * 6.6;
-        return r.box[0] > w && r.box[1] > w * (m.outline ? 60 : 26) ? `<text fill="${dark(o.col) ? "#fff" : "#191919"}"><tspan x="${r.c[0]}" y="${r.c[1] - 2}">${esc(l[0])}</tspan><tspan x="${r.c[0]}" y="${r.c[1] + 11}">${esc(l[1])}</tspan></text>` : "";
+        return r.box[0] > w && r.box[1] > w * (m.outline ? 60 : 26) ? `<text fill="${dark(o.col) ? "#fff" : "#191919"}" stroke="${o.col}" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke"><tspan x="${r.c[0]}" y="${r.c[1] - 2}">${esc(l[0])}</tspan><tspan x="${r.c[0]}" y="${r.c[1] + 11}">${esc(l[1])}</tspan></text>` : "";
     }).join("");
     const leg = legend.map(([c, t], i) => `<rect x="${10 + i * step}" y="${m.h + 12}" width="14" height="14" rx="3" fill="${c}" stroke="#bdbdbd"/><text x="${30 + i * step}" y="${m.h + 23.5}">${esc(t)}</text>`).join("");
     $("stage").querySelector("svg")?.remove();
     $("stage").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${m.w} ${m.h + 34}" role="img" aria-label="${esc(m.title)}" font-family="Arial, sans-serif">${m.outline ? `<path d="${m.outline}" fill="${NONE}"/>` : ""}<g stroke-width="${m.outline ? 0.3 : 0.8}" stroke-linejoin="round">${paths}</g>${m.outline ? `<path d="${m.outline}" fill="none" stroke="#5f6368" stroke-width="0.7" stroke-linejoin="round" pointer-events="none"/>` : ""}<g font-size="11" text-anchor="middle" pointer-events="none">${texts}</g><g font-size="12" fill="#191919">${leg}</g></svg>`);
     const top = ids.sort((a, b) => out[b].v - out[a].v).map((id) => `<tr><td><button class="r" data-r="${esc(id)}">${esc(m.by[id].n)}</button></td><td class="n">${fmt(out[id].v)}</td>${year ? `<td class="n muted">${out[id].text}</td>` : ""}</tr>`).join("");
     const names = new Intl.DisplayNames(["en"], { type: "region" });
-    const rest = Object.entries(left).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<tr><td>Other country: ${esc(names.of(c.toUpperCase()))}</td><td class="n">${fmt(v)}</td></tr>`).join("");
+    const rest = Object.entries(left).filter(([, e]) => e[0] || (year && e[1])).sort((a, b) => b[1][0] - a[1][0]).map(([c, [v, p]]) => `<tr><td>Other country: ${esc(names.of(c.toUpperCase()))}</td><td class="n">${fmt(v)}${year ? `<div class="muted">A year earlier: ${fmt(p)}</div>` : ""}</td></tr>`).join("");
     $("side").innerHTML = `<b>${fmt(shown)}</b> on the map<div class="muted">of ${fmt(total)} in 2026</div>${year ? `<div class="muted">A year earlier on the map: ${fmt(past)} (${change(shown, past).text})</div>` : ""}<table>${top}</table>${rest ? `<p style="margin:16px 0 0"><b>Not on the map</b></p><table>${rest}</table>` : ""}`;
     $("lines").hidden = true;
     $("tip").hidden = true;
