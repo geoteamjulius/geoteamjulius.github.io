@@ -33,7 +33,7 @@ const strip = (s) => s.replace(/ data-(region-map|fill|linked|new-tab|codes)="[^
 const CSS = `*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:960px;margin:0 auto;padding:24px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}h2{font-size:23px;line-height:1.3;margin:36px 0 8px}p,ul{margin:0 0 14px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}figure{margin:20px 0}figure svg{display:block;width:100%;height:auto;max-height:80vh}figure path:hover{fill:#8fc1f3}.files{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;list-style:none}.files a{display:block;padding:8px 14px;border:1px solid #1557a8;border-radius:6px;text-decoration:none}.files a.main{background:#1557a8;color:#fff}.wide{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,420px)}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #d5d9de;vertical-align:top}th{font-size:14px;color:#59636e}.maps{columns:3 220px;padding:0;list-style:none}.maps li{margin-bottom:6px;break-inside:avoid}@media(max-width:600px){h1{font-size:28px}}`;
 // The same header as on the other pages of the site.
 const TOP = `<header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>`, TOPCSS = ".top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}";
-const page = (url, title, desc, body, image) => `<!DOCTYPE html>
+const page = (url, title, desc, body, image, data) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -44,7 +44,7 @@ const page = (url, title, desc, body, image) => `<!DOCTYPE html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:image" content="${SITE}${image}">
 <link rel="icon" href="/img/logo-96.png">
-<style>${CSS}${TOPCSS}</style>
+<style>${CSS}${TOPCSS}</style>${data ? `\n<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
 <body>
 ${TOP}
@@ -68,10 +68,17 @@ for (const { key } of index) {
     fs.writeFileSync(path.join(dir, file(".csv")), `\ufeff${["code", "name", ...(withEn ? ["english_name"] : [])].join(",")}\r\n${rows.map((r) => [code(r), r.name, ...(withEn ? [en(r) || r.name] : [])].map(q).join(",")).join("\r\n")}\r\n`);
     shots.push([path.join(dir, file(".png")), blank, map], [path.join(dir, file("-labeled.png")), labeled, map]);
     const title = world ? "World map with country codes: free SVG, PNG and CSV" : us ? "US states map: blank and labeled, free SVG and PNG" : `Map of ${short}: ${mixed ? "" : `${n} `}${nouns} with codes, SVG and PNG`;
+    // For Google Dataset Search and the license label in Google Images.
+    const at = (s) => `${SITE}${url}${file(s)}`, license = "https://creativecommons.org/publicdomain/zero/1.0/", creator = { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` }, subject = world ? "World map" : `Map of ${short}`;
+    const facts = { "@context": "https://schema.org", "@graph": [
+        { "@type": "Dataset", name: `${subject}: ${world ? "countries" : nouns} with ${std} codes`, description: `${subject} with ${what}. Names and ${std} codes as CSV, simplified borders as SVG with one shape per ${world ? "country" : map.noun}, and PNG images.${NOTE[key] ? ` ${NOTE[key]}` : ""}`, url: `${SITE}${url}`, license, isAccessibleForFree: true, creator, spatialCoverage: world ? "World" : country, isBasedOn: us ? "https://www.census.gov/geographies/mapping-files.html" : "https://www.naturalearthdata.com/",
+            distribution: [["CSV", "text/csv", ".csv"], ["SVG", "image/svg+xml", ".svg"], ["SVG with labels", "image/svg+xml", "-labeled.svg"], ["PNG", "image/png", ".png"], ["PNG with labels", "image/png", "-labeled.png"]].map(([name, encodingFormat, s]) => ({ "@type": "DataDownload", name, encodingFormat, contentUrl: at(s) })) },
+        ...[".png", "-labeled.png"].map((s) => ({ "@type": "ImageObject", contentUrl: at(s), license, acquireLicensePage: `${SITE}${url}`, creditText: "MB Geoteam", creator, copyrightNotice: "Public domain (CC0)" })),
+    ] };
     made.push({ url, country, nouns: mixed ? nouns : `${n} ${nouns}`, key, world });
     fs.writeFileSync(path.join(dir, "index.html"), page(url, title, `${world ? "World map" : `Map of ${short}`} with ${what}, names and ${std} codes. Blank and labeled versions as SVG and PNG, and the list as CSV. Free for any use, no account.`, `<p class="small"><a href="/maps/">All maps</a></p>
 <h1>${esc(world ? "World map with country codes" : us ? "Map of US states" : `Map of ${short} with ${nouns}`)}</h1>
-<p class="text">This map shows ${esc(what)}. Download it blank or labeled, or take the list of names and codes. All files are free for any use, also commercial, and you don't have to credit us.</p>
+<p class="text">This map shows ${esc(what)}. Download it blank or labeled, or take the list of names and codes. All files are free for any use, also commercial (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>), and you don't have to credit us.</p>
 <figure>${labeled}</figure>
 <ul class="files">
 <li><a class="main" href="${file(".svg")}" download>Blank SVG</a></li>
@@ -90,7 +97,7 @@ ${rows.map((r) => `<tr><td>${esc(code(r))}</td><td>${esc(r.name)}</td>${withEn ?
 </tbody>
 </table></div>
 <h2>About the data</h2>
-<p class="text">${NOTE[key] ? `${esc(NOTE[key])} ` : ""}Borders come from ${us ? "the US Census Bureau" : "Natural Earth"} and are simplified, so use the map for illustration and not for measuring.${us ? " Alaska and Hawaii are moved and not drawn to the same scale." : " They are not a statement about disputed areas."} Codes follow ${std}. If you find a mistake, <a href="mailto:${MAIL}">tell us</a>.</p>`, `${url}${file("-labeled.png")}`));
+<p class="text">${NOTE[key] ? `${esc(NOTE[key])} ` : ""}Borders come from ${us ? "the US Census Bureau" : "Natural Earth"} and are simplified, so use the map for illustration and not for measuring.${us ? " Alaska and Hawaii are moved and not drawn to the same scale." : " They are not a statement about disputed areas."} Codes follow ${std}. If you find a mistake, <a href="mailto:${MAIL}">tell us</a>.</p>`, `${url}${file("-labeled.png")}`, facts));
 }
 const order = [...made.filter((m) => m.world || m.key === "us"), ...made.filter((m) => !m.world && m.key !== "us")];
 fs.writeFileSync(path.join(out, "index.html"), page("/maps/", "Free blank and labeled maps of 55 countries: SVG, PNG, CSV", "Maps of states, provinces, regions and counties in 55 countries, and a world map. Blank and labeled SVG and PNG files and lists of ISO codes. Free for any use.", `<h1>Free maps of states, provinces and regions</h1>
