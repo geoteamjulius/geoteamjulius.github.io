@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sales Region Map for Odoo: live demo with sample data</title>
-<meta name="description" content="Try the sales map for Odoo in your browser. Switch between US states, ZIP codes, Canada, Germany and the world, compare with a year earlier, and click a state to see its orders. Sample data, no sign-up.">
+<meta name="description" content="Try the sales map for Odoo in your browser. Switch between US states, ZIP codes, UK postcode areas, Canada, Germany and the world, compare with a year earlier, and click a state to see its orders. Sample data, no sign-up.">
 <link rel="canonical" href="https://geoteamjulius.github.io/sales-region-map-demo/">
 <link rel="icon" href="/img/logo-96.png">
 <style>
@@ -53,7 +53,7 @@ th{color:#59636e;font-size:14px}
 <div class="demo">
 <div class="left">
 <div class="bar">
-<select id="map" aria-label="Map"><option value="us">United States</option><option value="uszip">United States – ZIP codes, first 3 digits</option><option value="ca">Canada</option><option value="de">Germany</option><option value="world">World</option></select>
+<select id="map" aria-label="Map"><option value="us">United States</option><option value="uszip">United States – ZIP codes, first 3 digits</option><option value="gbzip">United Kingdom – postcode areas</option><option value="ca">Canada</option><option value="de">Germany</option><option value="world">World</option></select>
 <select id="measure" aria-label="Measure"><option value="net">Untaxed Total</option><option value="gross">Total</option><option value="orders">Orders</option><option value="qty">Quantity Ordered</option></select>
 <select id="product" aria-label="Filter by product"><option value="">Filter: all products</option></select>
 <label><input type="checkbox" id="labels" checked> Labels</label>
@@ -66,13 +66,13 @@ th{color:#59636e;font-size:14px}
 <div id="lines" hidden></div>
 
 <h2>What the module adds to this</h2>
-<p>In Odoo the map reads your own orders and follows the normal search bar: filters, date ranges and saved favorites. A click opens the real sales or invoice lines. There is a second map for invoices and vendor bills, a PNG download, and 50 maps in total. The product filter above only stands in for the Odoo search bar.</p>
+<p>In Odoo the map reads your own orders and follows the normal search bar: filters, date ranges and saved favorites. A click opens the real sales or invoice lines. There is a second map for invoices and vendor bills, a PNG download, and 51 maps in total. The product filter above only stands in for the Odoo search bar.</p>
 <p>The module runs inside your Odoo and sends nothing to outside services. It is tested on Odoo Community, not yet on Enterprise or Odoo.sh.</p>
 <p class="buy">69 EUR on the Odoo Apps Store:<br>
 <a href="https://apps.odoo.com/apps/modules/18.0/sales_region_map">Odoo 18</a><a href="https://apps.odoo.com/apps/modules/19.0/sales_region_map">Odoo 19</a><a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Odoo 20</a></p>
 <p>In a hurry? <a href="https://youtu.be/Sod5oWATGPo">Watch the one-minute video</a>.</p>
-<p>Need only a table? Odoo can group sales <a href="/odoo-sales-by-state/">by state</a> and <a href="/odoo-sales-by-zip-code/">by ZIP code</a> without any add-on.</p>
-<p class="small">Made with the help of AI by <a href="/">MB Geoteam</a>, the maker of Sales Region Map. Questions: <a href="mailto:support@geoteam.app">support@geoteam.app</a>. Boundaries: US Census Bureau and Natural Earth, simplified for display. MB Geoteam is not affiliated with Odoo S.A.</p>
+<p>Need only a table? Odoo can group sales <a href="/odoo-sales-by-state/">by state</a> and <a href="/odoo-sales-by-zip-code/">by ZIP code</a> without any add-on. To color a list from a spreadsheet, use the free <a href="/uk-postcode-map/">UK postcode map</a> or the <a href="/3-digit-zip-code-map/">US ZIP code map</a>.</p>
+<p class="small">Made with the help of AI by <a href="/">MB Geoteam</a>, the maker of Sales Region Map. Questions: <a href="mailto:support@geoteam.app">support@geoteam.app</a>. Boundaries: US Census Bureau and Natural Earth, simplified for display. UK postcode areas: contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026. MB Geoteam is not affiliated with Odoo S.A.</p>
 </main>
 <script src="demo.js"></script>
 </body>

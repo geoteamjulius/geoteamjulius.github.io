@@ -123,7 +123,7 @@ ${t.more}
 <p class="text">Postcodes that belong to a single company or sorting office, such as ${L ? "E98 or SW95" : "BS99 or LS98"}, are not drawn. Northern Ireland is one area, BT, because its postcodes are not in the open list. Jersey, Guernsey and the Isle of Man are not on the map.</p>
 ${CREDITS}
 <h2>The same map with your sales data</h2>
-<p class="text">In Odoo, our <a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Sales Region Map</a> colours the postcode areas from your orders and invoices.</p>
+<p class="text">In Odoo, our <a href="/sales-region-map-demo/#gbzip">Sales Region Map</a> colours the postcode areas from your orders and invoices. Try it in the browser with sample data.</p>
 <p class="text">${L ? '<a href="/uk-postcode-map/">Postcode map of the whole UK</a>' : '<a href="/london-postcode-map/">London postcode map with districts</a>'} · <a href="/maps/">Free maps of 55 countries</a> · <a href="/3-digit-zip-code-map/">US ZIP code map</a></p>
 <p class="small">Made with the help of AI by Geoteam, MB, company code 307156072, Lithuania. If you find a mistake, <a href="mailto:support@geoteam.app">tell us</a>. <a href="/">Our products</a></p>
 <script src="/3-digit-zip-code-map/map.js"></script>

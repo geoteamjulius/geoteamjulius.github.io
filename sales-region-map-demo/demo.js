@@ -27,6 +27,10 @@ const add = (country, n) => {
 };
 add("us", 1500); add("ca", 220); add("de", 260);
 for (const [c, n] of [["mx", 60], ["gb", 90], ["fr", 70], ["es", 45], ["it", 50], ["nl", 40], ["au", 55], ["br", 38], ["jp", 30], ["in", 28], ["za", 14], ["se", 20], ["pl", 24]]) { add(c, n); }
+/* Orders from the United Kingdom have the first half of a postcode, with the made-up size of the district. */
+const DISTRICTS = "SW4:14 E14:12 N1:12 SE1:11 W1:10 NW1:9 EC1:7 WC2:5 B2:14 M1:14 LS1:11 G2:10 EH1:9 BS1:9 L1:8 S1:7 NE1:7 CF10:7 NG1:6 LE1:6 CV1:6 BN1:6 RG1:6 GU1:6 CR0:5 OX1:5 CB2:5 MK9:5 SO14:5 PO1:5 BT1:6 NR2:4 EX4:4 PL1:3 YO1:4 HU1:3 DE1:4 ST1:3 SA1:3 AB10:4 DD1:2 BA1:3 GL1:3 CM1:4 SG1:3 KT1:4 TW9:4 HA1:3 BR1:3 RM1:3 SK1:4 WA1:3 PR1:3 BD1:3 WV1:2 CT1:3 ME4:3 TN1:2 RH1:3 IP1:2 PE1:3 LN1:2 CA1:1 IV1:1".split(" ").map((s) => [s.split(":")[0], +s.split(":")[1]]);
+add("gb", 480);
+for (const o of ORDERS) { if (o.country === "gb") { o.zip = pick(DISTRICTS); } }
 ORDERS.sort((a, b) => (a.day < b.day ? 1 : -1)).forEach((o, i) => { o.name = "S" + String(ORDERS.length - i).padStart(5, "0"); });
 
 /* Every US order also gets a made-up ZIP code in its state, once the ZIP map is opened. A generator of its own keeps the other numbers as they were. */
@@ -90,7 +94,7 @@ function change(v, p) {
 const dark = (hex) => { const c = [1, 3, 5].map((i) => { const x = parseInt(hex.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.2; };
 
 let view = null;
-const idOf = (m, o) => (m.key === "uszip" ? (o.zip ? o.zip.slice(0, 3) : null) : m.key === "world" ? o.country.toUpperCase() : o.country === m.key ? (m.by[o.state] ? o.state : m.key.toUpperCase() + "-" + o.state) : null);
+const idOf = (m, o) => (m.key === "uszip" ? (o.country === "us" && o.zip ? o.zip.slice(0, 3) : null) : m.key === "gbzip" ? (o.country === "gb" ? /^[A-Z]+/.exec(o.zip)[0] : null) : m.key === "world" ? o.country.toUpperCase() : o.country === m.key ? (m.by[o.state] ? o.state : m.key.toUpperCase() + "-" + o.state) : null);
 
 async function draw() {
     const key = $("map").value;
@@ -132,7 +136,7 @@ async function draw() {
     }).join("");
     const leg = legend.map(([c, t], i) => `<rect x="${10 + i * step}" y="${m.h + 12}" width="14" height="14" rx="3" fill="${c}" stroke="#bdbdbd"/><text x="${30 + i * step}" y="${m.h + 23.5}">${esc(t)}</text>`).join("");
     $("stage").querySelector("svg")?.remove();
-    $("stage").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${m.w} ${m.h + 34}" role="img" aria-label="${esc(m.title)}" font-family="Arial, sans-serif">${m.outline ? `<path d="${m.outline}" fill="${NONE}"/>` : ""}<g stroke-width="${m.outline ? 0.3 : 0.8}" stroke-linejoin="round">${paths}</g>${m.outline ? `<path d="${m.outline}" fill="none" stroke="#5f6368" stroke-width="0.7" stroke-linejoin="round" pointer-events="none"/>` : ""}<g font-size="11" text-anchor="middle" pointer-events="none">${texts}</g><g font-size="12" fill="#191919">${leg}</g></svg>`);
+    $("stage").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${m.w} ${m.h + 34}" role="img" aria-label="${esc(m.title)}" font-family="Arial, sans-serif">${m.outline && m.key !== "gbzip" ? `<path d="${m.outline}" fill="${NONE}"/>` : ""}<g stroke-width="${m.outline ? 0.3 : 0.8}" stroke-linejoin="round">${paths}</g>${m.outline ? `<path d="${m.outline}" fill="none" stroke="#5f6368" stroke-width="0.7" stroke-linejoin="round" pointer-events="none"/>` : ""}<g font-size="11" text-anchor="middle" pointer-events="none">${texts}</g><g font-size="12" fill="#191919">${leg}</g></svg>`);
     const top = ids.sort((a, b) => out[b].v - out[a].v).map((id) => `<tr><td><button class="r" data-r="${esc(id)}">${esc(m.by[id].n)}</button></td><td class="n">${fmt(out[id].v)}</td>${year ? `<td class="n muted">${out[id].text}</td>` : ""}</tr>`).join("");
     const names = new Intl.DisplayNames(["en"], { type: "region" });
     const rest = Object.entries(left).filter(([, e]) => e[0] || (year && e[1])).sort((a, b) => b[1][0] - a[1][0]).map(([c, [v, p]]) => `<tr><td>Other country: ${esc(names.of(c.toUpperCase()))}</td><td class="n">${fmt(v)}${year ? `<div class="muted">A year earlier: ${fmt(p)}</div>` : ""}</td></tr>`).join("");
@@ -145,7 +149,7 @@ function openRegion(id) {
     const o = view && view.out[id];
     if (!o) { return; }
     const rows = o.rows, max = 12;
-    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th>${view.m.outline ? "<th>ZIP</th>" : ""}<th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td>${view.m.outline ? `<td>${r.zip}</td>` : ""}<td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${r.net.toLocaleString("en-US", { style: "currency", currency: "USD" })}</td></tr>`).join("")}</table>`;
+    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th>${view.m.outline ? `<th>${view.m.key === "gbzip" ? "Postcode" : "ZIP"}</th>` : ""}<th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td>${view.m.outline ? `<td>${r.zip}</td>` : ""}<td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${r.net.toLocaleString("en-US", { style: "currency", currency: "USD" })}</td></tr>`).join("")}</table>`;
     $("lines").hidden = false;
     $("lines").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
