@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to see sales by ZIP code in Odoo 18, 19 and 20</title>
+<meta name="description" content="Odoo can group Sales Analysis by customer ZIP code without any add-on. The steps for Odoo 18, 19 and 20, how to combine ZIP codes into areas, and how to put US sales on a ZIP code map.">
+<link rel="canonical" href="https://geoteamjulius.github.io/odoo-sales-by-zip-code/">
+<link rel="icon" href="/img/logo-96.png">
+<style>body{font:18px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:720px;margin:0 auto;padding:24px 20px 40px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em}h2{font-size:23px;line-height:1.3;margin:40px 0 8px}p,ul,ol{margin:0 0 14px}li{margin-bottom:6px}a{color:#1557a8}img{max-width:100%;height:auto;border:1px solid #d5d9de;border-radius:6px;margin:6px 0}figure{margin:0 0 18px}figcaption,.small{font-size:14px;color:#59636e}.small{margin-top:48px}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}</style>
+</head>
+<body>
+<header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>
+<h1>How to see sales by ZIP code in Odoo</h1>
+<p>Sales Analysis already knows the ZIP code of every customer, so a table needs no add-on. The ZIP code is only missing from the ready-made Group By list. These steps work in Odoo 18, 19 and 20.</p>
+
+<h2>Sales by ZIP code in a table</h2>
+<ol>
+<li>Open <b>Sales → Reporting → Sales</b> and switch to the <b>Pivot</b> view.</li>
+<li>Click the arrow in the search bar. Under <b>Group By</b>, open <b>Custom Group</b> (Odoo 18 calls it <b>Add Custom Group</b>) and choose <b>Customer ZIP</b>.</li>
+<li>Click <b>Measures</b>, tick <b>Untaxed Total</b> and untick <b>Qty Ordered</b>.</li>
+<li>If you sell in more than one country, type the country in the search bar and pick the <b>Customer Country</b> line. The same digits can be a valid code in two countries.</li>
+<li>The download button above the table saves it as an xlsx file.</li>
+</ol>
+
+<h2>When there are too many ZIP codes</h2>
+<p>A few hundred customers can give almost as many rows. In the United States, the first three digits stand for a larger area: 021 is the Boston area, 606 is Chicago. To add them up in the downloaded file:</p>
+<ol>
+<li>Put the area in a new column. If the ZIP code is in A2: <code>=LEFT(TEXT(A2,"00000"),3)</code>. The TEXT part puts back the zero that spreadsheets drop from codes such as 02139.</li>
+<li>Make a pivot table from the new column and the amount.</li>
+</ol>
+<p>Look through the list for codes with a missing zero or another mistake. Odoo keeps the ZIP code as the text somebody typed, so 02139, 2139 and 02139-4307 are three different rows.</p>
+
+<h2>Invoices by ZIP code</h2>
+<p>Invoice Analysis has no ZIP code in Odoo 18, 19 and 20. Our free module Invoice Analysis by State, City and ZIP adds it: <a href="https://apps.odoo.com/apps/modules/18.0/invoice_state_city_zip">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/invoice_state_city_zip">Odoo 19</a>, <a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">Odoo 20</a>. If you prefer to write it yourself, <a href="/odoo-invoices-by-state/">here is the code</a>.</p>
+
+<h2>A ZIP code map inside Odoo</h2>
+<p>Our module <b>Sales Region Map</b> has a map of the United States with 891 areas by the first three digits, for sales and for invoices. It uses the same data and filters as Sales Analysis and Invoice Analysis. It reads the three ways of writing above as the same area, a click on an area opens the lines behind it, and codes it cannot place are listed beside the map with their amounts. It does not draw single five-digit ZIP codes.</p>
+<figure><img src="map.png" width="1568" height="710" alt="US map in Odoo with areas by the first three digits of the ZIP code, colored by untaxed sales, with a ranked list beside it"><figcaption>Sales Region Map in Odoo 20 with test data.</figcaption></figure>
+<p>The module also has maps by state and by country and costs 69 EUR on the Odoo Apps Store: <a href="https://apps.odoo.com/apps/modules/18.0/sales_region_map">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/sales_region_map">Odoo 19</a>, <a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Odoo 20</a>. The ZIP code map is new in version 1.5.0. We have tested it on Odoo Community, not yet on Enterprise or Odoo.sh.</p>
+<p>See also: <a href="/odoo-sales-by-state/">sales by state or country in Odoo</a>.</p>
+
+<p class="small">Written with the help of AI by <a href="/">MB Geoteam</a>, the maker of Sales Region Map. We ran the grouping by Customer ZIP in Odoo Community 18, 19 and 20 on 23 December 2026. Questions: <a href="mailto:support@geoteam.app">support@geoteam.app</a>. MB Geoteam is not affiliated with Odoo S.A.</p>
+</body>
+</html>
