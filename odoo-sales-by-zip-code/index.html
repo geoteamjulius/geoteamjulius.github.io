@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to see sales by ZIP code in Odoo 18, 19 and 20</title>
-<meta name="description" content="Odoo can group Sales Analysis by customer ZIP code without any add-on. The steps for Odoo 18, 19 and 20, how to combine ZIP codes into areas, and how to put US sales on a ZIP code map.">
+<title>Odoo sales report by ZIP code: which versions have it</title>
+<meta name="description" content="Since version 17, Odoo can group Sales Analysis by customer ZIP code without an add-on. Versions 14 to 16 cannot. The steps for Odoo 18, 19 and 20, how to combine ZIP codes into areas, and how to put US sales on a ZIP code map.">
 <link rel="canonical" href="https://geoteamjulius.github.io/odoo-sales-by-zip-code/">
 <link rel="icon" href="/img/logo-96.png">
-<style>body{font:18px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:720px;margin:0 auto;padding:24px 20px 40px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em}h2{font-size:23px;line-height:1.3;margin:40px 0 8px}p,ul,ol{margin:0 0 14px}li{margin-bottom:6px}a{color:#1557a8}img{max-width:100%;height:auto;border:1px solid #d5d9de;border-radius:6px;margin:6px 0}figure{margin:0 0 18px}figcaption,.small{font-size:14px;color:#59636e}.small{margin-top:48px}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}</style>
+<style>.vt{border-collapse:collapse;margin:0 0 14px;width:100%}.vt th,.vt td{border-bottom:1px solid #d5dade;padding:7px 10px 7px 0;text-align:left;vertical-align:top}body{font:18px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:720px;margin:0 auto;padding:24px 20px 40px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em}h2{font-size:23px;line-height:1.3;margin:40px 0 8px}p,ul,ol{margin:0 0 14px}li{margin-bottom:6px}a{color:#1557a8}img{max-width:100%;height:auto;border:1px solid #d5d9de;border-radius:6px;margin:6px 0}figure{margin:0 0 18px}figcaption,.small{font-size:14px;color:#59636e}.small{margin-top:48px}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}</style>
 </head>
 <body>
 <header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>
-<h1>How to see sales by ZIP code in Odoo</h1>
-<p>Sales Analysis already knows the ZIP code of every customer, so a table needs no add-on. The ZIP code is only missing from the ready-made Group By list. These steps work in Odoo 18, 19 and 20.</p>
+<h1>Odoo sales report by ZIP code</h1>
+<p>From Odoo 17 on, Sales Analysis knows the ZIP code of every customer, so a table needs no add-on. The ZIP code is only missing from the ready-made Group By list. We ran these steps in Odoo 18, 19 and 20.</p>
 
 <h2>Sales by ZIP code in a table</h2>
 <ol>
@@ -23,6 +23,9 @@
 <li>The download button above the table saves it as an xlsx file.</li>
 </ol>
 
+<h2>Which Odoo versions have the ZIP code</h2>
+<table class="vt"><thead><tr><th scope="col">Odoo version</th><th scope="col">ZIP code in Sales Analysis</th><th scope="col">ZIP code in Invoice Analysis</th></tr></thead><tbody><tr><td>14, 15, 16</td><td>No, only the country</td><td>No, only the country</td></tr><tr><td>17, 18, 19, 20</td><td>Yes, as Customer ZIP</td><td>No, only the country</td></tr></tbody></table>
+<p>We read this in the source code of each version. We ran the steps in Odoo 18, 19 and 20 only.</p>
 <h2>When there are too many ZIP codes</h2>
 <p>A few hundred customers can give almost as many rows. In the United States, the first three digits stand for a larger area: 021 is the Boston area, 606 is Chicago. To add them up in the downloaded file:</p>
 <ol>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to see sales by state or country in Odoo 18, 19 and 20</title>
-<meta name="description" content="Odoo can group Sales Analysis by customer state without any add-on. The steps for Odoo 18, 19 and 20, why some sales show under None, and how to put the result on a map.">
+<title>Odoo sales report by state or country: which versions have it</title>
+<meta name="description" content="Since version 17, Odoo can group Sales Analysis by customer state without an add-on. Versions 14 to 16 cannot. The steps for Odoo 18, 19 and 20, why some sales show under None, and how to put the result on a map.">
 <link rel="canonical" href="https://geoteamjulius.github.io/odoo-sales-by-state/">
 <link rel="icon" href="/img/logo-96.png">
-<style>body{font:18px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:720px;margin:0 auto;padding:24px 20px 40px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em}h2{font-size:23px;line-height:1.3;margin:40px 0 8px}p,ul,ol{margin:0 0 14px}li{margin-bottom:6px}a{color:#1557a8}img{max-width:100%;height:auto;border:1px solid #d5d9de;border-radius:6px;margin:6px 0}figure{margin:0 0 18px}figcaption,.small{font-size:14px;color:#59636e}.small{margin-top:48px}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}</style>
+<style>.vt{border-collapse:collapse;margin:0 0 14px;width:100%}.vt th,.vt td{border-bottom:1px solid #d5dade;padding:7px 10px 7px 0;text-align:left;vertical-align:top}body{font:18px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:720px;margin:0 auto;padding:24px 20px 40px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em}h2{font-size:23px;line-height:1.3;margin:40px 0 8px}p,ul,ol{margin:0 0 14px}li{margin-bottom:6px}a{color:#1557a8}img{max-width:100%;height:auto;border:1px solid #d5d9de;border-radius:6px;margin:6px 0}figure{margin:0 0 18px}figcaption,.small{font-size:14px;color:#59636e}.small{margin-top:48px}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}</style>
 </head>
 <body>
 <header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>
-<h1>How to see sales by state or country in Odoo</h1>
-<p>You don't need an add-on for this. Sales Analysis already knows the state of every customer, but the state is not in the ready-made Group By list, so it is easy to miss. These steps work in Odoo 18, 19 and 20.</p>
+<h1>Odoo sales report by state or country</h1>
+<p>From Odoo 17 on you don't need an add-on for this. Sales Analysis already knows the state of every customer, but the state is not in the ready-made Group By list, so it is easy to miss. We ran these steps in Odoo 18, 19 and 20.</p>
 
 <h2>Sales by state in a table</h2>
 <ol>
@@ -27,6 +27,9 @@
 <p>For ZIP codes, see <a href="/odoo-sales-by-zip-code/">sales by ZIP code in Odoo</a>.</p>
 <p>To keep the report, open the search bar menu again and save it under <b>Favorites</b>.</p>
 
+<h2>Do you need an add-on? It depends on the version</h2>
+<table class="vt"><thead><tr><th scope="col">Odoo version</th><th scope="col">State in Sales Analysis</th><th scope="col">State in Invoice Analysis</th></tr></thead><tbody><tr><td>14, 15, 16</td><td>No, only the country</td><td>No, only the country</td></tr><tr><td>17, 18, 19, 20</td><td>Yes, as Customer State</td><td>No, only the country</td></tr></tbody></table>
+<p>We read this in the source code of each version. We ran the steps in Odoo 18, 19 and 20 only. For Odoo 16, the Odoo Community Association has a free module that adds the state to the sales report: <a href="https://apps.odoo.com/apps/modules/16.0/sale_report_country_state">Sale Report Filter by State</a>. We have not tested it.</p>
 <h2>Why part of the sales is under “None”</h2>
 <p>Those customers have no state on their contact. The report reads the state from the customer of the order, not from the delivery address. Open <b>Contacts</b>, fill in the state, and past orders move to the right row too, because the report looks the state up each time.</p>
 <p>If a country has no states to choose from, an administrator can add them under <b>Contacts → Configuration → Fed. States</b>. Odoo 18, for example, comes without states for Austria, Poland and Nigeria.</p>
