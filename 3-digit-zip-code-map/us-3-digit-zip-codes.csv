@@ -1,0 +1,892 @@
+﻿zip3,main_place,main_state,states,five_digit_areas
+010,Chicopee,MA,MA,62
+011,Springfield,MA,MA,13
+012,Pittsfield,MA,MA,32
+013,Greenfield,MA,MA,30
+014,Leominster,MA,MA,21
+015,Southbridge,MA,MA,45
+016,Worcester,MA,MA,11
+017,Framingham,MA,MA,27
+018,Lowell,MA,MA,32
+019,Lynn,MA,MA,32
+020,Franklin,MA,MA,26
+021,Boston,MA,MA,53
+022,Boston,MA,MA,4
+023,Brockton,MA,MA,28
+024,Newton,MA,MA,27
+025,Barnstable,MA,MA,25
+026,Barnstable,MA,MA,35
+027,New Bedford,MA,MA,36
+028,Warwick,RI,RI,63
+029,Providence,RI,RI,18
+030,Nashua,NH,NH,34
+031,Manchester,NH,NH,7
+032,Laconia,NH,NH,58
+033,Concord,NH,NH,4
+034,Keene,NH,NH,25
+035,Berlin,NH,NH ME,20
+036,Charlestown,NH,NH,8
+037,Lebanon,NH,NH,24
+038,Dover,NH,NH,67
+039,Berwick,ME,ME,11
+040,Biddeford,ME,ME,62
+041,Portland,ME,ME,9
+042,Lewiston,ME,ME,48
+043,Augusta,ME,ME,21
+044,Bangor,ME,ME,66
+045,Bath,ME,ME,29
+046,Ellsworth,ME,ME,59
+047,Presque Isle,ME,ME,39
+048,Rockland,ME,ME,18
+049,Waterville,ME,ME,64
+050,Woodstock,VT,VT,49
+051,Bellows Falls,VT,VT,16
+052,North Bennington,VT,VT,11
+053,Jacksonville,VT,VT,21
+054,Burlington,VT,VT,48
+056,Barre,VT,VT,33
+057,Rutland,VT,VT,40
+058,Newport,VT,VT,40
+059,Beecher Falls,VT,VT,7
+060,New Britain,CT,CT,61
+061,Hartford,CT,CT,14
+062,Danielson,CT,CT,33
+063,Norwich,CT,CT,36
+064,Meriden,CT,CT,54
+065,New Haven,CT,CT,12
+066,Bridgeport,CT,CT,10
+067,Waterbury,CT,CT,38
+068,Norwalk,CT,CT,25
+069,Stamford,CT,CT,6
+070,Clifton,NJ,NJ,79
+071,Newark,NJ,NJ,12
+072,Elizabeth,NJ,NJ,7
+073,Jersey City,NJ,NJ,7
+074,Fair Lawn,NJ,NJ,37
+075,Paterson,NJ,NJ,12
+076,Hackensack,NJ,NJ,39
+077,Long Branch,NJ,NJ,41
+078,Dover,NJ,NJ,45
+079,Summit,NJ,NJ,29
+080,Glassboro,NJ,NJ,87
+081,Camden,NJ,NJ,9
+082,Pleasantville,NJ,NJ,29
+083,Vineland,NJ,NJ,33
+084,Atlantic City,NJ,NJ,4
+085,Princeton,NJ,NJ,31
+086,Trenton,NJ,NJ,15
+087,Point Pleasant,NJ,NJ,25
+088,Perth Amboy,NJ,NJ,54
+089,New Brunswick,NJ,NJ,3
+100,Manhattan,NY,NY,42
+101,Manhattan,NY,NY,22
+102,Manhattan,NY,NY,5
+103,Staten Island,NY,NY,13
+104,Bronx,NY,NY,25
+105,Mount Vernon,NY,NY,63
+106,White Plains,NY,NY,6
+107,Yonkers,NY,NY,9
+108,New Rochelle,NY,NY,4
+109,Kiryas Joel,NY,NY,59
+110,Queens,NY,NY,14
+111,Queens,NY,NY,7
+112,Brooklyn,NY,NY,38
+113,Queens,NY,NY,26
+114,Queens,NY,NY,26
+115,Hempstead,NY,NY,40
+116,Queens,NY,NY,5
+117,Lindenhurst,NY,NY,77
+118,Plainview,NY,NY,3
+119,Southampton,NY,NY,44
+120,Amsterdam,NY,NY,66
+121,Troy,NY,NY,68
+122,Albany,NY,NY,12
+123,Schenectady,NY,NY,8
+124,Kingston,NY,NY,82
+125,Newburgh,NY,NY,63
+126,Poughkeepsie,NY,NY,3
+127,Port Jervis,NY,NY,59
+128,Saratoga Springs,NY,NY,65
+129,Plattsburgh,NY,NY,72
+130,Auburn,NY,NY,50
+131,Oswego,NY,NY,51
+132,Syracuse,NY,NY,17
+133,Ilion,NY,NY,53
+134,Rome,NY,NY,62
+135,Utica,NY,NY,2
+136,Watertown,NY,NY,83
+137,Johnson City,NY,NY,39
+138,Oneonta,NY,NY,41
+139,Binghamton,NY,NY,5
+140,Lockport,NY,NY,61
+141,North Tonawanda,NY,NY,35
+142,Buffalo,NY,NY,29
+143,Niagara Falls,NY,NY,5
+144,Geneva,NY,NY,45
+145,Newark,NY,NY,56
+146,Rochester,NY,NY,25
+147,Jamestown,NY,NY,62
+148,Ithaca,NY,NY,74
+149,Elmira,NY,NY,4
+150,New Kensington,PA,PA,71
+151,Bethel Park,PA,PA,28
+152,Pittsburgh,PA,PA,43
+153,Washington,PA,PA,55
+154,Uniontown,PA,PA,70
+155,Somerset,PA,PA,37
+156,Murrysville,PA,PA,72
+157,Indiana,PA,PA,63
+158,St. Marys,PA,PA,30
+159,Johnstown,PA,PA,43
+160,Butler,PA,PA,35
+161,New Castle,PA,PA,42
+162,Clarion,PA,PA,39
+163,Meadville,PA,PA,43
+164,Corry,PA,PA,33
+165,Erie,PA,PA,14
+166,Altoona,PA,PA,67
+167,Bradford,PA,PA,22
+168,State College,PA,PA,55
+169,Wellsboro,PA,PA,32
+170,Lebanon,PA,PA,86
+171,Harrisburg,PA,PA,10
+172,Chambersburg,PA,PA,49
+173,Hanover,PA,PA,48
+174,York,PA,PA,7
+175,Ephrata,PA,PA,47
+176,Lancaster,PA,PA,4
+177,Williamsport,PA,PA,40
+178,Bloomsburg,PA,PA,54
+179,Pottsville,PA,PA,45
+180,Bethlehem,PA,PA,55
+181,Allentown,PA,PA,7
+182,Hazleton,PA,PA,36
+183,East Stroudsburg,PA,PA,36
+184,Carbondale,PA,PA,51
+185,Scranton,PA,PA,11
+186,Nanticoke,PA,PA,36
+187,Wilkes-Barre,PA,PA,8
+188,Sayre,PA,PA,34
+189,Quakertown,PA,PA,39
+190,Chester,PA,PA,68
+191,Philadelphia,PA,PA,50
+193,West Chester,PA,PA,34
+194,Norristown,PA,PA,32
+195,Birdsboro,PA,PA,42
+196,Reading,PA,PA,10
+197,Newark,DE,DE,19
+198,Wilmington,DE,DE,10
+199,Dover,DE,DE,39
+200,Washington,DC,DC,27
+201,Leesburg,VA,VA,45
+202,Washington,DC,DC,7
+203,Washington,DC,DC,5
+204,Washington,DC,DC,6
+205,Washington,DC,DC,12
+206,La Plata,MD,MD,61
+207,Bowie,MD,MD,53
+208,Gaithersburg,MD,MD,40
+209,Takoma Park,MD,MD,8
+210,Aberdeen,MD,MD,48
+211,Westminster,MD,MD,30
+212,Baltimore,MD,MD,43
+214,Annapolis,MD,MD,5
+215,Cumberland,MD,MD,23
+216,Easton,MD,MD,58
+217,Frederick,MD,MD,56
+218,Salisbury,MD,MD,37
+219,Elkton,MD,MD,15
+220,Fairfax,VA,VA,19
+221,Vienna,VA,VA,16
+222,Alexandria,VA,VA,11
+223,Alexandria,VA,VA,14
+224,Fredericksburg,VA,VA,24
+225,Tappahannock,VA,VA,25
+226,Winchester,VA,VA,29
+227,Culpeper,VA,VA,35
+228,Harrisonburg,VA,VA,28
+229,Charlottesville,VA,VA,40
+230,Ashland,VA,VA,48
+231,Williamsburg,VA,VA,45
+232,Richmond,VA,VA,23
+233,Chesapeake,VA,VA,29
+234,Virginia Beach,VA,VA,45
+235,Norfolk,VA,VA,14
+236,Newport News,VA,VA,24
+237,Portsmouth,VA,VA,7
+238,Petersburg,VA,VA,55
+239,Farmville,VA,VA,36
+240,Roanoke,VA,VA,43
+241,Salem,VA,VA,40
+242,Bristol,VA,VA,44
+243,Pulaski,VA,VA,40
+244,Staunton,VA,VA,43
+245,Lynchburg,VA,VA,56
+246,Richlands,VA,VA,25
+247,Bluefield,WV,WV,17
+248,Welch,WV,WV,55
+249,Lewisburg,WV,WV,35
+250,Dunbar,WV,WV,50
+251,St. Albans,WV,WV,52
+252,Ripley,WV,WV,40
+253,Charleston,WV,WV,14
+254,Martinsburg,WV,WV,24
+255,Hurricane,WV,WV,40
+256,Williamson,WV,WV,43
+257,Huntington,WV,WV,6
+258,Beckley,WV,WV,44
+259,Oak Hill,WV,WV,37
+260,Wheeling,WV,WV,24
+261,Parkersburg,WV,WV,33
+262,Elkins,WV,WV,52
+263,Clarksburg,WV,WV,31
+264,Weston,WV,WV,29
+265,Morgantown,WV,WV,37
+266,Summersville,WV,WV,28
+267,Keyser,WV,WV,23
+268,Moorefield,WV,WV,24
+270,Clemmons,NC,NC,34
+271,Winston-Salem,NC,NC,9
+272,High Point,NC,NC,44
+273,Sanford,NC,NC,36
+274,Greensboro,NC,NC,11
+275,Cary,NC,NC,72
+276,Raleigh,NC,NC,17
+277,Durham,NC,NC,9
+278,Greenville,NC,NC,83
+279,Elizabeth City,NC,NC,58
+280,Concord,NC,NC,49
+281,Mooresville,NC,NC,43
+282,Charlotte,NC,NC,29
+283,Fayetteville,NC,NC,77
+284,Wilmington,NC,NC,55
+285,Jacksonville,NC,NC,62
+286,Hickory,NC,NC,79
+287,Hendersonville,NC,NC,75
+288,Asheville,NC,NC,5
+289,Andrews,NC,NC,6
+290,Lexington,SC,SC,49
+291,Sumter,SC,SC,47
+292,Columbia,SC,SC,13
+293,Spartanburg,SC,SC,45
+294,Charleston,SC,SC,57
+295,Florence,SC,SC,57
+296,Greenville,SC,SC,65
+297,Rock Hill,SC,SC,25
+298,Aiken,SC,SC,35
+299,Hilton Head Island,SC,SC,31
+300,Roswell,GA,GA,62
+301,Rome,GA,GA,57
+302,South Fulton,GA,GA,56
+303,Atlanta,GA,GA,40
+304,Statesboro,GA,GA,43
+305,Gainesville,GA,GA,63
+306,Athens,GA,GA,44
+307,Dalton,GA,GA,32
+308,Augusta,GA,GA,22
+309,Augusta,GA,GA,7
+310,Warner Robins,GA,GA,84
+312,Macon,GA,GA,10
+313,Hinesville,GA,GA,24
+314,Savannah,GA,GA,12
+315,St. Marys,GA,GA,47
+316,Valdosta,GA,GA,31
+317,Albany,GA,GA,52
+318,Columbus,GA,GA,27
+319,Columbus,GA,GA,7
+320,St. Augustine,FL,FL,46
+321,Palm Coast,FL,FL,45
+322,Jacksonville,FL,FL,37
+323,Tallahassee,FL,FL,43
+324,Panama City,FL,FL,43
+325,Pensacola,FL,FL,41
+326,Gainesville,FL,FL,43
+327,Deltona,FL,FL,44
+328,Orlando,FL,FL,34
+329,Palm Bay,FL,FL,34
+330,Hialeah,FL,FL,51
+331,Miami,FL,FL,63
+333,Fort Lauderdale,FL,FL,28
+334,West Palm Beach,FL,FL,57
+335,Plant City,FL,FL,44
+336,Tampa,FL,FL,27
+337,St. Petersburg,FL,FL,39
+338,Lakeland,FL,FL,52
+339,Cape Coral,FL,FL,49
+341,Bonita Springs,FL,FL,24
+342,North Port,FL,FL,48
+344,Ocala,FL,FL,34
+346,Dunedin,FL,FL,33
+347,Kissimmee,FL,FL,32
+349,Port St. Lucie,FL,FL,22
+350,Alabaster,AL,AL,57
+351,Trussville,AL,AL,42
+352,Birmingham,AL,AL,31
+354,Tuscaloosa,AL,AL,34
+355,Jasper,AL,AL,41
+356,Decatur,AL,AL,37
+357,Huntsville,AL,AL,32
+358,Huntsville,AL,AL,11
+359,Gadsden,AL,AL,39
+360,Prattville,AL,AL,57
+361,Montgomery,AL,AL,16
+362,Oxford,AL,AL,28
+363,Dothan,AL,AL,34
+364,Andalusia,AL,AL,32
+365,Daphne,AL,AL,60
+366,Mobile,AL,AL,21
+367,Selma,AL,AL,44
+368,Auburn,AL,AL,27
+369,York,AL,AL,13
+370,Nashville,TN,TN,64
+371,Murfreesboro,TN,TN,47
+372,Nashville,TN,TN,23
+373,Cleveland,TN,TN,77
+374,Chattanooga,TN,TN,16
+376,Johnson City,TN,TN,33
+377,Greeneville,TN,TN,48
+378,Maryville,TN,TN,58
+379,Knoxville,TN,TN,19
+380,Collierville,TN,TN,50
+381,Memphis,TN,TN,31
+382,Union City,TN,TN,28
+383,Jackson,TN,TN,61
+384,Columbia,TN,TN,34
+385,Cookeville,TN,TN,47
+386,Southaven,MS,MS,53
+387,Greenville,MS,MS,40
+388,Tupelo,MS,MS,41
+389,Greenwood,MS,MS,37
+390,Clinton,MS,MS,36
+391,Madison,MS,MS,43
+392,Jackson,MS,MS,17
+393,Meridian,MS,MS,40
+394,Hattiesburg,MS,MS,36
+395,Gulfport,MS,MS,28
+396,McComb,MS,MS,26
+397,Starkville,MS,MS,30
+398,Bainbridge,GA,GA,31
+400,Louisville,KY,KY,49
+401,Louisville,KY,KY,31
+402,Louisville,KY,KY,34
+403,Georgetown,KY,KY,40
+404,Richmond,KY,KY,25
+405,Lexington,KY,KY,16
+406,Frankfort,KY,KY,1
+407,Corbin,KY,KY,11
+408,Harlan,KY,KY,37
+409,Middlesborough,KY,KY TN,30
+410,Covington,KY,KY,53
+411,Ashland,KY,KY,27
+412,Paintsville,KY,KY,29
+413,Jackson,KY,KY,19
+414,West Liberty,KY,KY,6
+415,Pikeville,KY,KY,38
+416,Prestonsburg,KY,KY,34
+417,Hazard,KY,KY,33
+418,Whitesburg,KY,KY,33
+420,Paducah,KY,KY,48
+421,Bowling Green,KY,KY,28
+422,Hopkinsville,KY,KY,30
+423,Owensboro,KY,KY,40
+424,Henderson,KY,KY,28
+425,Somerset,KY,KY,14
+426,Monticello,KY,KY,12
+427,Elizabethtown,KY,KY,34
+430,Columbus,OH,OH,62
+431,Columbus,OH,OH,46
+432,Columbus,OH,OH,30
+433,Marion,OH,OH,40
+434,Bowling Green,OH,OH,43
+435,Perrysburg,OH,OH,53
+436,Toledo,OH,OH,17
+437,Zanesville,OH,OH,56
+438,Coshocton,OH,OH,17
+439,Steubenville,OH,OH,55
+440,Lorain,OH,OH,57
+441,Cleveland,OH,OH,48
+442,Cuyahoga Falls,OH,OH,44
+443,Akron,OH,OH,18
+444,Warren,OH,OH,52
+445,Youngstown,OH,OH,13
+446,Massillon,OH,OH,72
+447,Canton,OH,OH,14
+448,Sandusky,OH,OH,56
+449,Mansfield,OH,OH,7
+450,Hamilton,OH,OH,33
+451,Loveland,OH,OH,48
+452,Cincinnati,OH,OH,46
+453,Fairborn,OH,OH,77
+454,Dayton,OH,OH,30
+455,Springfield,OH,OH,6
+456,Chillicothe,OH,OH,64
+457,Athens,OH,OH,47
+458,Findlay,OH,OH,82
+460,Fishers,IN,IN,44
+461,Greenwood,IN,IN,62
+462,Indianapolis,IN,IN,38
+463,Hammond,IN,IN,45
+464,Gary,IN,IN,9
+465,Elkhart,IN,IN,48
+466,South Bend,IN,IN,11
+467,Huntington,IN,IN,62
+468,Fort Wayne,IN,IN,16
+469,Kokomo,IN,IN,62
+470,Batesville,IN,IN,29
+471,Jeffersonville,IN,IN,45
+472,Columbus,IN,IN,33
+473,Muncie,IN,IN,59
+474,Bloomington,IN,IN,43
+475,Vincennes,IN,IN,52
+476,Princeton,IN,IN,26
+477,Evansville,IN,IN,9
+478,Terre Haute,IN,IN,49
+479,Lafayette,IN,IN,65
+480,Warren,MI,MI,69
+481,Ann Arbor,MI,MI,70
+482,Detroit,MI,MI,39
+483,Sterling Heights,MI,MI,51
+484,Fenton,MI,MI,59
+485,Flint,MI,MI,10
+486,Saginaw,MI,MI,51
+487,Bay City,MI,MI,50
+488,East Lansing,MI,MI,79
+489,Lansing,MI,MI,7
+490,Kalamazoo,MI,MI,79
+491,Niles,MI,MI,20
+492,Jackson,MI,MI,58
+493,Big Rapids,MI,MI,42
+494,Muskegon,MI,MI,50
+495,Grand Rapids,MI,MI,14
+496,Traverse City,MI,MI,67
+497,Sault Ste. Marie,MI,MI,66
+498,Marquette,MI,MI,65
+499,Houghton,MI,MI,46
+500,Ankeny,IA,IA,63
+501,Marshalltown,IA,IA,69
+502,West Des Moines,IA,IA,64
+503,Des Moines,IA,IA,17
+504,Mason City,IA,IA,55
+505,Fort Dodge,IA,IA,74
+506,Cedar Falls,IA,IA,68
+507,Waterloo,IA,IA,4
+508,Creston,IA,IA,28
+510,Le Mars,IA,IA SD,55
+511,Sioux City,IA,IA,8
+512,Sioux Center,IA,IA,20
+513,Spencer,IA,IA,23
+514,Carroll,IA,IA,32
+515,Council Bluffs,IA,IA,54
+516,Clarinda,IA,IA MO,20
+520,Dubuque,IA,IA,44
+521,Decorah,IA,IA,32
+522,Iowa City,IA,IA,47
+523,Marion,IA,IA,53
+524,Cedar Rapids,IA,IA,6
+525,Ottumwa,IA,IA,50
+526,Burlington,IA,IA MO,34
+527,Bettendorf,IA,IA,44
+528,Davenport,IA,IA,6
+530,Sheboygan,WI,WI,75
+531,Kenosha,WI,WI,55
+532,Milwaukee,WI,WI,30
+534,Racine,WI,WI,5
+535,Janesville,WI,WI,81
+537,Madison,WI,WI,14
+538,Platteville,WI,WI,21
+539,Beaver Dam,WI,WI,48
+540,River Falls,WI,WI,24
+541,De Pere,WI,WI,54
+542,Manitowoc,WI,WI,27
+543,Green Bay,WI,WI,7
+544,Wausau,WI,WI,77
+545,Rhinelander,WI,WI,45
+546,La Crosse,WI,WI,53
+547,Eau Claire,WI,WI,49
+548,Superior,WI,WI,62
+549,Appleton,WI,WI,56
+550,Lakeville,MN,MN,69
+551,St. Paul,MN,MN,32
+553,Maple Grove,MN,MN,86
+554,Minneapolis,MN,MN,51
+556,Two Harbors,MN,MN,13
+557,Hibbing,MN,MN,69
+558,Duluth,MN,MN,11
+559,Rochester,MN,MN,71
+560,Mankato,MN,MN,71
+561,Worthington,MN,MN,66
+562,Willmar,MN,MN,74
+563,St. Cloud,MN,MN,70
+564,Brainerd,MN,MN,39
+565,Moorhead,MN,MN,71
+566,Bemidji,MN,MN,48
+567,East Grand Forks,MN,MN,40
+570,Brookings,SD,SD,69
+571,Sioux Falls,SD,SD,9
+572,Watertown,SD,SD,56
+573,Mitchell,SD,SD,60
+574,Aberdeen,SD,SD,49
+575,Pierre,SD,SD,43
+576,Mobridge,SD,SD ND,32
+577,Rapid City,SD,SD MT WY,57
+580,West Fargo,ND,ND,60
+581,Fargo,ND,ND,4
+582,Grand Forks,ND,ND,58
+583,Devils Lake,ND,ND,50
+584,Jamestown,ND,ND SD,62
+585,Bismarck,ND,ND,45
+586,Dickinson,ND,ND SD,31
+587,Minot,ND,ND,63
+588,Williston,ND,ND,15
+590,Livingston,MT,MT,72
+591,Billings,MT,MT,4
+592,Sidney,MT,MT ND,41
+593,Miles City,MT,MT,30
+594,Great Falls,MT,MT,61
+595,Havre,MT,MT,23
+596,Helena,MT,MT,19
+597,Bozeman,MT,MT,42
+598,Missoula,MT,MT,50
+599,Kalispell,MT,MT,27
+600,Chicago,IL,IL,65
+601,Elgin,IL,IL,72
+602,Evanston,IL,IL,4
+603,Oak Park,IL,IL,4
+604,Joliet,IL,IL,79
+605,Aurora,IL,IL,56
+606,Chicago,IL,IL,56
+607,Niles,IL,IL,4
+608,Cicero,IL,IL,4
+609,Kankakee,IL,IL,56
+610,Belvidere,IL,IL,66
+611,Rockford,IL,IL,11
+612,Moline,IL,IL,44
+613,Ottawa,IL,IL,62
+614,Galesburg,IL,IL,73
+615,Pekin,IL,IL,46
+616,Peoria,IL,IL,12
+617,Bloomington,IL,IL,53
+618,Champaign,IL,IL,58
+619,Charleston,IL,IL,30
+620,Granite City,IL,IL,75
+622,Belleville,IL,IL,74
+623,Quincy,IL,IL,52
+624,Effingham,IL,IL,60
+625,Decatur,IL,IL,51
+626,Jacksonville,IL,IL,57
+627,Springfield,IL,IL,8
+628,Mount Vernon,IL,IL,86
+629,Carbondale,IL,IL,78
+630,Florissant,MO,MO,57
+631,St. Louis,MO,MO,46
+633,O'Fallon,MO,MO,45
+634,Hannibal,MO,MO,40
+635,Kirksville,MO,MO,33
+636,Farmington,MO,MO,34
+637,Cape Girardeau,MO,MO,37
+638,Sikeston,MO,MO,45
+639,Poplar Bluff,MO,MO,29
+640,Independence,MO,MO,63
+641,Kansas City,MO,MO,51
+644,Maryville,MO,MO,70
+645,St. Joseph,MO,MO,6
+646,Chillicothe,MO,MO,54
+647,Harrisonville,MO,MO,46
+648,Joplin,MO,MO,34
+650,Osage Beach,MO,MO,54
+651,Jefferson City,MO,MO,2
+652,Columbia,MO,MO,46
+653,Sedalia,MO,MO,31
+654,Rolla,MO,MO,28
+655,Lebanon,MO,MO,31
+656,Branson,MO,MO,70
+657,Nixa,MO,MO,74
+658,Springfield,MO,MO,9
+660,Olathe,KS,KS,68
+661,Kansas City,KS,KS,12
+662,Overland Park,KS,KS,25
+664,Junction City,KS,KS,35
+665,Manhattan,KS,KS,43
+666,Topeka,KS,KS,18
+667,Pittsburg,KS,KS,51
+668,Emporia,KS,KS,35
+669,Concordia,KS,KS,34
+670,Derby,KS,KS,58
+671,Newton,KS,KS,42
+672,Wichita,KS,KS,28
+673,Parsons,KS,KS,27
+674,Salina,KS,KS,57
+675,Hutchinson,KS,KS,53
+676,Hays,KS,KS,45
+677,Colby,KS,KS,28
+678,Garden City,KS,KS,39
+679,Liberal,KS,KS,6
+680,Fremont,NE,NE,55
+681,Omaha,NE,NE,38
+683,Beatrice,NE,NE,70
+684,York,NE,NE,56
+685,Lincoln,NE,NE,23
+686,Columbus,NE,NE,42
+687,Norfolk,NE,NE,73
+688,Grand Island,NE,NE,64
+689,Hastings,NE,NE,55
+690,McCook,NE,NE,26
+691,North Platte,NE,NE,44
+692,Valentine,NE,NE SD,11
+693,Scottsbluff,NE,NE,29
+700,Kenner,LA,LA,45
+701,New Orleans,LA,LA,22
+703,Houma,LA,LA,34
+704,Slidell,LA,LA,39
+705,Lafayette,LA,LA,61
+706,Lake Charles,LA,LA,39
+707,Central,LA,LA,58
+708,Baton Rouge,LA,LA,21
+710,Minden,LA,LA,53
+711,Shreveport,LA,LA,15
+712,Monroe,LA,LA,51
+713,Alexandria,LA,LA,42
+714,Natchitoches,LA,LA,59
+716,Pine Bluff,AR,AR,35
+717,El Dorado,AR,AR,29
+718,Texarkana,AR,AR,35
+719,Hot Springs,AR,AR OK,37
+720,Conway,AR,AR,75
+721,North Little Rock,AR,AR,60
+722,Little Rock,AR,AR,12
+723,West Memphis,AR,AR,58
+724,Jonesboro,AR,AR,60
+725,Batesville,AR,AR,55
+726,Harrison,AR,AR,49
+727,Fayetteville,AR,AR,40
+728,Russellville,AR,AR,35
+729,Fort Smith,AR,AR,35
+730,Oklahoma City,OK,OK,85
+731,Oklahoma City,OK,OK,43
+734,Ardmore,OK,OK,33
+735,Lawton,OK,OK,48
+736,Elk City,OK,OK,33
+737,Enid,OK,OK,49
+738,Woodward,OK,OK,19
+739,Guymon,OK,OK TX,16
+740,Broken Arrow,OK,OK,67
+741,Tulsa,OK,OK,29
+743,Miami,OK,OK,30
+744,Muskogee,OK,OK,43
+745,McAlester,OK,OK,39
+746,Ponca City,OK,OK,18
+747,Durant,OK,OK,34
+748,Oklahoma City,OK,OK,47
+749,Poteau,OK,OK,32
+750,Plano,TX,TX,62
+751,Mesquite,TX,TX,52
+752,Dallas,TX,TX,50
+753,Dallas,TX,TX,1
+754,Greenville,TX,TX,74
+755,Texarkana,TX,TX,24
+756,Longview,TX,TX,45
+757,Tyler,TX,TX,40
+758,Palestine,TX,TX,28
+759,Lufkin,TX,TX,44
+760,Arlington,TX,TX,60
+761,Fort Worth,TX,TX,36
+762,Denton,TX,TX,42
+763,Wichita Falls,TX,TX,28
+764,Stephenville,TX,TX,48
+765,Killeen,TX,TX,47
+766,Hewitt,TX,TX,56
+767,Waco,TX,TX,10
+768,Brownwood,TX,TX,48
+769,San Angelo,TX,TX,25
+770,Houston,TX,TX,96
+772,Houston,TX,TX,1
+773,Houston,TX,TX,56
+774,Sugar Land,TX,TX,71
+775,Pasadena,TX,TX,58
+776,Port Arthur,TX,TX,30
+777,Beaumont,TX,TX,8
+778,College Station,TX,TX,36
+779,Victoria,TX,TX,34
+780,Laredo,TX,TX,56
+781,New Braunfels,TX,TX,42
+782,San Antonio,TX,TX,61
+783,Kingsville,TX,TX,44
+784,Corpus Christi,TX,TX,18
+785,Brownsville,TX,TX,61
+786,Round Rock,TX,TX,64
+787,Austin,TX,TX,44
+788,Del Rio,TX,TX,34
+789,Giddings,TX,TX,25
+790,Plainview,TX,TX,73
+791,Amarillo,TX,TX,14
+792,Childress,TX,TX,31
+793,Levelland,TX,TX,47
+794,Lubbock,TX,TX,15
+795,Snyder,TX,TX,47
+796,Abilene,TX,TX,7
+797,Midland,TX,TX,50
+798,San Elizario,TX,TX NM,21
+799,El Paso,TX,TX,25
+800,Aurora,CO,CO,27
+801,Castle Rock,CO,CO,35
+802,Denver,CO,CO,44
+803,Boulder,CO,CO,6
+804,Golden,CO,CO,57
+805,Fort Collins,CO,CO,32
+806,Greeley,CO,CO,27
+807,Sterling,CO,CO,33
+808,Fountain,CO,CO,39
+809,Colorado Springs,CO,CO,31
+810,Pueblo,CO,CO,52
+811,Alamosa,CO,CO NM,29
+812,Cañon City,CO,CO,29
+813,Durango,CO,CO UT,15
+814,Montrose,CO,CO,23
+815,Grand Junction,CO,CO,14
+816,Rifle,CO,CO,34
+820,Cheyenne,WY,WY CO NE,22
+821,Mammoth,WY,WY,1
+822,Torrington,WY,WY,20
+823,Rawlins,WY,WY,14
+824,Cody,WY,WY,22
+825,Riverton,WY,WY,9
+826,Casper,WY,WY,18
+827,Gillette,WY,WY SD,16
+828,Sheridan,WY,WY,13
+829,Rock Springs,WY,WY UT,19
+830,Jackson,WY,WY,6
+831,Afton,WY,WY ID,18
+832,Pocatello,ID,ID,52
+833,Twin Falls,ID,ID UT,37
+834,Idaho Falls,ID,ID WY,42
+835,Lewiston,ID,ID,27
+836,Meridian,ID,ID,50
+837,Boise City,ID,ID,12
+838,Coeur d'Alene,ID,ID,60
+840,West Jordan,UT,UT,86
+841,Salt Lake City,UT,UT,27
+843,Logan,UT,UT,39
+844,Ogden,UT,UT,6
+845,Price,UT,UT,26
+846,Provo,UT,UT,45
+847,St. George,UT,UT,69
+850,Phoenix,AZ,AZ,44
+851,Queen Creek,AZ,AZ,25
+852,Mesa,AZ,AZ,45
+853,Glendale,AZ,AZ,69
+855,Payson,AZ,AZ,21
+856,Marana,AZ,AZ,45
+857,Tucson,AZ,AZ,38
+859,Show Low,AZ,AZ,26
+860,Flagstaff,AZ,AZ UT,36
+863,Prescott Valley,AZ,AZ,25
+864,Lake Havasu City,AZ,AZ,23
+865,Wide Ruins,AZ,AZ NM UT,20
+870,Los Lunas,NM,NM,57
+871,Albuquerque,NM,NM,22
+873,Gallup,NM,NM AZ,23
+874,Farmington,NM,NM,15
+875,Santa Fe,NM,NM,61
+877,Las Vegas,NM,NM,30
+878,Socorro,NM,NM,12
+879,Truth or Consequences,NM,NM,12
+880,Las Cruces,NM,NM,44
+881,Clovis,NM,NM,19
+882,Roswell,NM,NM,23
+883,Alamogordo,NM,NM,33
+884,Tucumcari,NM,NM,20
+890,Henderson,NV,NV CA,47
+891,Las Vegas,NV,NV,45
+893,Ely,NV,NV,9
+894,Sparks,NV,NV OR,46
+895,Reno,NV,NV,13
+897,Carson City,NV,NV,5
+898,Elko,NV,NV,16
+900,Los Angeles,CA,CA,68
+902,Los Angeles,CA,CA,35
+903,Inglewood,CA,CA,5
+904,Santa Monica,CA,CA,5
+905,Torrance,CA,CA,6
+906,Norwalk,CA,CA,18
+907,Los Angeles,CA,CA,22
+908,Long Beach,CA,CA,14
+910,Los Angeles,CA,CA,13
+911,Pasadena,CA,CA,8
+912,Glendale,CA,CA,10
+913,Los Angeles,CA,CA,38
+914,Los Angeles,CA,CA,8
+915,Burbank,CA,CA,5
+916,Los Angeles,CA,CA,7
+917,Ontario,CA,CA,46
+918,Alhambra,CA,CA,2
+919,Chula Vista,CA,CA,25
+920,Oceanside,CA,CA,46
+921,San Diego,CA,CA,43
+922,Indio,CA,CA,48
+923,Fontana,CA,CA,63
+924,San Bernardino,CA,CA,8
+925,Riverside,CA,CA,40
+926,Irvine,CA,CA,43
+927,Santa Ana,CA,CA,9
+928,Anaheim,CA,CA,33
+930,Oxnard,CA,CA,24
+931,Santa Barbara,CA,CA,9
+932,Visalia,CA,CA,65
+933,Bakersfield,CA,CA,11
+934,Santa Maria,CA,CA,38
+935,Lancaster,CA,CA,42
+936,Clovis,CA,CA,59
+937,Fresno,CA,CA,20
+939,Salinas,CA,CA,25
+940,Sunnyvale,CA,CA,34
+941,San Francisco,CA,CA,29
+943,Palo Alto,CA,CA,5
+944,San Mateo,CA,CA,4
+945,Fremont,CA,CA,83
+946,Oakland,CA,CA,15
+947,Berkeley,CA,CA,10
+948,Richmond,CA,CA,5
+949,San Rafael,CA,CA,36
+950,San Jose,CA,CA,39
+951,San Jose,CA,CA,29
+952,Stockton,CA,CA,41
+953,Modesto,CA,CA,70
+954,Santa Rosa,CA,CA,68
+955,Eureka,CA,CA,47
+956,Vacaville,CA,CA,87
+957,Elk Grove,CA,CA,22
+958,Sacramento,CA,CA,29
+959,Chico,CA,CA,70
+960,Redding,CA,CA,74
+961,South Lake Tahoe,CA,CA,44
+967,Pearl City,HI,HI,77
+968,Honolulu,HI,HI,20
+970,Gresham,OR,OR,62
+971,Hillsboro,OR,OR,41
+972,Portland,OR,OR,35
+973,Salem,OR,OR,65
+974,Eugene,OR,OR,78
+975,Medford,OR,OR,24
+976,Klamath Falls,OR,OR,22
+977,Bend,OR,OR,32
+978,Hermiston,OR,OR,53
+979,Ontario,OR,OR ID,16
+980,Bellevue,WA,WA,55
+981,Seattle,WA,WA,39
+982,Everett,WA,WA,67
+983,Bremerton,WA,WA,68
+984,Tacoma,WA,WA,27
+985,Lacey,WA,WA,67
+986,Vancouver,WA,WA,57
+988,Wenatchee,WA,WA,45
+989,Yakima,WA,WA,30
+990,Spokane Valley,WA,WA,32
+991,Pullman,WA,WA,64
+992,Spokane,WA,WA,16
+993,Kennewick,WA,WA,35
+994,Clarkston,WA,WA,3
+995,Anchorage,AK,AK,57
+996,Wasilla,AK,AK,85
+997,Fairbanks,AK,AK,77
+998,Juneau,AK,AK,15
+999,Ketchikan,AK,AK,11

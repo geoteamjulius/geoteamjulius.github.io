@@ -109,6 +109,7 @@ ${order.map((m) => `<li><a href="${m.url}">${esc(m.world ? "World" : m.country)}
 <ul class="text">
 <li><a href="/clickable-map/">Clickable map generator</a>: every region links to its own page on your website. Free.</li>
 <li><a href="https://github.com/geoteamjulius/region-maps-svg">All maps on GitHub</a>: SVG, JSON and CSV for developers, also from a CDN. Free.</li>
+<li><a href="/3-digit-zip-code-map/">3-digit ZIP code map of the US</a>: zoom to a state and color it from a list of ZIP codes. Free.</li>
 <li><a href="/region-map/">Region Map Maker</a>: color a map from numbers in Google Sheets.</li>
 <li><a href="/odoo-sales-by-state/">Sales by state in Odoo</a>.</li>
 </ul>`, "/maps/world-countries/world-countries-map-labeled.png"));
