@@ -30,7 +30,9 @@ const NOTE = {
 };
 const plural = (n) => (n.endsWith("y") ? `${n.slice(0, -1)}ies` : `${n}s`), slugOf = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const strip = (s) => s.replace(/ data-(region-map|fill|linked|new-tab|codes)="[^"]*"/g, "").replace(/ class="region-map"/, "").replace(/ data-region="/g, ' id="');
-const CSS = `*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:960px;margin:0 auto;padding:32px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}h2{font-size:23px;line-height:1.3;margin:36px 0 8px}p,ul{margin:0 0 14px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}figure{margin:20px 0}figure svg{display:block;width:100%;height:auto;max-height:80vh}figure path:hover{fill:#8fc1f3}.files{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;list-style:none}.files a{display:block;padding:8px 14px;border:1px solid #1557a8;border-radius:6px;text-decoration:none}.files a.main{background:#1557a8;color:#fff}.wide{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,420px)}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #d5d9de;vertical-align:top}th{font-size:14px;color:#59636e}.maps{columns:3 220px;padding:0;list-style:none}.maps li{margin-bottom:6px;break-inside:avoid}@media(max-width:600px){h1{font-size:28px}}`;
+const CSS = `*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:960px;margin:0 auto;padding:24px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}h2{font-size:23px;line-height:1.3;margin:36px 0 8px}p,ul{margin:0 0 14px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}figure{margin:20px 0}figure svg{display:block;width:100%;height:auto;max-height:80vh}figure path:hover{fill:#8fc1f3}.files{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;list-style:none}.files a{display:block;padding:8px 14px;border:1px solid #1557a8;border-radius:6px;text-decoration:none}.files a.main{background:#1557a8;color:#fff}.wide{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,420px)}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #d5d9de;vertical-align:top}th{font-size:14px;color:#59636e}.maps{columns:3 220px;padding:0;list-style:none}.maps li{margin-bottom:6px;break-inside:avoid}@media(max-width:600px){h1{font-size:28px}}`;
+// The same header as on the other pages of the site.
+const TOP = `<header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>`, TOPCSS = ".top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}";
 const page = (url, title, desc, body, image) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,9 +43,11 @@ const page = (url, title, desc, body, image) => `<!DOCTYPE html>
 <link rel="canonical" href="${SITE}${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:image" content="${SITE}${image}">
-<style>${CSS}</style>
+<link rel="icon" href="/img/logo-96.png">
+<style>${CSS}${TOPCSS}</style>
 </head>
 <body>
+${TOP}
 ${body}
 <p class="small">Made by Geoteam, MB, company code 307156072, Lithuania. <a href="/">Our products</a> · <a href="mailto:${MAIL}">${MAIL}</a></p>
 </body>
