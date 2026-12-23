@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Region Map for Webflow</title>
+<meta name="description" content="Install Region Map, add a clickable map to a Webflow page, paste links from a spreadsheet and change the map later.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://geoteamjulius.github.io/region-map-app/guide.html">
+<link rel="icon" href="logo-96.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo-96.png" width="32" height="32" alt="">Region Map for Webflow</a><a href="guide.html">Guide</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></header>
+<main>
+<h1>How to use Region Map</h1>
+<p class="status"><strong>Not available yet:</strong> the app is waiting for its place in the Webflow Marketplace and cannot be installed today.</p>
+<p class="lead">Install the app, choose a map, add your links and publish.</p>
+<h2>Install</h2>
+<ol>
+<li>Open Region Map in the Webflow Marketplace and install it on the site where you want the map. You do not need an account with us.</li>
+<li>Open that site in the Webflow Designer and start Region Map from the list of installed apps.</li>
+</ol>
+<h2>Add a map</h2>
+<ol>
+<li>In the Designer, select the section or div where the map should go and open Region Map.</li>
+<li>Choose a map.</li>
+<li>Type a link next to each region that should be clickable. A link is a full address, or starts with / or #.</li>
+<li>Choose “Add map to page”, then publish your site as usual.</li>
+</ol>
+<h2>Paste a list from a spreadsheet</h2>
+<p>Choose “Paste a list” and paste one region per line: region, link, hover text, color. The last two are optional. You can write the region as a name or a code. For example:</p>
+<pre>Texas, /locations/texas, 12 stores in Texas
+CA, https://example.com/ca, , #1b64be</pre>
+<p>Then choose “Use this list”. The app tells you which lines it could not use.</p>
+<h2>Set the colors</h2>
+<p>Choose one color for regions with a link, one for regions without a link and one for borders. A color in the pasted list applies to that region only. Tick “Open links in a new tab” if you want that for the whole map.</p>
+<h2>Change a map later</h2>
+<p>Click any region of the map in the Designer and open Region Map. Your links and colors are read from the page. Change them and choose “Update map”.</p>
+<h2>Undo an update</h2>
+<p>Press Ctrl+Z (Cmd+Z on a Mac) twice: the first press brings the old map back, the second removes the new one.</p>
+<h2>Change the size</h2>
+<p>The map fills the element it is in. Set a width on that element, or edit the class “region-map”, which all your maps share.</p>
+<h2>Remove a map, or everything</h2>
+<p>Select the map (the svg element) in the Designer and press Delete. Maps stay on your pages when you uninstall the app, because they are part of your own design. After deleting the last map you can also remove the unused classes “region-map” and “region-map-link” with “Clean up” in the Style selectors panel.</p>
+<h2>What it does not do</h2>
+<p>It does not show pins, streets or zoom, and it does not have US counties or cities.</p>
+<h2>Something does not work?</h2>
+<p>Write to <a href="mailto:support@geoteam.app">support@geoteam.app</a> and tell us which map you use and what you see. Replies are written with the help of AI (Claude by Anthropic).</p>
+</main>
+<footer>
+<p>Region Map for Webflow is made by MB Geoteam (Geoteam, MB), company code 307156072 in the Lithuanian Register of Legal Entities, VAT LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Lithuania. <a href="mailto:support@geoteam.app">support@geoteam.app</a></p>
+<p>Webflow is a trademark of Webflow, Inc. Region Map is not made or endorsed by Webflow.</p>
+</footer>
+</body>
+</html>
