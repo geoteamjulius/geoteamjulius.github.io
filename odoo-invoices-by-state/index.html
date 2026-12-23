@@ -17,6 +17,10 @@
 <h2>Without writing code</h2>
 <p>We also publish a ready module, <b>Invoice Analysis by State, City and ZIP</b>. It is free, under LGPL-3, on the Odoo Apps Store for <a href="https://apps.odoo.com/apps/modules/18.0/invoice_state_city_zip">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/invoice_state_city_zip">Odoo 19</a> and <a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">Odoo 20</a>. It adds the city too, and it takes the ZIP code from the company of the customer, while the code below takes it from the contact on the invoice.</p>
 
+<h2>US sales tax: a first look at nexus by state</h2>
+<p>Many US states ask a seller from another state to register for sales tax once its yearly sales there pass a limit. To see which states come close, group Invoice Analysis by <b>State</b>, choose the period and look at the <b>Untaxed Amount</b>. Two limits of this view:</p>
+<ul><li>States usually count sales by where the goods are delivered. The report uses the address of the customer's company, so check customers with other delivery addresses separately.</li><li>The limits, the period and which sales count differ by state and change. Take them from the state's revenue department or ask a tax adviser. The report does not decide whether you have to register.</li></ul>
+
 <h2>The mistake: store=True</h2>
 <p><code>account.invoice.report</code> is a database view, not a table. If you add a field with <code>store=True</code>, the module installs without an error, but grouping by the field fails, because Odoo looks for a column that the view does not have:</p>
 <pre>column account_invoice_report.partner_zip does not exist</pre>
