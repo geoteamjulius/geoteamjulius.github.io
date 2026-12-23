@@ -1,7 +1,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const DIV = ["#c22f30", "#ec8a8a", "#d2d2d2", "#84b9f3", "#1b64be"], NONE = "#f4f4f4", NEW = "#8a63b8";
-const SEQ = { 1: ["#338ced"], 2: ["#84b9f3", "#1b64be"], 3: ["#9dc8f7", "#338ced", "#0f4a96"], 4: ["#cce3fd", "#84b9f3", "#257de0", "#0f4a96"], 5: ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"] };
+const SEQ = { 1: ["#338ced"], 2: ["#84b9f3", "#1b64be"], 3: ["#9dc8f7", "#338ced", "#0f4a96"], 4: ["#cce3fd", "#84b9f3", "#1e6fce", "#0f4a96"], 5: ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"] };
 
 /* Made-up orders. The generator has a fixed seed, so every visitor sees the same numbers. */
 let seed = 20261223;
@@ -87,7 +87,7 @@ function change(v, p) {
     const c = (v - p) / p, n = Math.round(Math.abs(c) * 100);
     return { col: DIV[c < -0.2 ? 0 : c < -0.05 ? 1 : c <= 0.05 ? 2 : c <= 0.2 ? 3 : 4], text: (n ? (c > 0 ? "+" : "\u2212") : "") + n + "%" };
 }
-const dark = (hex) => { const c = [1, 3, 5].map((i) => { const x = parseInt(hex.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.3; };
+const dark = (hex) => { const c = [1, 3, 5].map((i) => { const x = parseInt(hex.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 0.2; };
 
 let view = null;
 const idOf = (m, o) => (m.key === "uszip" ? (o.zip ? o.zip.slice(0, 3) : null) : m.key === "world" ? o.country.toUpperCase() : o.country === m.key ? (m.by[o.state] ? o.state : m.key.toUpperCase() + "-" + o.state) : null);
