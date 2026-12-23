@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Group Odoo invoices by state or ZIP: a related field instead of SQL</title>
-<meta name="description" content="Invoice Analysis in Odoo 18, 19 and 20 has the customer country but not the state or ZIP. A small module with two related fields adds them, and why store=True breaks it.">
+<title>Odoo invoice report by state, city or ZIP code: free module and code</title>
+<meta name="description" content="Invoice Analysis in Odoo 14 to 20 has the customer country but not the state, city or ZIP code. A free module for Odoo 18, 19 and 20 adds them, or write it yourself with two related fields.">
 <link rel="canonical" href="https://geoteamjulius.github.io/odoo-invoices-by-state/">
 <link rel="icon" href="/img/logo-96.png">
 <style>body{font:18px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:720px;margin:0 auto;padding:24px 20px 40px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em}h2{font-size:23px;line-height:1.3;margin:40px 0 8px}p,ul,ol{margin:0 0 14px}li{margin-bottom:6px}a{color:#1557a8}img{max-width:100%;height:auto;border:1px solid #d5d9de;border-radius:6px;margin:6px 0}figure{margin:0 0 18px}figcaption,.small{font-size:14px;color:#59636e}.small{margin-top:48px}pre{font:14px/1.5 ui-monospace,Consolas,monospace;background:#f3f5f7;border-radius:6px;padding:12px 14px;overflow-x:auto;margin:0 0 14px}code{font-size:.9em}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}</style>
 </head>
 <body>
 <header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>
-<h1>Group Odoo invoices by state or ZIP</h1>
-<p>Invoice Analysis in Odoo 18, 19 and 20 can group invoices by customer country, but not by state or ZIP code. Many answers tell you to rewrite the SQL behind the report. In these versions you don't have to: a related field is enough, as long as you don't store it.</p>
+<h1>Odoo invoice report by state, city or ZIP code</h1>
+<p>Invoice Analysis can group invoices by customer country, but not by state, city or ZIP code. That is so in every version from Odoo 14 to 20: we checked the source code. In Odoo 18, 19 and 20, our free module adds them without any code. If you write your own, many answers tell you to rewrite the SQL behind the report. You don't have to: a related field is enough, as long as you don't store it.</p>
 
 <h2>Without writing code</h2>
 <p>We also publish a ready module, <b>Invoice Analysis by State, City and ZIP</b>. It is free, under LGPL-3, on the Odoo Apps Store for <a href="https://apps.odoo.com/apps/modules/18.0/invoice_state_city_zip">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/invoice_state_city_zip">Odoo 19</a> and <a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">Odoo 20</a>. It adds the city too, and it takes the ZIP code from the company of the customer, while the code below takes it from the contact on the invoice.</p>
