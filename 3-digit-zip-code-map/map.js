@@ -77,7 +77,8 @@ const ZIP3 = (() => {
     function classes(sums) {
         const ids = Object.keys(sums), v = ids.map((i) => sums[i]).sort((a, b) => a - b), n = Math.min(5, new Set(v).size); let b = [];
         for (let i = 1; i < n; i++) { b.push(v[Math.floor((v.length * i) / n)]); }
-        b = b.filter((x, i) => x > v[0] && (!i || x > b[i - 1]));
+        const up = v.find((x) => x > v[0]); // many areas with the same lowest value: the next value starts the second step
+        b = b.map((x) => (x > v[0] ? x : up)).filter((x, i, a) => !i || x > a[i - 1]);
         const col = SEQ[b.length + 1], fill = {};
         for (const id of ids) { let i = 0; while (i < b.length && sums[id] >= b[i]) { i++; } fill[id] = col[i]; }
         return { fill, legend: ids.length ? [...col.map((c, i) => [c, !b.length ? show(v[0]) : !i ? "Under " + show(b[0]) : i === b.length ? show(b[i - 1]) + " or more" : show(b[i - 1]) + " to " + show(b[i])]), [NONE, "No data"]] : [] };

@@ -121,7 +121,8 @@ async function draw() {
         const v = ids.map((id) => out[id].v).sort((a, b) => a - b), n = Math.min(5, new Set(v).size);
         let b = [];
         for (let i = 1; i < n; i++) { b.push(v[Math.floor((v.length * i) / n)]); }
-        b = b.filter((x, i) => x > v[0] && (!i || x > b[i - 1]));
+        const up = v.find((x) => x > v[0]); // many regions with the same lowest value: the next value starts the second step
+        b = b.map((x) => (x > v[0] ? x : up)).filter((x, i, a) => !i || x > a[i - 1]);
         const col = SEQ[b.length + 1];
         for (const id of ids) { let i = 0; while (i < b.length && out[id].v >= b[i]) { i++; } out[id].col = col[i]; out[id].text = ""; }
         col.forEach((c, i) => legend.push([c, !b.length ? fmt(v[0] || 0, true) : !i ? "Under " + fmt(b[0], true) : i === b.length ? fmt(b[i - 1], true) + " or more" : fmt(b[i - 1], true) + " to " + fmt(b[i], true)]));
