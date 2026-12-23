@@ -45,6 +45,10 @@ try {
       $('old').value = code; $('useCode').click(); await new Promise((r) => setTimeout(r, 600)); out.push($('codeResult').textContent, $('map').value, $('code').value === code);
       $('old').value = '<p>x'; $('useCode').click(); out.push($('codeResult').textContent);
       document.querySelector('#preview path[data-region=FL]').dispatchEvent(new MouseEvent('click', { bubbles: true })); out.push(document.activeElement.getAttribute('aria-label'));
+      // another map and back: nothing is lost; a refused link leaves the old row alone
+      const go = async (k) => { $('map').value = k; $('map').onchange(); await new Promise((r) => setTimeout(r, 600)); return $('map').value + ' ' + $('status').textContent; };
+      out.push(await go('fr'), await go('us'), $('code').value === code);
+      $('rows').value = 'Texas,texas.html'; $('useList').click(); out.push($('listResult').textContent, $('code').value === code);
       return out;`), null, 1));
     await run("scrollTo(0,0)"); await shot("desktop.png");
     await send("Page.reload"); await sleep(1500); console.log("kept after reload", await run("return document.getElementById('status').textContent"));

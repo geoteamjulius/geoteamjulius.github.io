@@ -19,6 +19,7 @@
 <li>Open <b>Sales → Reporting → Sales</b> and switch to the <b>Pivot</b> view.</li>
 <li>Click the arrow in the search bar. Under <b>Group By</b>, open <b>Custom Group</b> (Odoo 18 calls it <b>Add Custom Group</b>) and choose <b>Customer ZIP</b>.</li>
 <li>Click <b>Measures</b>, tick <b>Untaxed Total</b> and untick <b>Qty Ordered</b>.</li>
+<li>If you use sales teams, the table can have a column for each team. To get one column with all sales, click <b>Total</b> above the team names.</li>
 <li>If you sell in more than one country, type the country in the search bar and pick the <b>Customer Country</b> line. The same digits can be a valid code in two countries.</li>
 <li>The download button above the table saves it as an xlsx file.</li>
 </ol>
@@ -30,7 +31,7 @@
 <p>A few hundred customers can give almost as many rows. In the United States, the first three digits stand for a larger area: 021 is the Boston area, 606 is Chicago. To add them up in the downloaded file:</p>
 <ol>
 <li>The file starts with heading rows and a <b>Total</b> row. Delete them, but keep one heading row for your columns. Otherwise the total is added a second time.</li>
-<li>Put the area in a new column. If the first ZIP code is in A2: <code>=LEFT(TEXT(VALUE(LEFT(TRIM(A2)&amp;"-",FIND("-",TRIM(A2)&amp;"-")-1)),"00000"),3)</code>. It removes the spaces Odoo puts in front of the code and the part after the hyphen, and puts back a lost zero. A row that is not a ZIP code shows an error, so you can see it.</li>
+<li>Put the area in a new column. If the first ZIP code is in A2: <code>=LEFT(TEXT(VALUE(LEFT(TRIM(A2)&amp;"-",FIND("-",TRIM(A2)&amp;"-")-1)),"00000"),3)</code>. It removes the spaces Odoo puts in front of the code and the part after the hyphen, and puts back a lost zero. Text that is not a number shows an error. Check yourself the codes that do not have four or five digits before the hyphen, such as 606 or 021394307: the formula gives them a wrong area.</li>
 <li>Make a pivot table from the new column and the amount.</li>
 </ol>
 <p>Look through the list for codes with a missing zero or another mistake. Odoo keeps the ZIP code as the text somebody typed, so 02139, 2139 and 02139-4307 are three different rows.</p>

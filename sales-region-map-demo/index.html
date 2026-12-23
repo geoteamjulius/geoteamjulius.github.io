@@ -30,6 +30,7 @@ path.hit:hover{stroke:#1d2126;stroke-width:1.6}
 .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:5px 8px;font-size:13px;white-space:nowrap}
 .side{width:310px;border-left:1px solid #e3e6ea;padding:14px;font-size:15px;max-height:640px;overflow-y:auto}
 .muted{color:#59636e}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 14px 14px;font-size:14px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border:1px solid #bdbdbd;border-radius:3px}
 table{border-collapse:collapse;width:100%;margin-top:10px}
 td,th{padding:4px 0;border-bottom:1px solid #eceff2;text-align:left;font-weight:400}
 th{color:#59636e;font-size:14px}
@@ -60,6 +61,7 @@ th{color:#59636e;font-size:14px}
 <label><input type="checkbox" id="compare"> Change from a year earlier</label>
 </div>
 <div class="stage" id="stage"><div class="tip" id="tip" hidden></div></div>
+<div class="legend" id="legend"></div>
 </div>
 <div class="side" id="side" aria-live="polite"></div>
 </div>

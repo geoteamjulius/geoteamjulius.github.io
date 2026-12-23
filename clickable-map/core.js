@@ -10,6 +10,7 @@
  * @typedef {{tag: string, attrs: Record<string, string>, text?: string, link?: boolean, kids: Node_[]}} Node_
  */
 const RM = (() => {
+    // The largest map (world, every country linked and named) needs 709. Webflow documents no limit.
     const MAX_ELEMENTS = Infinity, HEX = /^#[0-9a-f]{6}$/i;
 
     /** Only addresses a visitor can safely open; everything else (javascript:, data:) is refused. @param {string} raw */
@@ -19,6 +20,7 @@ const RM = (() => {
         if (/[\s<>"]/.test(s)) { return null; }
         if (/^(https?:\/\/[^/]+|mailto:.+@.+|tel:[+\d])/i.test(s) || /^(\/(?!\/)|#|\?)/.test(s)) { return s; }
         if (/^[a-z][a-z\d+.-]*:/i.test(s)) { return null; }
+        if (/^[^/?#]+\.(html?|xhtml|php\d?|aspx?|jsp|cfm|pdf|docx?|xlsx?|jpe?g|png|gif|svg|webp)([/?#]|$)/i.test(s)) { return null; } // "texas.html" is a page, not a site
         return /^[\w-]+(\.[\w-]+)+([/?#].*)?$/.test(s) ? "https://" + s : null;
     }
 
@@ -37,11 +39,27 @@ const RM = (() => {
         return out;
     }
 
+    /** A cell copied from a spreadsheet may hold a line break inside quotes: that is still one row. @param {string[]} lines @param {string} sep */
+    function joinLines(lines, sep) {
+        const out = /** @type {string[]} */ ([]), open = (/** @type {string} */ l) => { let q = false, cur = ""; for (let i = 0; i < l.length; i++) { const c = l[i]; if (q) { if (c === '"') { if (l[i + 1] === '"') { i++; } else { q = false; } } } else if (c === '"' && !cur.trim()) { q = true; cur = "x"; } else { cur = c === sep ? "" : cur + c; } } return q; };
+        for (let i = 0; i < lines.length; i++) {
+            let l = lines[i];
+            if (l.includes('"') && open(l)) {
+                let j = i + 1, at = -1;
+                for (; j < lines.length; j++) { at = lines[j].replace(/""/g, "__").indexOf('"'); if (at >= 0) { break; } }
+                const after = at >= 0 ? lines[j].slice(at + 1).replace(/^ +/, "") : "x", closes = !after || after[0] === sep;
+                if (closes) { l = lines.slice(i, j + 1).join(" "); i = j; if (open(l)) { lines[j] = l; i = j - 1; continue; } }
+            }
+            out.push(l);
+        }
+        return out;
+    }
+
     /** One pasted line = region, link, hover text, color (tab, semicolon or comma separated; "quotes" allowed). @param {string} text */
     function parseRows(text) {
         const lines = text.replace(/^\ufeff/, "").split(/\r?\n/).filter((l) => l.trim());
         const sep = lines.some((l) => l.includes("\t")) ? "\t" : lines.some((l) => l.includes(";")) ? ";" : ",";
-        return lines.map((line) => {
+        return joinLines(lines, sep).map((line) => {
             const cells = []; let cur = "", q = false;
             for (let i = 0; i < line.length; i++) {
                 const c = line[i];
@@ -61,10 +79,10 @@ const RM = (() => {
             const id = find.get(norm(c[0]));
             if (!id) { if (i || !/^(region|state|country|province|name|county|department)s?$/i.test(c[0])) { problems.push(`Line ${i + 1}: "${c[0]}" is not on this map`); } return; }
             const url = cleanUrl(c[1] || ""), color = (c[3] || "").toLowerCase();
-            if (url === null) { problems.push(`Line ${i + 1}: "${c[1]}" is not a usable link`); }
+            if (url === null) { problems.push(`Line ${i + 1}: "${c[1]}" is not a usable link, so this line was skipped. Use a full address, or one that starts with / or #`); return; }
             if (color && !HEX.test(color)) { problems.push(`Line ${i + 1}: color "${c[3]}" should look like #1b64be`); }
             if (rows[id]) { problems.push(`Line ${i + 1}: ${c[0]} appears twice, the last one is used`); }
-            rows[id] = { url: url || "", text: c[2] || "", color: HEX.test(color) ? color : "" };
+            rows[id] = { url, text: c[2] || "", color: HEX.test(color) ? color : "" };
         });
         return { rows, problems };
     }
@@ -141,8 +159,9 @@ const RM = (() => {
         const isMap = async (/** @type {DOMElement} */ e) => Boolean(await e.getAttribute("data-region-map"));
         if (await isMap(el)) { return el; }
         const same = (/** @type {AnyElement} */ k) => k.id.element === el.id.element && k.id.component === el.id.component;
-        for (const e of await api.getAllElements()) {
-            if (e.type !== "DOM" || !(await isMap(e))) { continue; }
+        const dom = /** @type {DOMElement[]} */ ((await api.getAllElements()).filter((e) => e.type === "DOM"));
+        const flags = await Promise.all(dom.map(isMap));
+        for (const e of dom.filter((_, i) => flags[i])) {
             const kids = await e.getChildren(), deep = await Promise.all(kids.map(async (k) => (k.type === "DOM" ? k.getChildren() : [])));
             if ([...kids, ...deep.flat()].some(same)) { return e; }
         }

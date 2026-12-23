@@ -19,6 +19,7 @@
 <li>Open <b>Sales → Reporting → Sales</b> and switch to the <b>Pivot</b> view.</li>
 <li>Click the arrow in the search bar. Under <b>Group By</b>, open <b>Custom Group</b> (Odoo 18 calls it <b>Add Custom Group</b>) and choose <b>Customer State</b>. <b>Customer Country</b> is already in the ready-made list.</li>
 <li>The table starts with quantities. Click <b>Measures</b>, tick <b>Untaxed Total</b> and untick <b>Qty Ordered</b>.</li>
+<li>If you use sales teams, the table can have a column for each team. To get one column with all sales, click <b>Total</b> above the team names.</li>
 <li>Click the <b>Untaxed Total</b> column heading to sort by amount.</li>
 <li>To see only one country, type its name in the search bar and pick the <b>Customer Country</b> line.</li>
 <li>The download button above the table saves it as an xlsx file.</li>
@@ -31,8 +32,8 @@
 <table class="vt"><thead><tr><th scope="col">Odoo version</th><th scope="col">State in Sales Analysis</th><th scope="col">State in Invoice Analysis</th></tr></thead><tbody><tr><td>14, 15, 16</td><td>No, only the country</td><td>No, only the country</td></tr><tr><td>17, 18, 19, 20</td><td>Yes, as Customer State</td><td>No, only the country</td></tr></tbody></table>
 <p>We read this in the source code of each version. We ran the steps in Odoo 18, 19 and 20 only. For Odoo 16, the Odoo Community Association has a free module that adds the state to the sales report: <a href="https://apps.odoo.com/apps/modules/16.0/sale_report_country_state">Sale Report Filter by State</a>. We have not tested it.</p>
 <h2>Why part of the sales is under “None”</h2>
-<p>Those customers have no state on their contact. The report reads the state from the customer of the order, not from the delivery address. Open <b>Contacts</b>, fill in the state, and past orders move to the right row too, because the report looks the state up each time.</p>
-<p>If a country has no states to choose from, an administrator can add them under <b>Contacts → Configuration → Fed. States</b>. Odoo 18, for example, comes without states for Austria, Poland and Nigeria.</p>
+<p>Most of those customers have no state on their contact. The report reads the state from the customer of the order, not from the delivery address. Open <b>Contacts</b>, fill in the state, and past orders move to the right row too, because the report looks the state up each time. If you use Point of Sale, its orders without a customer are under “None” too, and they stay there.</p>
+<p>If a country has no states to choose from, an administrator can add them under <b>Contacts → Configuration → Fed. States</b>. Odoo 18, for example, comes without states for Nigeria. It has the states of Austria and Poland only when the accounting module of that country is installed.</p>
 
 <h2>Invoices by state</h2>
 <p>Invoice Analysis has the customer country but no state in Odoo 18, 19 and 20, so the steps above do not work there. Our free module Invoice Analysis by State, City and ZIP adds it: <a href="https://apps.odoo.com/apps/modules/18.0/invoice_state_city_zip">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/invoice_state_city_zip">Odoo 19</a> and <a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">Odoo 20</a>. If you prefer to write it yourself, <a href="/odoo-invoices-by-state/">here is the complete code</a>, tested in all three versions.</p>
@@ -46,6 +47,6 @@
 </ul>
 <figure><img src="map.png" alt="US map in Odoo colored by untaxed sales per state, with a ranked list of states beside it"><figcaption>Sales Region Map with test data.</figcaption></figure>
 
-<p class="small">Written with the help of AI by <a href="/">MB Geoteam</a>, the maker of Sales Region Map. We ran steps 1 to 4 in Odoo Community 18, 19 and 20 on 22 December 2026 and added the invoice part on 23 December. Questions: <a href="mailto:support@geoteam.app">support@geoteam.app</a>. MB Geoteam is not affiliated with Odoo S.A.</p>
+<p class="small">Written with the help of AI by <a href="/">MB Geoteam</a>, the maker of Sales Region Map. We ran the steps in Odoo Community 18, 19 and 20 on 22 December 2026 and added the invoice part on 23 December. Questions: <a href="mailto:support@geoteam.app">support@geoteam.app</a>. MB Geoteam is not affiliated with Odoo S.A.</p>
 </body>
 </html>

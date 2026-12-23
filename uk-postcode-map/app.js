@@ -16,7 +16,7 @@
         if (data) { list.sort(([a, x], [b, y]) => has(b) - has(a) || (data.sums[b.i] || 0) - (data.sums[a.i] || 0) || x - y); }
         $("list").replaceChildren(...list.map(([r]) => {
             const tr = document.createElement("tr");
-            tr.append(cell("td", r.i), cell("td", r.n.slice(r.i.length + 1)), cell("td", m.b ? m.b[r.i].join(", ") : ""), cell("td", r.k ? (view === "UK" ? r.c5 : r.k).toLocaleString("en-GB") : ""), cell("td", has(r) ? ZIP3.show(data.sums[r.i]) : ""));
+            tr.append(cell("td", r.i), cell("td", r.n.slice(r.i.length + 1)), cell("td", m.b ? m.b[r.i].join(", ") : ""), cell("td", r.k ? (view === "UK" ? r.c5 : r.k).toLocaleString("en-GB") : ""), cell("td", has(r) ? data.show(data.sums[r.i]) : ""));
             return tr;
         }));
         $("listing").classList.toggle("sums", Boolean(data)); $("listing").classList.toggle("boroughs", Boolean(m.b));
@@ -25,7 +25,7 @@
     function read() {
         const text = $("data").value, kind = UKMAP.kind(view === "UK" ? "area" : "district", AREAS, view === "LONDON" ? LONDON : view === "INNER" ? INNER : [view]), r = text.trim() ? ZIP3.read(m, text, kind) : null, n = r ? Object.keys(r.sums).length : 0;
         data = r && r.used ? { ...r, ...ZIP3.classes(r.sums) } : null;
-        $("result").textContent = !r ? "" : `${ZIP3.show(r.used)} of ${ZIP3.show(r.rows)} rows are on this map, in ${n} ${view === "UK" ? "area" : "district"}${n === 1 ? "" : "s"}. ${r.counted ? "Rows are counted, because there is no second column." : `Total: ${ZIP3.show(r.total)}.`}${r.out ? ` ${ZIP3.show(r.out)} ${r.out === 1 ? "row is" : "rows are"} outside this map.` : ""}${r.bad.length ? ` Left out: ${r.bad.length}.` : ""} ${r.note}`.trim();
+        $("result").textContent = !r ? "" : `${ZIP3.show(r.used)} of ${ZIP3.show(r.rows)} rows are on this map, in ${n} ${view === "UK" ? "area" : "district"}${n === 1 ? "" : "s"}. ${r.counted ? "Rows are counted, because there is no second column." : `Total: ${(data ? data.show : ZIP3.show)(r.total)}.`}${r.out ? ` ${ZIP3.show(r.out)} ${r.out === 1 ? "row is" : "rows are"} outside this map.` : ""}${r.bad.length ? ` Left out: ${r.bad.length}.` : ""} ${r.note}`.trim();
         $("bad").replaceChildren(...(r ? r.bad.slice(0, 100) : []).map(([i, line, why]) => cell("li", `Line ${i}: ${line.slice(0, 60)} (${why})`)));
         table(); draw();
     }
@@ -57,7 +57,7 @@
         $("map").addEventListener("pointermove", (e) => {
             const id = e.target.getAttribute && e.target.getAttribute("data-z"), tip = $("tip"); if (!tip) { return; }
             if (!id) { tip.hidden = true; return; }
-            const box = $("map").getBoundingClientRect(); tip.textContent = m.by[id].n + (data ? `: ${id in data.sums ? ZIP3.show(data.sums[id]) : "no data"}` : ""); tip.hidden = false;
+            const box = $("map").getBoundingClientRect(); tip.textContent = m.by[id].n + (data ? `: ${id in data.sums ? data.show(data.sums[id]) : "no data"}` : ""); tip.hidden = false;
             tip.style.left = Math.max(0, Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 4)) + "px"; tip.style.top = e.clientY - box.top + 14 + "px";
         });
         $("map").addEventListener("pointerleave", () => { if ($("tip")) { $("tip").hidden = true; } });

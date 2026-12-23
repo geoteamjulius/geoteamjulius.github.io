@@ -42,46 +42,59 @@ const ZIP3 = (() => {
         for (const c of l) { if (c === '"') { quoted = !quoted; } else if (c === sep && !quoted) { out.push(cell); cell = ""; } else { cell += c; } }
         return [...out, cell].map((c) => c.trim());
     }
+    const numeric = (s) => number(s) !== null || number(s, true) !== null;
     /* US ZIP codes. Another kind of code brings its own three functions: split a line, tell a heading, and find {id} or {why}. */
     const US = {
-        cells, heading: (zip) => !/\d/.test(zip),
+        cells(line) { // "10001 5,400": here the comma belongs to the number and does not split the line
+            const c = /^(\d{3,5}(?:-\d{4})?)\s+(\S.*)$/.exec(line);
+            return c && !/[\t;]/.test(line) && c[2].includes(",") && numeric(c[2]) ? [c[1], c[2]] : cells(line);
+        },
+        heading: (zip) => !/\d/.test(zip),
         place(m, rows) {
             const short = rows.length > 0 && rows.every((r) => !/\d{4}/.test(r.zip));
             return (r) => {
                 const c = short ? /^(\d{1,3})$/.exec(r.zip) : /^(\d{4,5})(?:[-\s]*\d{4})?-?$/.exec(r.zip), five = c && c[1].padStart(short ? 3 : 5, "0"), id = c && five.slice(0, 3);
-                return /^\d{5} \d{4}$/.test(r.line) ? { why: "a ZIP+4 code or a number? Put a tab or a semicolon between them" } : !id ? { why: "not a US ZIP code" } : !m.by[id] || five === "96799" ? { why: "this ZIP code is not on the map" } : { id };
+                return /^\d{5} \d{4}(,\d+)?$/.test(r.line) ? { why: "a ZIP+4 code or a number? Put a tab or a semicolon between them" } : !id ? { why: "not a US ZIP code" } : !m.by[id] || five === "96799" ? { why: "this ZIP code is not on the map" } : { id };
             };
         },
-        columns: "more than one column after the ZIP code",
+        columns: "more than one column after the ZIP code", wrong: "not a US ZIP code",
     };
     function read(m, text, kind = US) {
         const rows = text.split(/\r?\n/).map((l, i) => ({ n: i + 1, line: l.trim() })).filter((e) => e.line);
         for (const r of rows) { const [zip, ...rest] = kind.cells(r.line); r.zip = zip.replace(/^'/, ""); r.vals = rest.filter(Boolean); }
-        if (rows.length && kind.heading(rows[0].zip) && rows[0].vals.every((v) => number(v) === null)) { rows.shift(); } // heading
+        const head = rows.length && kind.heading(rows[0].zip) && rows[0].vals.every((v) => number(v) === null) && (/[\t;,]/.test(rows[0].line) || !/\d/.test(rows[0].line)) ? rows.shift() : null;
         const plain = rows.filter((r) => r.vals.length === 1).map((r) => (bare(r.vals[0]) || { t: "" }).t), eu = plain.some((t) => EU_ONLY.test(t)), mixed = eu && plain.some((t) => US_ONLY.test(t));
-        const place = kind.place(m, rows), counted = rows.every((r) => !r.vals.length), sums = {}, bad = [];
+        const place = kind.place(m, rows), sums = {}, bad = [];
+        for (const r of rows) { r.at = place(r); }
+        // A list of codes without numbers. One wrong line with a space in it ("not given") does not make a second column.
+        const good = (r) => Boolean(r.at.id || r.at.out), alone = (r) => !r.vals.length || (!/[\t;,]/.test(r.line) && !(good(r) && r.vals.some(numeric)));
+        const counted = rows.every((r) => !r.vals.length) || (rows.every(alone) && rows.some((r) => good(r) && !r.vals.length));
         let used = 0, total = 0, three = "", out = 0;
         for (const r of rows) {
-            const at = place(r), id = at.id, t = r.vals.length === 1 ? (bare(r.vals[0]) || { t: "" }).t : "";
+            const at = r.at, id = at.id, t = r.vals.length === 1 ? (bare(r.vals[0]) || { t: "" }).t : "";
             const v = counted ? 1 : r.vals.length === 1 && !(mixed && /[.,]/.test(t)) ? number(r.vals[0], eu) : null;
             if (at.out) { out++; continue; } // a good code in a part of the country that this map does not show
-            const why = at.why ? at.why : r.vals.length > 1 ? kind.columns : v === null ? (mixed && t ? "1.234,5 and 1,234.5 are mixed in this list" : "no number") : "";
+            const why = at.why ? at.why : counted ? (r.vals.length ? kind.wrong : "") : r.vals.length > 1 ? kind.columns : v === null ? (mixed && t ? "1.234,5 and 1,234.5 are mixed in this list" : "no number") : "";
             if (why) { bad.push([r.n, r.line, why]); continue; }
             if (!eu && !three && THREE.test(t)) { three = t; }
             sums[id] = (sums[id] || 0) + v; used++; total += v;
         }
-        const note = three ? `${three} was read as a decimal number. If you mean ${three.replace(".", "")}, remove the dots.` : eu && !mixed ? "Numbers were read the European way: 1.234,5 is 1,234.5." : "";
-        return { sums, bad, used, total, out, counted, note, rows: rows.length };
+        for (const id in sums) { sums[id] = +sums[id].toPrecision(12); } // 0.1 + 0.2 is 0.3
+        const note = head && counted ? `Line ${head.n} was read as a heading.` : three ? `${three} was read as a decimal number. If you mean ${three.replace(".", "")}, remove the dots.` : eu && !mixed ? "Numbers were read the European way: 1.234,5 is 1,234.5." : "";
+        return { sums, bad, used, total: +total.toPrecision(12), out, counted, note, rows: rows.length };
     }
-    const show = (v) => v.toLocaleString("en-US", { maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 2 });
+    const show = (v, digits) => v.toLocaleString("en-US", { maximumFractionDigits: digits === undefined ? (Math.abs(v) >= 100 ? 0 : 2) : digits });
     function classes(sums) {
         const ids = Object.keys(sums), v = ids.map((i) => sums[i]).sort((a, b) => a - b), n = Math.min(5, new Set(v).size); let b = [];
         for (let i = 1; i < n; i++) { b.push(v[Math.floor((v.length * i) / n)]); }
         const up = v.find((x) => x > v[0]); // many areas with the same lowest value: the next value starts the second step
         b = b.map((x) => (x > v[0] ? x : up)).filter((x, i, a) => !i || x > a[i - 1]);
-        const col = SEQ[b.length + 1], fill = {};
+        const col = SEQ[b.length + 1], fill = {}, marks = [...new Set([v[0], ...b])].filter((x) => x !== undefined);
+        // More decimals only when rounding would blur the limits: at most a twentieth of the smallest step between them.
+        const gap = Math.min(...marks.map((x, i) => (i ? x - marks[i - 1] : Math.abs(x) || Infinity))), clear = (d) => marks.every((x) => Math.abs(x - +x.toFixed(d === undefined ? (Math.abs(x) >= 100 ? 0 : 2) : d)) <= gap / 20);
+        const digits = [undefined, 1, 2, 3, 4, 5, 6, 7, 8].find((d, i) => i === 8 || clear(d)), out = (x) => show(x, digits);
         for (const id of ids) { let i = 0; while (i < b.length && sums[id] >= b[i]) { i++; } fill[id] = col[i]; }
-        return { fill, legend: ids.length ? [...col.map((c, i) => [c, !b.length ? show(v[0]) : !i ? "Under " + show(b[0]) : i === b.length ? show(b[i - 1]) + " or more" : show(b[i - 1]) + " to " + show(b[i])]), [NONE, "No data"]] : [] };
+        return { fill, show: out, legend: ids.length ? [...col.map((c, i) => [c, !b.length ? out(v[0]) : !i ? "Under " + out(b[0]) : i === b.length ? out(b[i - 1]) + " or more" : out(b[i - 1]) + " to " + out(b[i])]), [NONE, "No data"]] : [] };
     }
 
     /* view: [x, y, w, h] in map units; px: width on screen, which limits the text size. */
@@ -101,6 +114,6 @@ const ZIP3 = (() => {
         if (w / h < ratio) { x -= (h * ratio - w) / 2; w = h * ratio; } else { y -= (w / ratio - h) / 2; h = w / ratio; }
         return [x, y, w, h].map((n) => Math.round(n * 1000) / 1000);
     }
-    return { decode, read, cells, classes, svg, viewOf, show, esc };
+    return { decode, read, cells, numeric, classes, svg, viewOf, show, esc };
 })();
 if (typeof module !== "undefined") { module.exports = ZIP3; }

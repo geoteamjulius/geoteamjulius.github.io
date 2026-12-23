@@ -129,15 +129,15 @@ async function draw() {
     }
     if (m.f.length > ids.length) { legend.push([NONE, "No sales"]); }
     view = { m, out, year };
-    const step = Math.min(155, 925 / legend.length);
+    const u = Math.max(1, Math.min(2.2, (m.w * 0.8) / ($("stage").clientWidth || m.w))); // on a phone the map is small, so its labels are drawn larger and fewer fit
     const paths = m.f.slice().sort((a, b) => !!out[a.i] - !!out[b.i]).map((r) => { const o = out[r.i]; return `<path d="${r.d}" data-r="${esc(r.i)}" fill="${o ? o.col : NONE}" stroke="${o ? "#ffffff" : "#c4c4c4"}"${o ? ' class="hit"' : ""}/>`; }).join("");
     const texts = !$("labels").checked ? "" : m.f.filter((r) => out[r.i] && r.c).map((r) => {
-        const o = out[r.i], l = [m.key === "us" || m.outline ? r.i : r.n, year ? o.text : fmt(o.v, true)], w = Math.max(...l.map((s) => s.length)) * 6.6;
-        return r.box[0] > w && r.box[1] > w * (m.outline ? 60 : 26) ? `<text fill="${dark(o.col) ? "#fff" : "#191919"}" stroke="${o.col}" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke"><tspan x="${r.c[0]}" y="${r.c[1] - 2}">${esc(l[0])}</tspan><tspan x="${r.c[0]}" y="${r.c[1] + 11}">${esc(l[1])}</tspan></text>` : "";
+        const o = out[r.i], l = [m.key === "us" || m.outline ? r.i : r.n, year ? o.text : fmt(o.v, true)], w = Math.max(...l.map((s) => s.length)) * 6.6 * u;
+        return r.box[0] > w && r.box[1] > w * u * (m.outline ? 60 : 26) ? `<text fill="${dark(o.col) ? "#fff" : "#191919"}" stroke="${o.col}" stroke-width="${2.5 * u}" stroke-linejoin="round" paint-order="stroke"><tspan x="${r.c[0]}" y="${r.c[1] - 2 * u}">${esc(l[0])}</tspan><tspan x="${r.c[0]}" y="${r.c[1] + 11 * u}">${esc(l[1])}</tspan></text>` : "";
     }).join("");
-    const leg = legend.map(([c, t], i) => `<rect x="${10 + i * step}" y="${m.h + 12}" width="14" height="14" rx="3" fill="${c}" stroke="#bdbdbd"/><text x="${30 + i * step}" y="${m.h + 23.5}">${esc(t)}</text>`).join("");
+    $("legend").innerHTML = legend.map(([c, t]) => `<span><i style="background:${c}"></i>${esc(t)}</span>`).join("");
     $("stage").querySelector("svg")?.remove();
-    $("stage").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${m.w} ${m.h + 34}" role="img" aria-label="${esc(m.title)}" font-family="Arial, sans-serif">${m.outline && m.key !== "gbzip" ? `<path d="${m.outline}" fill="${NONE}"/>` : ""}<g stroke-width="${m.outline ? 0.3 : 0.8}" stroke-linejoin="round">${paths}</g>${m.outline ? `<path d="${m.outline}" fill="none" stroke="#5f6368" stroke-width="0.7" stroke-linejoin="round" pointer-events="none"/>` : ""}<g font-size="11" text-anchor="middle" pointer-events="none">${texts}</g><g font-size="12" fill="#191919">${leg}</g></svg>`);
+    $("stage").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="${esc(m.title)}" font-family="Arial, sans-serif">${m.outline && m.key !== "gbzip" ? `<path d="${m.outline}" fill="${NONE}"/>` : ""}<g stroke-width="${m.outline ? 0.3 : 0.8}" stroke-linejoin="round">${paths}</g>${m.outline ? `<path d="${m.outline}" fill="none" stroke="#5f6368" stroke-width="0.7" stroke-linejoin="round" pointer-events="none"/>` : ""}<g font-size="${11 * u}" text-anchor="middle" pointer-events="none">${texts}</g></svg>`);
     const top = ids.sort((a, b) => out[b].v - out[a].v).map((id) => `<tr><td><button class="r" data-r="${esc(id)}">${esc(m.by[id].n)}</button></td><td class="n">${fmt(out[id].v)}</td>${year ? `<td class="n muted">${out[id].text}</td>` : ""}</tr>`).join("");
     const names = new Intl.DisplayNames(["en"], { type: "region" });
     const rest = Object.entries(left).filter(([, e]) => e[0] || (year && e[1])).sort((a, b) => b[1][0] - a[1][0]).map(([c, [v, p]]) => `<tr><td>Other country: ${esc(names.of(c.toUpperCase()))}</td><td class="n">${fmt(v)}${year ? `<div class="muted">A year earlier: ${fmt(p)}</div>` : ""}</td></tr>`).join("");

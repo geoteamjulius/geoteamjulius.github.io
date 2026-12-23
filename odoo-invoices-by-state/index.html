@@ -62,7 +62,7 @@ class AccountInvoiceReport(models.Model):
     "depends": ["account"],
     "data": ["views/account_invoice_report_views.xml"],
 }</pre>
-<p>Leave the version as <code>1.0</code> or start it with your own Odoo version. With <code>19.0.1.0.0</code>, Odoo 18 and 20 skip the module and only leave a warning in the log.</p>
+<p>Leave the version as <code>1.0</code> or start it with your own Odoo version. With <code>19.0.1.0.0</code>, Odoo 20 skips the module and only leaves a warning in the log. Odoo 18 stops with the error <code>invalid manifest</code>, and logos and icons no longer load, until you correct the version or take the module out of the addons folder.</p>
 <p>Import the model in the two <code>__init__.py</code> files as usual, install the module, and open <b>Reporting → Invoice Analysis</b>. Both fields are now under <b>Group By</b>, also in the pivot view.</p>
 
 <h2>Which address to use</h2>

@@ -2,12 +2,12 @@
 (() => {
     const $ = (id) => document.getElementById(id), KEY = "clickable-map", NS = "http://www.w3.org/2000/svg";
     const DEFAULTS = { fill: "#d9dee5", linked: "#338ced", border: "#ffffff", newTab: false, codes: false };
-    let map, cfg = { key: "us", ...DEFAULTS, rows: {} }, turn = 0, keys = [];
+    let map, cfg = { key: "us", ...DEFAULTS, rows: {} }, all = {}, turn = 0, keys = []; // all: the links of every map, so that a look at another map loses nothing
     const cache = {};
     const say = (t) => { $("status").textContent = t; };
     const load = (key) => (cache[key] ||= fetch(`maps/${key}.json`).then((r) => { if (!r.ok) { throw new Error(`The map could not be loaded (${r.status}). Try again.`); } return r.json(); }).catch((e) => { delete cache[key]; throw e; }));
     const rowOf = (id) => cfg.rows[id] || { url: "", text: "", color: "" };
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch { /* private window: nothing is kept */ } };
+    const save = () => { all[cfg.key] = cfg.rows; if (!Object.keys(cfg.rows).length) { delete all[cfg.key]; } try { localStorage.setItem(KEY, JSON.stringify({ ...cfg, all })); } catch { /* private window: nothing is kept */ } };
 
     function change(id, part) {
         const r = { ...rowOf(id), ...part };
@@ -56,7 +56,7 @@
         const mine = ++turn;
         try { const data = await load(next.key); if (mine !== turn) { return false; } map = data; cfg = next; $("search").value = ""; render(); return true; } catch (e) { if (map) { $("map").value = cfg.key; } say(e.message); return false; }
     }
-    $("map").onchange = () => open({ ...cfg, key: $("map").value, rows: {} });
+    $("map").onchange = () => open({ ...cfg, key: $("map").value, rows: all[$("map").value] || {} });
     for (const k of ["fill", "linked", "border"]) { $(k).oninput = () => { cfg[k] = $(k).value; preview(); }; $(k).onchange = list; }
     for (const k of ["newTab", "codes"]) { $(k).onchange = () => { cfg[k] = $(k).checked; preview(); }; }
     $("search").oninput = list;
@@ -89,7 +89,8 @@
             $("map").replaceChildren(...index.map((m) => new Option(m.title, m.key)));
             let kept = null; try { kept = JSON.parse(localStorage.getItem(KEY)); } catch { /* start fresh */ }
             const wanted = new URLSearchParams(location.search).get("map");
-            if (kept && keys.includes(kept.key) && kept.rows && (!wanted || wanted === kept.key)) { cfg = { ...cfg, ...kept }; } else if (keys.includes(wanted)) { cfg.key = wanted; }
+            if (kept && keys.includes(kept.key) && kept.rows) { all = { ...kept.all, [kept.key]: kept.rows }; delete kept.all; cfg = { ...cfg, ...kept }; }
+            if (keys.includes(wanted)) { cfg.key = wanted; cfg.rows = all[wanted] || {}; }
             await open(cfg);
         } catch (e) { say(`The page could not start. ${e.message}`); }
     })();

@@ -1,7 +1,7 @@
 "use strict";
 /* UK postcodes for ZIP3.read. Nothing is guessed: what is not a UK postcode is returned with the reason. */
 const UKMAP = (() => {
-    const FULL = /^([A-Z]{1,2})(\d{1,2})([A-Z]?)\s*(\d[A-Z]{2})$/, OUT = /^([A-Z]{1,2})(\d{1,2})([A-Z]?)(?:\s+\d)?$/, AREA = /^([A-Z]{1,2})$/;
+    const FULL = /^([A-Z]{1,2})(\d{1,2})([A-Z]?)\s*(\d[A-Z]{2})$/, OUT = /^([A-Z]{1,2})(\d{1,2})([A-Z]?)(?:\s+\d)?$/, AREA = /^([A-Z]{1,2})$/, SECTOR = /^\s*[A-Z]{1,2}\d{1,2}[A-Z]?\s+\d,\s*[^,]*$/i; // "M1 4,70" is the sector M1 4 and the number 70
     const CREDIT = "Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026";
     /* "SW1A 1AA", "sw1a1aa", "SW1A", "SW1A 1" and "SW": the area SW and, except for the last, the district SW1. */
     function parse(code) {
@@ -13,13 +13,18 @@ const UKMAP = (() => {
     function kind(level, areas, shown) {
         return {
             cells(line) {
-                if (/[\t;,]/.test(line)) { return ZIP3_.cells(line); }
+                if (/[\t;]/.test(line)) { return ZIP3_.cells(line); }
                 const c = /^([A-Za-z]{1,2}\d{1,2}[A-Za-z]?\s*\d[A-Za-z]{2})(?:\s+(.*))?$/.exec(line.trim());
+                if (line.includes(",")) { // "SW1A 1AA 5,400" and "M1 14,700": here the comma belongs to the number and does not split the line
+                    const o = c || (SECTOR.test(line) ? null : /^([A-Za-z]{1,2}\d{1,2}[A-Za-z]?)\s+(\S.*)$/.exec(line.trim()));
+                    return o && o[2] && ZIP3_.numeric(o[2]) ? [o[1], o[2]] : ZIP3_.cells(line);
+                }
                 return c ? [c[1], ...(c[2] || "").split(/\s+/)] : ZIP3_.cells(line);
             },
-            heading: (code) => !parse(code),
+            heading: (code) => !/\d/.test(code) && !parse(code),
             place: (m) => (r) => {
                 const p = parse(r.zip);
+                if (/^\S+ \d,\d{3}(\.\d+)?$/.test(r.line) && p) { return { why: "a postcode sector or a number? Put a tab or a semicolon between them" }; }
                 if (!p) { return { why: "not a UK postcode" }; }
                 if (AWAY[p.area]) { return { why: `${AWAY[p.area]} is not on the map` }; }
                 if (!areas.includes(p.area)) { return { why: `no UK postcode starts with ${p.area}` }; }
@@ -28,7 +33,7 @@ const UKMAP = (() => {
                 if (!p.district) { return { why: "only the area, not the district" }; }
                 return m.by[p.district] ? { id: p.district } : { why: "this district is not on the map" };
             },
-            columns: "more than one column after the postcode",
+            columns: "more than one column after the postcode", wrong: "not a UK postcode",
         };
     }
     const ZIP3_ = typeof ZIP3 !== "undefined" ? ZIP3 : require("../3-digit-zip-code-map/map.js");
