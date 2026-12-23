@@ -61,8 +61,11 @@ const EMBED = (() => {
         return svg;
     }
 
-    const write = (n) => `<${n.tag}${Object.entries(n.attrs).map(([k, v]) => ` ${k}="${esc(v)}"`).join("")}>${n.tag === "svg" ? `<style>${CSS}</style>` : ""}${n.text === undefined ? "" : esc(n.text)}${n.kids.map((k) => (n.tag === "svg" ? "\n" : "") + write(k)).join("")}${n.tag === "svg" ? "\n" : ""}</${n.tag}>`;
-    const html = (map, cfg) => write(tree(map, cfg));
+    const write = (n) => `<${n.tag}${Object.entries(n.attrs).map(([k, v]) => ` ${k}="${esc(v)}"`).join("")}>${n.text === undefined ? "" : esc(n.text)}${n.kids.map(write).join("")}</${n.tag}>`;
+    /** The picture alone, for a file. */
+    const svg = (map, cfg) => write(tree(map, cfg));
+    // Style first and the SVG on one line: WordPress' classic editor puts <p> around line breaks and <style>, which would cut the map in pieces.
+    const html = (map, cfg) => `<style>${CSS}</style>\n${svg(map, cfg)}`;
 
     /** Settings from code made here. Nothing in the pasted code runs, and only known values are taken. */
     function read(code) {
@@ -76,5 +79,5 @@ const EMBED = (() => {
         });
         return cfg;
     }
-    return { tree, html, read, labels };
+    return { tree, html, svg, read, labels };
 })();

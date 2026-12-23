@@ -28,11 +28,11 @@ try {
         const d = f.contentDocument, paths = [...d.querySelectorAll('path')], fail = (t) => res.bad.push(key + ': ' + t);
         if (paths.length !== count || paths.some((p) => { const b = p.getBBox(); return !(b.width > 0 && b.height > 0); })) fail('regions');
         for (const p of paths) { const want = cfg.rows[p.dataset.region]?.url, got = p.parentNode.getAttribute('href'); if ((want || null) !== got) fail('link ' + p.dataset.region); }
-        if (d.querySelector('script,img,foreignObject')) fail('markup got through');
+        if (d.querySelector('script,img,foreignObject') || d.querySelectorAll('style').length !== 1) fail('markup got through');
         const back = EMBED.read(code), flat = (c) => JSON.stringify([c.key, c.fill, c.linked, c.border, c.newTab, c.codes, map.regions.map((r) => c.rows[r.id] || null)]); if (flat(back) !== flat(cfg)) fail('settings');
         const ls = EMBED.labels(map); res.codes[key] = ls.length + '/' + count;
         for (const l of ls) { const p = paths.find((x) => x.dataset.region === l.id), q = d.querySelector('svg').createSVGPoint(); q.x = l.x; q.y = l.y; if (!p.isPointInFill(q)) fail('code outside ' + l.id); }
-        const xml = new DOMParser().parseFromString(code, 'image/svg+xml'); if (xml.querySelector('parsererror')) fail('svg file is not valid XML');
+        const xml = new DOMParser().parseFromString(EMBED.svg(map, cfg), 'image/svg+xml'); if (xml.querySelector('parsererror')) fail('svg file is not valid XML');
         if (code.length > 50000) res.longest.push(key + ' ' + code.length); f.remove(); res.maps++;
       }));
       if (window.hacked) res.bad.push('script ran');

@@ -73,7 +73,7 @@
     };
     $("useCode").onclick = async () => {
         const next = EMBED.read($("old").value);
-        if (!next || !keys.includes(next.key)) { $("codeResult").textContent = "This is not map code from this page. Paste all of it, from <svg to </svg>."; return; }
+        if (!next || !keys.includes(next.key)) { $("codeResult").textContent = "This is not map code from this page. Paste all of it, from <style> to </svg>."; return; }
         if (await open(next)) { $("codeResult").textContent = "The map is open for editing."; }
     };
     $("reset").onclick = () => { if (confirm("Clear all links, texts and colors of this map?")) { cfg = { key: cfg.key, ...DEFAULTS, rows: {} }; render(); } };
@@ -81,7 +81,7 @@
         try { await navigator.clipboard.writeText($("code").value); $("copied").textContent = "Copied."; } catch { $("code").select(); $("copied").textContent = "Press Ctrl+C (or Cmd+C) to copy."; }
     };
     $("download").onclick = () => {
-        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([$("code").value], { type: "image/svg+xml" })); a.download = `map-${cfg.key}.svg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([EMBED.svg(map, cfg)], { type: "image/svg+xml" })); a.download = `map-${cfg.key}.svg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     };
     (async () => {
         try {
