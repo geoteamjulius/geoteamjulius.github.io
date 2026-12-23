@@ -1,0 +1,28 @@
+marketplace,group,measure,apps,apps_with_zero,threshold,apps_at_or_above_threshold,median,highest
+Webflow Apps,0–6 months,installs,79,16,50,11,4,764
+Webflow Apps,6–12 months,installs,49,0,50,21,37,684
+Webflow Apps,1–2 years,installs,77,0,50,59,217,19733
+Webflow Apps,Over 2 years,installs,55,0,50,55,1905,326024
+Clover App Market,0–6 months,installs,3,0,50,0,7,11
+Clover App Market,6–12 months,installs,3,0,50,0,8,8
+Clover App Market,1–2 years,installs,9,0,50,5,59,101
+Clover App Market,Over 2 years,installs,428,0,50,362,219.5,2245452
+BigCommerce Apps,0–6 months,reviews,111,102,5,0,0,1
+BigCommerce Apps,6–12 months,reviews,110,90,5,1,0.0,6
+BigCommerce Apps,1–2 years,reviews,138,96,5,5,0.0,11
+BigCommerce Apps,Over 2 years,reviews,1171,591,5,283,0,638
+Salesforce AppExchange,0–6 months,reviews,26,23,5,0,0.0,1
+Salesforce AppExchange,6–12 months,reviews,24,19,5,0,0.0,3
+Salesforce AppExchange,1–2 years,reviews,73,51,5,6,0,10
+Salesforce AppExchange,Over 2 years,reviews,551,255,5,150,1,452
+Shopware Store,0–6 months,reviews,58,54,5,1,0.0,6
+Shopware Store,6–12 months,reviews,49,44,5,0,0,2
+Shopware Store,1–2 years,reviews,21,18,5,0,0,1
+Shopware Store,Over 2 years,reviews,218,96,5,35,1.0,31
+Wix App Market,"On the Newest Apps page December 4, 2025",reviews,48,17,5,21,2.5,418
+Wix App Market,"On the Newest Apps page January 12, 2026",reviews,42,23,5,14,0.0,224
+Wix App Market,"On the Newest Apps page March 19, 2026",reviews,48,28,5,12,0.0,1820
+Wix App Market,"On the Newest Apps page May 4, 2026",reviews,47,27,5,6,0,120
+Wix App Market,"On the Newest Apps page June 14, 2026",reviews,48,20,5,11,1.0,52
+Wix App Market,"On the Newest Apps page July 23, 2026",reviews,48,38,5,6,0.0,102
+Wix App Market,"On the Newest Apps page August 9, 2026",reviews,48,36,5,1,0.0,15
