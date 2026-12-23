@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3-digit ZIP code map of the US: free SVG, PNG, CSV, GeoJSON</title>
-<meta name="description" content="Map of the 891 areas that share the first three digits of a ZIP code. Zoom to a state, color it from your own list of ZIP codes, or download the files. Free, no account.">
+<title>3-digit ZIP code map of the US and free ZIP heat map maker</title>
+<meta name="description" content="Map of the 891 areas that share the first three digits of a ZIP code. Make a heat map by ZIP code from your own list, zoom to a state, or download SVG, PNG, CSV and GeoJSON. Free, no account.">
 <link rel="canonical" href="https://geoteamjulius.github.io/3-digit-zip-code-map/">
-<meta property="og:title" content="3-digit ZIP code map of the US: free SVG, PNG, CSV, GeoJSON">
+<meta property="og:title" content="3-digit ZIP code map of the US and free ZIP heat map maker">
 <meta property="og:image" content="https://geoteamjulius.github.io/3-digit-zip-code-map/us-3-digit-zip-code-map.png">
 <link rel="icon" href="/img/logo-96.png">
 <style>*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:960px;margin:0 auto;padding:24px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}h2{font-size:23px;line-height:1.3;margin:36px 0 8px}p,ul{margin:0 0 14px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}figure{margin:20px 0}figure svg{display:block;width:100%;height:auto;max-height:80vh}figure path:hover{fill:#8fc1f3}.files{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;list-style:none}.files a{display:block;padding:8px 14px;border:1px solid #1557a8;border-radius:6px;text-decoration:none}.files a.main{background:#1557a8;color:#fff}.wide{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,420px)}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #d5d9de;vertical-align:top}th{font-size:14px;color:#59636e}.maps{columns:3 220px;padding:0;list-style:none}.maps li{margin-bottom:6px;break-inside:avoid}@media(max-width:600px){h1{font-size:28px}}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}
@@ -28,7 +28,7 @@ select,button,textarea{font:inherit;color:inherit;border:1px solid #8b949e;borde
 </div>
 <div id="map"><img src="us-3-digit-zip-code-map.png" width="1920" height="1206" alt="Map of the United States divided into 3-digit ZIP code areas"></div>
 <section id="color" hidden>
-<h2>Color the map from your list</h2>
+<h2>Make a heat map by ZIP code from your list</h2>
 <label for="data">Paste two columns from a spreadsheet: the ZIP code and one number. With ZIP codes only, the map counts them.</label>
 <textarea id="data" rows="6" spellcheck="false" placeholder="02139&#9;2100&#10;77002&#9;4700"></textarea>
 <p><button type="button" id="sample">Use example data</button> <span id="save" hidden><button type="button" id="svg">Save as SVG</button> <button type="button" id="png">Save as PNG</button></span></p>

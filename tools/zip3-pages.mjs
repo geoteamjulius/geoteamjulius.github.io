@@ -45,7 +45,7 @@ await png();
 
 const SITE = "https://geoteamjulius.github.io", URL_ = "/3-digit-zip-code-map/", at = (f) => `${SITE}${URL_}${f}`, license = "https://creativecommons.org/publicdomain/zero/1.0/", creator = { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` };
 const five = m.f.reduce((a, r) => a + r.k, 0).toLocaleString("en-US"), FILES = [[`${NAME}.svg`, "Blank SVG", "image/svg+xml"], [`${NAME}-labeled.svg`, "Labeled SVG", "image/svg+xml"], [`${NAME}.png`, "Blank PNG", "image/png"], [`${NAME}-labeled.png`, "Labeled PNG", "image/png"], ["us-3-digit-zip-codes.csv", "List as CSV", "text/csv"], ["us-3-digit-zip-codes.geojson", "GeoJSON", "application/geo+json"]];
-const title = "3-digit ZIP code map of the US: free SVG, PNG, CSV, GeoJSON", desc = `Map of the ${n} areas that share the first three digits of a ZIP code. Zoom to a state, color it from your own list of ZIP codes, or download the files. Free, no account.`;
+const title = "3-digit ZIP code map of the US and free ZIP heat map maker", desc = `Map of the ${n} areas that share the first three digits of a ZIP code. Make a heat map by ZIP code from your own list, zoom to a state, or download SVG, PNG, CSV and GeoJSON. Free, no account.`;
 const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "Dataset", name: "US 3-digit ZIP code areas (ZIP3)", description: `Simplified boundaries of ${n} areas formed by the first three digits of US ZIP codes, with the main place and states of each. Built from the Census Bureau's 2020 ZIP Code Tabulation Areas. Puerto Rico and the island territories are not included.`, url: SITE + URL_, license, isAccessibleForFree: true, creator, spatialCoverage: "United States", isBasedOn: "https://www.census.gov/geographies/mapping-files.html", distribution: FILES.map(([f, name, encodingFormat]) => ({ "@type": "DataDownload", name, encodingFormat, contentUrl: at(f) })) },
     { "@type": "ImageObject", contentUrl: at(`${NAME}-labeled.png`), license, acquireLicensePage: SITE + URL_, creditText: "MB Geoteam", creator, copyrightNotice: "Public domain (CC0)" }] };
@@ -80,7 +80,7 @@ ${TOP}
 </div>
 <div id="map"><img src="${NAME}.png" width="${m.w * 2}" height="${m.h * 2}" alt="Map of the United States divided into 3-digit ZIP code areas"></div>
 <section id="color" hidden>
-<h2>Color the map from your list</h2>
+<h2>Make a heat map by ZIP code from your list</h2>
 <label for="data">Paste two columns from a spreadsheet: the ZIP code and one number. With ZIP codes only, the map counts them.</label>
 <textarea id="data" rows="6" spellcheck="false" placeholder="02139&#9;2100&#10;77002&#9;4700"></textarea>
 <p><button type="button" id="sample">Use example data</button> <span id="save" hidden><button type="button" id="svg">Save as SVG</button> <button type="button" id="png">Save as PNG</button></span></p>
