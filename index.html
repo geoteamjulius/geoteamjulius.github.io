@@ -3,26 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MB Geoteam</title>
+<title>MB Geoteam – maps from your sales data</title>
 <meta name="description" content="MB Geoteam, Lithuania: Region Map Maker for Google Sheets, Sales Region Map for Odoo and Old Record Reader.">
 <link rel="canonical" href="https://geoteamjulius.github.io/">
-<style>body{font:18px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:640px;margin:0 auto;padding:48px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em}h2{font-size:21px;margin:32px 0 2px}p{margin:0 0 12px}a{color:#1557a8}.small{font-size:14px;color:#59636e;margin-top:48px}</style>
+<link rel="icon" href="/img/logo-96.png">
+<style>
+*{box-sizing:border-box}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1a2230;background:#fff;margin:0}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:#0f55ad;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
+header{border-bottom:1px solid #dfe5ec}
+header .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-top:16px;padding-bottom:16px}
+header b{font-size:19px;margin-right:auto}
+header a{color:#1a2230;text-decoration:none;font-size:16px}
+header a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.02em;margin:64px 0 16px;max-width:24ch;text-wrap:balance}
+.lead{font-size:20px;line-height:1.5;color:#46525f;max-width:56ch;margin:0 0 56px}
+section{border-top:1px solid #dfe5ec;padding:48px 0}
+.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px 48px;align-items:start}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 14px}
+.for{color:#46525f}
+img{display:block;width:100%;height:auto;border:1px solid #dfe5ec;border-radius:6px}
+.act{display:inline-block;background:#0f55ad;color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:6px}
+.act:hover{background:#0b428a}
+.links{font-size:16px;line-height:1.9}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 48px;margin-top:24px}
+.three p{color:#46525f;margin:0}
+footer{background:#f3f6f9;border-top:1px solid #dfe5ec;padding:40px 0 56px;font-size:16px;color:#46525f}
+footer h2{font-size:21px;color:#1a2230;margin-bottom:10px}
+footer p{max-width:72ch}
+@media(max-width:760px){header b{width:100%}h1{margin-top:40px}.lead{margin-bottom:36px}.p{grid-template-columns:minmax(0,1fr)}section{padding:36px 0}}
+</style>
 </head>
 <body>
-<h1>MB Geoteam</h1>
-<p>A small company in Lithuania. We make these things for customers online:</p>
+<header><div class="w"><b>MB Geoteam</b><a href="#sheets">Google Sheets</a><a href="#odoo">Odoo</a><a href="#free">Free tools</a><a href="#contact">Contact</a></div></header>
+<main class="w">
+<h1>See your sales on a map of states and countries</h1>
+<p class="lead">We make map tools for the programs where your numbers already are: Google Sheets and Odoo.</p>
+
+<section id="sheets" class="p">
+<div>
 <h2><a href="/region-map/">Region Map Maker</a></h2>
-<p>An add-on for Google Sheets that colors a map from your table. <a href="/region-map/privacy.html">Privacy policy</a> · <a href="/region-map/terms.html">Terms of service</a> · <a href="/region-map/support.html">Support</a></p>
-<h2><a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Sales Region Map for Odoo</a></h2>
-<p>An Odoo module that colors a map of US states, provinces and countries by your sales or invoices, with the filters of Sales and Invoice Analysis. Sold on the Odoo Apps Store for <a href="https://apps.odoo.com/apps/modules/18.0/sales_region_map">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/sales_region_map">Odoo 19</a> and <a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Odoo 20</a>. <a href="/sales-region-map-demo/">Try the map in your browser</a> with sample data or <a href="https://youtu.be/XkG8-zzUBXU">watch the one-minute video</a>. Free guide: <a href="/odoo-sales-by-state/">how to see sales by state in Odoo</a>.</p>
-<h2><a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">Invoice Analysis by State, City and ZIP for Odoo</a></h2>
-<p>A free Odoo module that groups and searches invoices by the address of the customer: <a href="https://apps.odoo.com/apps/modules/18.0/invoice_state_city_zip">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/invoice_state_city_zip">Odoo 19</a> and <a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">Odoo 20</a>. Free guide: <a href="/odoo-invoices-by-state/">how it works, with the code</a>.</p>
-<h2><a href="/clickable-map/">Clickable map generator</a></h2>
-<p>A free tool: a map of US states, provinces or countries where each region links to its own page, as HTML without JavaScript.</p>
-<h2><a href="/app-marketplace-data/">New apps in 6 app marketplaces</a></h2>
-<p>Free data: how many installs and reviews new apps get on Webflow, Wix, BigCommerce, Salesforce, Shopware and Clover.</p>
-<h2><a href="/old-record-reader/">Old Record Reader</a></h2>
-<p>AI-assisted reading and translation of old handwritten family documents.</p>
-<p class="small">Geoteam, MB, company code 307156072 in the Lithuanian Register of Legal Entities, VAT LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Lithuania. <a href="mailto:mb-geoteam-support@googlegroups.com">mb-geoteam-support@googlegroups.com</a></p>
+<p class="for">Add-on for Google Sheets</p>
+<p>Colors US states and counties, countries and provinces by the numbers in your table, or gives every sales rep a color.</p>
+<p>It is waiting for Google's review and will be free to install from the Google Workspace Marketplace.</p>
+<p class="links"><a href="/region-map/">How it works</a><br><a href="/region-map/support.html">Support</a><br><a href="/region-map/privacy.html">Privacy policy</a><br><a href="/region-map/terms.html">Terms of service</a></p>
+</div>
+<a href="/region-map/"><img src="/img/region-map-maker.webp" width="1100" height="553" alt="A sales table in Google Sheets next to a US map in which each sales rep's states have one color"></a>
+</section>
+
+<section id="odoo" class="p">
+<div>
+<h2><a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Sales Region Map</a></h2>
+<p class="for">Module for Odoo 18, 19 and 20</p>
+<p>Colors a map of states, provinces and countries by your sales or invoices, with the filters of Sales and Invoice Analysis.</p>
+<p><a class="act" href="/sales-region-map-demo/">Try the map in your browser</a></p>
+<p class="links"><a href="https://youtu.be/XkG8-zzUBXU">One-minute video</a><br><a href="/odoo-sales-by-state/">Guide: sales by state in Odoo</a><br>Odoo Apps Store: <a href="https://apps.odoo.com/apps/modules/18.0/sales_region_map">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/sales_region_map">Odoo 19</a>, <a href="https://apps.odoo.com/apps/modules/20.0/sales_region_map">Odoo 20</a></p>
+</div>
+<a href="/sales-region-map-demo/"><img src="/img/sales-region-map.webp" width="940" height="600" loading="lazy" alt="US map shaded by sales per state, with the amount written on each state"></a>
+</section>
+
+<section id="free">
+<h2>Free tools and other work</h2>
+<div class="three">
+<div><h3><a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">Invoice Analysis by State, City and ZIP</a></h3><p>A free module that groups and searches Odoo invoices by customer address, for <a href="https://apps.odoo.com/apps/modules/18.0/invoice_state_city_zip">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/invoice_state_city_zip">19</a> and <a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">20</a>. <a href="/odoo-invoices-by-state/">How it works, with the code</a>.</p></div>
+<div><h3><a href="/clickable-map/">Clickable map generator</a></h3><p>A map for your website where each state or country links to its own page. Plain HTML, no JavaScript.</p></div>
+<div><h3><a href="/app-marketplace-data/">New apps in 6 app marketplaces</a></h3><p>How many installs and reviews new apps get on Webflow, Wix, BigCommerce, Salesforce, Shopware and Clover.</p></div>
+<div><h3><a href="/old-record-reader/">Old Record Reader</a></h3><p>AI-assisted reading and translation of old handwritten family documents.</p></div>
+</div>
+</section>
+</main>
+<footer id="contact"><div class="w">
+<h2>Contact</h2>
+<p>Write to <a href="mailto:mb-geoteam-support@googlegroups.com">mb-geoteam-support@googlegroups.com</a>. Replies are written with the help of AI (Claude by Anthropic).</p>
+<p>Geoteam, MB, company code 307156072 in the Lithuanian Register of Legal Entities, VAT LT100018606114, Česlovo Milošo g. 20, Gailiūnų k., LT-13100 Vilnius district, Lithuania.</p>
+<p>The sample data in the pictures is invented. Google Sheets™ and Google Workspace™ are trademarks of Google LLC. Odoo is a trademark of Odoo S.A. MB Geoteam is not part of or endorsed by either company.</p>
+</div></footer>
 </body>
 </html>
