@@ -66,7 +66,7 @@ const html = `<!DOCTYPE html>
 #tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:4px 8px;font-size:14px;white-space:nowrap}#tip[hidden]{display:none}
 #tools{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:16px}#tools[hidden]{display:none}#tools label{display:flex;gap:8px;align-items:center}
 select,button,textarea{font:inherit;color:inherit;border:1px solid #8b949e;border-radius:6px;background:#fff;padding:6px 10px}button{cursor:pointer;border-color:#1557a8;color:#1557a8}textarea{display:block;width:100%;max-width:720px;font-size:15px;margin:6px 0 10px}input[type=checkbox]{width:18px;height:18px;margin:0}
-:focus-visible{outline:2px solid #1557a8;outline-offset:2px}#bad{font-size:15px;max-height:180px;overflow-y:auto}#bad:empty{display:none}.tall{max-height:520px;overflow:auto;border:1px solid #d5d9de;border-radius:6px;padding:0 14px}.tall thead th{position:sticky;top:0;background:#fff}
+:focus-visible{outline:2px solid #1557a8;outline-offset:2px}#bad{font-size:15px;max-height:180px;overflow-y:auto}#bad:empty{display:none}.tall{max-height:520px;overflow:auto;border:1px solid #d5d9de;border-radius:6px;padding:0 14px}.tall thead th{position:sticky;top:0;background:#fff}#listing:not(.sums) :is(th,td):nth-child(5){display:none}
 </style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
@@ -81,7 +81,7 @@ ${TOP}
 <div id="map"><img src="${NAME}.png" width="${m.w * 2}" height="${m.h * 2}" alt="Map of the United States divided into 3-digit ZIP code areas"></div>
 <section id="color" hidden>
 <h2>Color the map from your list</h2>
-<label for="data">Paste ZIP codes and numbers from a spreadsheet, one per line. With ZIP codes only, the map counts them.</label>
+<label for="data">Paste two columns from a spreadsheet: the ZIP code and one number. With ZIP codes only, the map counts them.</label>
 <textarea id="data" rows="6" spellcheck="false" placeholder="02139&#9;2100&#10;77002&#9;4700"></textarea>
 <p><button type="button" id="sample">Use example data</button> <span id="save" hidden><button type="button" id="svg">Save as SVG</button> <button type="button" id="png">Save as PNG</button></span></p>
 <p class="text" id="result" role="status"></p>
@@ -92,13 +92,13 @@ ${TOP}
 <ul class="files">
 ${FILES.map(([f, name], i) => `<li><a${i < 2 ? ' class="main"' : ""} href="${f}" download>${name} (${kb(f)})</a></li>`).join("\n")}
 </ul>
-<p class="text">In the SVG files every area is a separate shape, with an id such as <code>zip-021</code>. The labeled PNG is ${(m.w * 5).toLocaleString("en-US")} pixels wide, so the small numbers around New York can be read when you zoom in. ${none.length} city areas are too small for a number (${none.join(", ")}), but are in the list below. The GeoJSON has real coordinates for QGIS, Leaflet and other mapping tools.</p>
+<p class="text">In the SVG files every area is a separate shape, with an id such as <code>zip-021</code>. The labeled PNG is ${(m.w * 5).toLocaleString("en-US")} pixels wide. The smallest numbers, around New York, Boston and Washington, can only be read in the labeled SVG or when you choose a state above. ${none.length} city areas are too small for a number (${none.join(", ")}), but are in the list below. The GeoJSON has real coordinates for QGIS, Leaflet and other mapping tools.</p>
 <h2>All ${n} areas</h2>
 <p class="text">The main place is the one with the most people living in the area. Choose a state above the map to shorten the list.</p>
-<div class="tall"><table>
-<thead><tr><th scope="col">ZIP starts with</th><th scope="col">Main place</th><th scope="col">States</th><th scope="col">5-digit ZIP codes</th></tr></thead>
+<div class="tall" tabindex="0" role="region" aria-label="List of areas"><table id="listing">
+<thead><tr><th scope="col">ZIP starts with</th><th scope="col">Main place</th><th scope="col">States</th><th scope="col">5-digit ZIP codes</th><th scope="col">Your total</th></tr></thead>
 <tbody id="list">
-${m.f.map((r) => `<tr data-s="${r.ss.join(" ")}"><td>${r.i}</td><td>${esc(r.n.slice(4))}</td><td>${r.ss.join(", ")}</td><td>${r.k}</td></tr>`).join("\n")}
+${m.f.map((r) => `<tr data-z="${r.i}" data-s="${r.ss.join(" ")}"><td>${r.i}</td><td>${esc(r.n.slice(4))}</td><td>${r.ss.join(", ")}</td><td>${r.k}</td><td></td></tr>`).join("\n")}
 </tbody>
 </table></div>
 <h2>About the data</h2>

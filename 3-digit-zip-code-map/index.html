@@ -14,7 +14,7 @@
 #tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:4px 8px;font-size:14px;white-space:nowrap}#tip[hidden]{display:none}
 #tools{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:16px}#tools[hidden]{display:none}#tools label{display:flex;gap:8px;align-items:center}
 select,button,textarea{font:inherit;color:inherit;border:1px solid #8b949e;border-radius:6px;background:#fff;padding:6px 10px}button{cursor:pointer;border-color:#1557a8;color:#1557a8}textarea{display:block;width:100%;max-width:720px;font-size:15px;margin:6px 0 10px}input[type=checkbox]{width:18px;height:18px;margin:0}
-:focus-visible{outline:2px solid #1557a8;outline-offset:2px}#bad{font-size:15px;max-height:180px;overflow-y:auto}#bad:empty{display:none}.tall{max-height:520px;overflow:auto;border:1px solid #d5d9de;border-radius:6px;padding:0 14px}.tall thead th{position:sticky;top:0;background:#fff}
+:focus-visible{outline:2px solid #1557a8;outline-offset:2px}#bad{font-size:15px;max-height:180px;overflow-y:auto}#bad:empty{display:none}.tall{max-height:520px;overflow:auto;border:1px solid #d5d9de;border-radius:6px;padding:0 14px}.tall thead th{position:sticky;top:0;background:#fff}#listing:not(.sums) :is(th,td):nth-child(5){display:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"US 3-digit ZIP code areas (ZIP3)","description":"Simplified boundaries of 891 areas formed by the first three digits of US ZIP codes, with the main place and states of each. Built from the Census Bureau's 2020 ZIP Code Tabulation Areas. Puerto Rico and the island territories are not included.","url":"https://geoteamjulius.github.io/3-digit-zip-code-map/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"MB Geoteam","url":"https://geoteamjulius.github.io/"},"spatialCoverage":"United States","isBasedOn":"https://www.census.gov/geographies/mapping-files.html","distribution":[{"@type":"DataDownload","name":"Blank SVG","encodingFormat":"image/svg+xml","contentUrl":"https://geoteamjulius.github.io/3-digit-zip-code-map/us-3-digit-zip-code-map.svg"},{"@type":"DataDownload","name":"Labeled SVG","encodingFormat":"image/svg+xml","contentUrl":"https://geoteamjulius.github.io/3-digit-zip-code-map/us-3-digit-zip-code-map-labeled.svg"},{"@type":"DataDownload","name":"Blank PNG","encodingFormat":"image/png","contentUrl":"https://geoteamjulius.github.io/3-digit-zip-code-map/us-3-digit-zip-code-map.png"},{"@type":"DataDownload","name":"Labeled PNG","encodingFormat":"image/png","contentUrl":"https://geoteamjulius.github.io/3-digit-zip-code-map/us-3-digit-zip-code-map-labeled.png"},{"@type":"DataDownload","name":"List as CSV","encodingFormat":"text/csv","contentUrl":"https://geoteamjulius.github.io/3-digit-zip-code-map/us-3-digit-zip-codes.csv"},{"@type":"DataDownload","name":"GeoJSON","encodingFormat":"application/geo+json","contentUrl":"https://geoteamjulius.github.io/3-digit-zip-code-map/us-3-digit-zip-codes.geojson"}]},{"@type":"ImageObject","contentUrl":"https://geoteamjulius.github.io/3-digit-zip-code-map/us-3-digit-zip-code-map-labeled.png","license":"https://creativecommons.org/publicdomain/zero/1.0/","acquireLicensePage":"https://geoteamjulius.github.io/3-digit-zip-code-map/","creditText":"MB Geoteam","creator":{"@type":"Organization","name":"MB Geoteam","url":"https://geoteamjulius.github.io/"},"copyrightNotice":"Public domain (CC0)"}]}</script>
 </head>
@@ -29,7 +29,7 @@ select,button,textarea{font:inherit;color:inherit;border:1px solid #8b949e;borde
 <div id="map"><img src="us-3-digit-zip-code-map.png" width="1920" height="1206" alt="Map of the United States divided into 3-digit ZIP code areas"></div>
 <section id="color" hidden>
 <h2>Color the map from your list</h2>
-<label for="data">Paste ZIP codes and numbers from a spreadsheet, one per line. With ZIP codes only, the map counts them.</label>
+<label for="data">Paste two columns from a spreadsheet: the ZIP code and one number. With ZIP codes only, the map counts them.</label>
 <textarea id="data" rows="6" spellcheck="false" placeholder="02139&#9;2100&#10;77002&#9;4700"></textarea>
 <p><button type="button" id="sample">Use example data</button> <span id="save" hidden><button type="button" id="svg">Save as SVG</button> <button type="button" id="png">Save as PNG</button></span></p>
 <p class="text" id="result" role="status"></p>
@@ -45,903 +45,903 @@ select,button,textarea{font:inherit;color:inherit;border:1px solid #8b949e;borde
 <li><a href="us-3-digit-zip-codes.csv" download>List as CSV (21 KB)</a></li>
 <li><a href="us-3-digit-zip-codes.geojson" download>GeoJSON (2.1 MB)</a></li>
 </ul>
-<p class="text">In the SVG files every area is a separate shape, with an id such as <code>zip-021</code>. The labeled PNG is 4,800 pixels wide, so the small numbers around New York can be read when you zoom in. 8 city areas are too small for a number (101, 102, 202, 203, 204, 205, 753, 772), but are in the list below. The GeoJSON has real coordinates for QGIS, Leaflet and other mapping tools.</p>
+<p class="text">In the SVG files every area is a separate shape, with an id such as <code>zip-021</code>. The labeled PNG is 4,800 pixels wide. The smallest numbers, around New York, Boston and Washington, can only be read in the labeled SVG or when you choose a state above. 8 city areas are too small for a number (101, 102, 202, 203, 204, 205, 753, 772), but are in the list below. The GeoJSON has real coordinates for QGIS, Leaflet and other mapping tools.</p>
 <h2>All 891 areas</h2>
 <p class="text">The main place is the one with the most people living in the area. Choose a state above the map to shorten the list.</p>
-<div class="tall"><table>
-<thead><tr><th scope="col">ZIP starts with</th><th scope="col">Main place</th><th scope="col">States</th><th scope="col">5-digit ZIP codes</th></tr></thead>
+<div class="tall" tabindex="0" role="region" aria-label="List of areas"><table id="listing">
+<thead><tr><th scope="col">ZIP starts with</th><th scope="col">Main place</th><th scope="col">States</th><th scope="col">5-digit ZIP codes</th><th scope="col">Your total</th></tr></thead>
 <tbody id="list">
-<tr data-s="MA"><td>010</td><td>Chicopee, MA</td><td>MA</td><td>62</td></tr>
-<tr data-s="MA"><td>011</td><td>Springfield, MA</td><td>MA</td><td>13</td></tr>
-<tr data-s="MA"><td>012</td><td>Pittsfield, MA</td><td>MA</td><td>32</td></tr>
-<tr data-s="MA"><td>013</td><td>Greenfield, MA</td><td>MA</td><td>30</td></tr>
-<tr data-s="MA"><td>014</td><td>Leominster, MA</td><td>MA</td><td>21</td></tr>
-<tr data-s="MA"><td>015</td><td>Southbridge, MA</td><td>MA</td><td>45</td></tr>
-<tr data-s="MA"><td>016</td><td>Worcester, MA</td><td>MA</td><td>11</td></tr>
-<tr data-s="MA"><td>017</td><td>Framingham, MA</td><td>MA</td><td>27</td></tr>
-<tr data-s="MA"><td>018</td><td>Lowell, MA</td><td>MA</td><td>32</td></tr>
-<tr data-s="MA"><td>019</td><td>Lynn, MA</td><td>MA</td><td>32</td></tr>
-<tr data-s="MA"><td>020</td><td>Franklin, MA</td><td>MA</td><td>26</td></tr>
-<tr data-s="MA"><td>021</td><td>Boston, MA</td><td>MA</td><td>53</td></tr>
-<tr data-s="MA"><td>022</td><td>Boston, MA</td><td>MA</td><td>4</td></tr>
-<tr data-s="MA"><td>023</td><td>Brockton, MA</td><td>MA</td><td>28</td></tr>
-<tr data-s="MA"><td>024</td><td>Newton, MA</td><td>MA</td><td>27</td></tr>
-<tr data-s="MA"><td>025</td><td>Barnstable, MA</td><td>MA</td><td>25</td></tr>
-<tr data-s="MA"><td>026</td><td>Barnstable, MA</td><td>MA</td><td>35</td></tr>
-<tr data-s="MA"><td>027</td><td>New Bedford, MA</td><td>MA</td><td>36</td></tr>
-<tr data-s="RI"><td>028</td><td>Warwick, RI</td><td>RI</td><td>63</td></tr>
-<tr data-s="RI"><td>029</td><td>Providence, RI</td><td>RI</td><td>18</td></tr>
-<tr data-s="NH"><td>030</td><td>Nashua, NH</td><td>NH</td><td>34</td></tr>
-<tr data-s="NH"><td>031</td><td>Manchester, NH</td><td>NH</td><td>7</td></tr>
-<tr data-s="NH"><td>032</td><td>Laconia, NH</td><td>NH</td><td>58</td></tr>
-<tr data-s="NH"><td>033</td><td>Concord, NH</td><td>NH</td><td>4</td></tr>
-<tr data-s="NH"><td>034</td><td>Keene, NH</td><td>NH</td><td>25</td></tr>
-<tr data-s="NH ME"><td>035</td><td>Berlin, NH</td><td>NH, ME</td><td>20</td></tr>
-<tr data-s="NH"><td>036</td><td>Charlestown, NH</td><td>NH</td><td>8</td></tr>
-<tr data-s="NH"><td>037</td><td>Lebanon, NH</td><td>NH</td><td>24</td></tr>
-<tr data-s="NH"><td>038</td><td>Dover, NH</td><td>NH</td><td>67</td></tr>
-<tr data-s="ME"><td>039</td><td>Berwick, ME</td><td>ME</td><td>11</td></tr>
-<tr data-s="ME"><td>040</td><td>Biddeford, ME</td><td>ME</td><td>62</td></tr>
-<tr data-s="ME"><td>041</td><td>Portland, ME</td><td>ME</td><td>9</td></tr>
-<tr data-s="ME"><td>042</td><td>Lewiston, ME</td><td>ME</td><td>48</td></tr>
-<tr data-s="ME"><td>043</td><td>Augusta, ME</td><td>ME</td><td>21</td></tr>
-<tr data-s="ME"><td>044</td><td>Bangor, ME</td><td>ME</td><td>66</td></tr>
-<tr data-s="ME"><td>045</td><td>Bath, ME</td><td>ME</td><td>29</td></tr>
-<tr data-s="ME"><td>046</td><td>Ellsworth, ME</td><td>ME</td><td>59</td></tr>
-<tr data-s="ME"><td>047</td><td>Presque Isle, ME</td><td>ME</td><td>39</td></tr>
-<tr data-s="ME"><td>048</td><td>Rockland, ME</td><td>ME</td><td>18</td></tr>
-<tr data-s="ME"><td>049</td><td>Waterville, ME</td><td>ME</td><td>64</td></tr>
-<tr data-s="VT"><td>050</td><td>Woodstock, VT</td><td>VT</td><td>49</td></tr>
-<tr data-s="VT"><td>051</td><td>Bellows Falls, VT</td><td>VT</td><td>16</td></tr>
-<tr data-s="VT"><td>052</td><td>North Bennington, VT</td><td>VT</td><td>11</td></tr>
-<tr data-s="VT"><td>053</td><td>Jacksonville, VT</td><td>VT</td><td>21</td></tr>
-<tr data-s="VT"><td>054</td><td>Burlington, VT</td><td>VT</td><td>48</td></tr>
-<tr data-s="VT"><td>056</td><td>Barre, VT</td><td>VT</td><td>33</td></tr>
-<tr data-s="VT"><td>057</td><td>Rutland, VT</td><td>VT</td><td>40</td></tr>
-<tr data-s="VT"><td>058</td><td>Newport, VT</td><td>VT</td><td>40</td></tr>
-<tr data-s="VT"><td>059</td><td>Beecher Falls, VT</td><td>VT</td><td>7</td></tr>
-<tr data-s="CT"><td>060</td><td>New Britain, CT</td><td>CT</td><td>61</td></tr>
-<tr data-s="CT"><td>061</td><td>Hartford, CT</td><td>CT</td><td>14</td></tr>
-<tr data-s="CT"><td>062</td><td>Danielson, CT</td><td>CT</td><td>33</td></tr>
-<tr data-s="CT"><td>063</td><td>Norwich, CT</td><td>CT</td><td>36</td></tr>
-<tr data-s="CT"><td>064</td><td>Meriden, CT</td><td>CT</td><td>54</td></tr>
-<tr data-s="CT"><td>065</td><td>New Haven, CT</td><td>CT</td><td>12</td></tr>
-<tr data-s="CT"><td>066</td><td>Bridgeport, CT</td><td>CT</td><td>10</td></tr>
-<tr data-s="CT"><td>067</td><td>Waterbury, CT</td><td>CT</td><td>38</td></tr>
-<tr data-s="CT"><td>068</td><td>Norwalk, CT</td><td>CT</td><td>25</td></tr>
-<tr data-s="CT"><td>069</td><td>Stamford, CT</td><td>CT</td><td>6</td></tr>
-<tr data-s="NJ"><td>070</td><td>Clifton, NJ</td><td>NJ</td><td>79</td></tr>
-<tr data-s="NJ"><td>071</td><td>Newark, NJ</td><td>NJ</td><td>12</td></tr>
-<tr data-s="NJ"><td>072</td><td>Elizabeth, NJ</td><td>NJ</td><td>7</td></tr>
-<tr data-s="NJ"><td>073</td><td>Jersey City, NJ</td><td>NJ</td><td>7</td></tr>
-<tr data-s="NJ"><td>074</td><td>Fair Lawn, NJ</td><td>NJ</td><td>37</td></tr>
-<tr data-s="NJ"><td>075</td><td>Paterson, NJ</td><td>NJ</td><td>12</td></tr>
-<tr data-s="NJ"><td>076</td><td>Hackensack, NJ</td><td>NJ</td><td>39</td></tr>
-<tr data-s="NJ"><td>077</td><td>Long Branch, NJ</td><td>NJ</td><td>41</td></tr>
-<tr data-s="NJ"><td>078</td><td>Dover, NJ</td><td>NJ</td><td>45</td></tr>
-<tr data-s="NJ"><td>079</td><td>Summit, NJ</td><td>NJ</td><td>29</td></tr>
-<tr data-s="NJ"><td>080</td><td>Glassboro, NJ</td><td>NJ</td><td>87</td></tr>
-<tr data-s="NJ"><td>081</td><td>Camden, NJ</td><td>NJ</td><td>9</td></tr>
-<tr data-s="NJ"><td>082</td><td>Pleasantville, NJ</td><td>NJ</td><td>29</td></tr>
-<tr data-s="NJ"><td>083</td><td>Vineland, NJ</td><td>NJ</td><td>33</td></tr>
-<tr data-s="NJ"><td>084</td><td>Atlantic City, NJ</td><td>NJ</td><td>4</td></tr>
-<tr data-s="NJ"><td>085</td><td>Princeton, NJ</td><td>NJ</td><td>31</td></tr>
-<tr data-s="NJ"><td>086</td><td>Trenton, NJ</td><td>NJ</td><td>15</td></tr>
-<tr data-s="NJ"><td>087</td><td>Point Pleasant, NJ</td><td>NJ</td><td>25</td></tr>
-<tr data-s="NJ"><td>088</td><td>Perth Amboy, NJ</td><td>NJ</td><td>54</td></tr>
-<tr data-s="NJ"><td>089</td><td>New Brunswick, NJ</td><td>NJ</td><td>3</td></tr>
-<tr data-s="NY"><td>100</td><td>Manhattan, NY</td><td>NY</td><td>42</td></tr>
-<tr data-s="NY"><td>101</td><td>Manhattan, NY</td><td>NY</td><td>22</td></tr>
-<tr data-s="NY"><td>102</td><td>Manhattan, NY</td><td>NY</td><td>5</td></tr>
-<tr data-s="NY"><td>103</td><td>Staten Island, NY</td><td>NY</td><td>13</td></tr>
-<tr data-s="NY"><td>104</td><td>Bronx, NY</td><td>NY</td><td>25</td></tr>
-<tr data-s="NY"><td>105</td><td>Mount Vernon, NY</td><td>NY</td><td>63</td></tr>
-<tr data-s="NY"><td>106</td><td>White Plains, NY</td><td>NY</td><td>6</td></tr>
-<tr data-s="NY"><td>107</td><td>Yonkers, NY</td><td>NY</td><td>9</td></tr>
-<tr data-s="NY"><td>108</td><td>New Rochelle, NY</td><td>NY</td><td>4</td></tr>
-<tr data-s="NY"><td>109</td><td>Kiryas Joel, NY</td><td>NY</td><td>59</td></tr>
-<tr data-s="NY"><td>110</td><td>Queens, NY</td><td>NY</td><td>14</td></tr>
-<tr data-s="NY"><td>111</td><td>Queens, NY</td><td>NY</td><td>7</td></tr>
-<tr data-s="NY"><td>112</td><td>Brooklyn, NY</td><td>NY</td><td>38</td></tr>
-<tr data-s="NY"><td>113</td><td>Queens, NY</td><td>NY</td><td>26</td></tr>
-<tr data-s="NY"><td>114</td><td>Queens, NY</td><td>NY</td><td>26</td></tr>
-<tr data-s="NY"><td>115</td><td>Hempstead, NY</td><td>NY</td><td>40</td></tr>
-<tr data-s="NY"><td>116</td><td>Queens, NY</td><td>NY</td><td>5</td></tr>
-<tr data-s="NY"><td>117</td><td>Lindenhurst, NY</td><td>NY</td><td>77</td></tr>
-<tr data-s="NY"><td>118</td><td>Plainview, NY</td><td>NY</td><td>3</td></tr>
-<tr data-s="NY"><td>119</td><td>Southampton, NY</td><td>NY</td><td>44</td></tr>
-<tr data-s="NY"><td>120</td><td>Amsterdam, NY</td><td>NY</td><td>66</td></tr>
-<tr data-s="NY"><td>121</td><td>Troy, NY</td><td>NY</td><td>68</td></tr>
-<tr data-s="NY"><td>122</td><td>Albany, NY</td><td>NY</td><td>12</td></tr>
-<tr data-s="NY"><td>123</td><td>Schenectady, NY</td><td>NY</td><td>8</td></tr>
-<tr data-s="NY"><td>124</td><td>Kingston, NY</td><td>NY</td><td>82</td></tr>
-<tr data-s="NY"><td>125</td><td>Newburgh, NY</td><td>NY</td><td>63</td></tr>
-<tr data-s="NY"><td>126</td><td>Poughkeepsie, NY</td><td>NY</td><td>3</td></tr>
-<tr data-s="NY"><td>127</td><td>Port Jervis, NY</td><td>NY</td><td>59</td></tr>
-<tr data-s="NY"><td>128</td><td>Saratoga Springs, NY</td><td>NY</td><td>65</td></tr>
-<tr data-s="NY"><td>129</td><td>Plattsburgh, NY</td><td>NY</td><td>72</td></tr>
-<tr data-s="NY"><td>130</td><td>Auburn, NY</td><td>NY</td><td>50</td></tr>
-<tr data-s="NY"><td>131</td><td>Oswego, NY</td><td>NY</td><td>51</td></tr>
-<tr data-s="NY"><td>132</td><td>Syracuse, NY</td><td>NY</td><td>17</td></tr>
-<tr data-s="NY"><td>133</td><td>Ilion, NY</td><td>NY</td><td>53</td></tr>
-<tr data-s="NY"><td>134</td><td>Rome, NY</td><td>NY</td><td>62</td></tr>
-<tr data-s="NY"><td>135</td><td>Utica, NY</td><td>NY</td><td>2</td></tr>
-<tr data-s="NY"><td>136</td><td>Watertown, NY</td><td>NY</td><td>83</td></tr>
-<tr data-s="NY"><td>137</td><td>Johnson City, NY</td><td>NY</td><td>39</td></tr>
-<tr data-s="NY"><td>138</td><td>Oneonta, NY</td><td>NY</td><td>41</td></tr>
-<tr data-s="NY"><td>139</td><td>Binghamton, NY</td><td>NY</td><td>5</td></tr>
-<tr data-s="NY"><td>140</td><td>Lockport, NY</td><td>NY</td><td>61</td></tr>
-<tr data-s="NY"><td>141</td><td>North Tonawanda, NY</td><td>NY</td><td>35</td></tr>
-<tr data-s="NY"><td>142</td><td>Buffalo, NY</td><td>NY</td><td>29</td></tr>
-<tr data-s="NY"><td>143</td><td>Niagara Falls, NY</td><td>NY</td><td>5</td></tr>
-<tr data-s="NY"><td>144</td><td>Geneva, NY</td><td>NY</td><td>45</td></tr>
-<tr data-s="NY"><td>145</td><td>Newark, NY</td><td>NY</td><td>56</td></tr>
-<tr data-s="NY"><td>146</td><td>Rochester, NY</td><td>NY</td><td>25</td></tr>
-<tr data-s="NY"><td>147</td><td>Jamestown, NY</td><td>NY</td><td>62</td></tr>
-<tr data-s="NY"><td>148</td><td>Ithaca, NY</td><td>NY</td><td>74</td></tr>
-<tr data-s="NY"><td>149</td><td>Elmira, NY</td><td>NY</td><td>4</td></tr>
-<tr data-s="PA"><td>150</td><td>New Kensington, PA</td><td>PA</td><td>71</td></tr>
-<tr data-s="PA"><td>151</td><td>Bethel Park, PA</td><td>PA</td><td>28</td></tr>
-<tr data-s="PA"><td>152</td><td>Pittsburgh, PA</td><td>PA</td><td>43</td></tr>
-<tr data-s="PA"><td>153</td><td>Washington, PA</td><td>PA</td><td>55</td></tr>
-<tr data-s="PA"><td>154</td><td>Uniontown, PA</td><td>PA</td><td>70</td></tr>
-<tr data-s="PA"><td>155</td><td>Somerset, PA</td><td>PA</td><td>37</td></tr>
-<tr data-s="PA"><td>156</td><td>Murrysville, PA</td><td>PA</td><td>72</td></tr>
-<tr data-s="PA"><td>157</td><td>Indiana, PA</td><td>PA</td><td>63</td></tr>
-<tr data-s="PA"><td>158</td><td>St. Marys, PA</td><td>PA</td><td>30</td></tr>
-<tr data-s="PA"><td>159</td><td>Johnstown, PA</td><td>PA</td><td>43</td></tr>
-<tr data-s="PA"><td>160</td><td>Butler, PA</td><td>PA</td><td>35</td></tr>
-<tr data-s="PA"><td>161</td><td>New Castle, PA</td><td>PA</td><td>42</td></tr>
-<tr data-s="PA"><td>162</td><td>Clarion, PA</td><td>PA</td><td>39</td></tr>
-<tr data-s="PA"><td>163</td><td>Meadville, PA</td><td>PA</td><td>43</td></tr>
-<tr data-s="PA"><td>164</td><td>Corry, PA</td><td>PA</td><td>33</td></tr>
-<tr data-s="PA"><td>165</td><td>Erie, PA</td><td>PA</td><td>14</td></tr>
-<tr data-s="PA"><td>166</td><td>Altoona, PA</td><td>PA</td><td>67</td></tr>
-<tr data-s="PA"><td>167</td><td>Bradford, PA</td><td>PA</td><td>22</td></tr>
-<tr data-s="PA"><td>168</td><td>State College, PA</td><td>PA</td><td>55</td></tr>
-<tr data-s="PA"><td>169</td><td>Wellsboro, PA</td><td>PA</td><td>32</td></tr>
-<tr data-s="PA"><td>170</td><td>Lebanon, PA</td><td>PA</td><td>86</td></tr>
-<tr data-s="PA"><td>171</td><td>Harrisburg, PA</td><td>PA</td><td>10</td></tr>
-<tr data-s="PA"><td>172</td><td>Chambersburg, PA</td><td>PA</td><td>49</td></tr>
-<tr data-s="PA"><td>173</td><td>Hanover, PA</td><td>PA</td><td>48</td></tr>
-<tr data-s="PA"><td>174</td><td>York, PA</td><td>PA</td><td>7</td></tr>
-<tr data-s="PA"><td>175</td><td>Ephrata, PA</td><td>PA</td><td>47</td></tr>
-<tr data-s="PA"><td>176</td><td>Lancaster, PA</td><td>PA</td><td>4</td></tr>
-<tr data-s="PA"><td>177</td><td>Williamsport, PA</td><td>PA</td><td>40</td></tr>
-<tr data-s="PA"><td>178</td><td>Bloomsburg, PA</td><td>PA</td><td>54</td></tr>
-<tr data-s="PA"><td>179</td><td>Pottsville, PA</td><td>PA</td><td>45</td></tr>
-<tr data-s="PA"><td>180</td><td>Bethlehem, PA</td><td>PA</td><td>55</td></tr>
-<tr data-s="PA"><td>181</td><td>Allentown, PA</td><td>PA</td><td>7</td></tr>
-<tr data-s="PA"><td>182</td><td>Hazleton, PA</td><td>PA</td><td>36</td></tr>
-<tr data-s="PA"><td>183</td><td>East Stroudsburg, PA</td><td>PA</td><td>36</td></tr>
-<tr data-s="PA"><td>184</td><td>Carbondale, PA</td><td>PA</td><td>51</td></tr>
-<tr data-s="PA"><td>185</td><td>Scranton, PA</td><td>PA</td><td>11</td></tr>
-<tr data-s="PA"><td>186</td><td>Nanticoke, PA</td><td>PA</td><td>36</td></tr>
-<tr data-s="PA"><td>187</td><td>Wilkes-Barre, PA</td><td>PA</td><td>8</td></tr>
-<tr data-s="PA"><td>188</td><td>Sayre, PA</td><td>PA</td><td>34</td></tr>
-<tr data-s="PA"><td>189</td><td>Quakertown, PA</td><td>PA</td><td>39</td></tr>
-<tr data-s="PA"><td>190</td><td>Chester, PA</td><td>PA</td><td>68</td></tr>
-<tr data-s="PA"><td>191</td><td>Philadelphia, PA</td><td>PA</td><td>50</td></tr>
-<tr data-s="PA"><td>193</td><td>West Chester, PA</td><td>PA</td><td>34</td></tr>
-<tr data-s="PA"><td>194</td><td>Norristown, PA</td><td>PA</td><td>32</td></tr>
-<tr data-s="PA"><td>195</td><td>Birdsboro, PA</td><td>PA</td><td>42</td></tr>
-<tr data-s="PA"><td>196</td><td>Reading, PA</td><td>PA</td><td>10</td></tr>
-<tr data-s="DE"><td>197</td><td>Newark, DE</td><td>DE</td><td>19</td></tr>
-<tr data-s="DE"><td>198</td><td>Wilmington, DE</td><td>DE</td><td>10</td></tr>
-<tr data-s="DE"><td>199</td><td>Dover, DE</td><td>DE</td><td>39</td></tr>
-<tr data-s="DC"><td>200</td><td>Washington, DC</td><td>DC</td><td>27</td></tr>
-<tr data-s="VA"><td>201</td><td>Leesburg, VA</td><td>VA</td><td>45</td></tr>
-<tr data-s="DC"><td>202</td><td>Washington, DC</td><td>DC</td><td>7</td></tr>
-<tr data-s="DC"><td>203</td><td>Washington, DC</td><td>DC</td><td>5</td></tr>
-<tr data-s="DC"><td>204</td><td>Washington, DC</td><td>DC</td><td>6</td></tr>
-<tr data-s="DC"><td>205</td><td>Washington, DC</td><td>DC</td><td>12</td></tr>
-<tr data-s="MD"><td>206</td><td>La Plata, MD</td><td>MD</td><td>61</td></tr>
-<tr data-s="MD"><td>207</td><td>Bowie, MD</td><td>MD</td><td>53</td></tr>
-<tr data-s="MD"><td>208</td><td>Gaithersburg, MD</td><td>MD</td><td>40</td></tr>
-<tr data-s="MD"><td>209</td><td>Takoma Park, MD</td><td>MD</td><td>8</td></tr>
-<tr data-s="MD"><td>210</td><td>Aberdeen, MD</td><td>MD</td><td>48</td></tr>
-<tr data-s="MD"><td>211</td><td>Westminster, MD</td><td>MD</td><td>30</td></tr>
-<tr data-s="MD"><td>212</td><td>Baltimore, MD</td><td>MD</td><td>43</td></tr>
-<tr data-s="MD"><td>214</td><td>Annapolis, MD</td><td>MD</td><td>5</td></tr>
-<tr data-s="MD"><td>215</td><td>Cumberland, MD</td><td>MD</td><td>23</td></tr>
-<tr data-s="MD"><td>216</td><td>Easton, MD</td><td>MD</td><td>58</td></tr>
-<tr data-s="MD"><td>217</td><td>Frederick, MD</td><td>MD</td><td>56</td></tr>
-<tr data-s="MD"><td>218</td><td>Salisbury, MD</td><td>MD</td><td>37</td></tr>
-<tr data-s="MD"><td>219</td><td>Elkton, MD</td><td>MD</td><td>15</td></tr>
-<tr data-s="VA"><td>220</td><td>Fairfax, VA</td><td>VA</td><td>19</td></tr>
-<tr data-s="VA"><td>221</td><td>Vienna, VA</td><td>VA</td><td>16</td></tr>
-<tr data-s="VA"><td>222</td><td>Alexandria, VA</td><td>VA</td><td>11</td></tr>
-<tr data-s="VA"><td>223</td><td>Alexandria, VA</td><td>VA</td><td>14</td></tr>
-<tr data-s="VA"><td>224</td><td>Fredericksburg, VA</td><td>VA</td><td>24</td></tr>
-<tr data-s="VA"><td>225</td><td>Tappahannock, VA</td><td>VA</td><td>25</td></tr>
-<tr data-s="VA"><td>226</td><td>Winchester, VA</td><td>VA</td><td>29</td></tr>
-<tr data-s="VA"><td>227</td><td>Culpeper, VA</td><td>VA</td><td>35</td></tr>
-<tr data-s="VA"><td>228</td><td>Harrisonburg, VA</td><td>VA</td><td>28</td></tr>
-<tr data-s="VA"><td>229</td><td>Charlottesville, VA</td><td>VA</td><td>40</td></tr>
-<tr data-s="VA"><td>230</td><td>Ashland, VA</td><td>VA</td><td>48</td></tr>
-<tr data-s="VA"><td>231</td><td>Williamsburg, VA</td><td>VA</td><td>45</td></tr>
-<tr data-s="VA"><td>232</td><td>Richmond, VA</td><td>VA</td><td>23</td></tr>
-<tr data-s="VA"><td>233</td><td>Chesapeake, VA</td><td>VA</td><td>29</td></tr>
-<tr data-s="VA"><td>234</td><td>Virginia Beach, VA</td><td>VA</td><td>45</td></tr>
-<tr data-s="VA"><td>235</td><td>Norfolk, VA</td><td>VA</td><td>14</td></tr>
-<tr data-s="VA"><td>236</td><td>Newport News, VA</td><td>VA</td><td>24</td></tr>
-<tr data-s="VA"><td>237</td><td>Portsmouth, VA</td><td>VA</td><td>7</td></tr>
-<tr data-s="VA"><td>238</td><td>Petersburg, VA</td><td>VA</td><td>55</td></tr>
-<tr data-s="VA"><td>239</td><td>Farmville, VA</td><td>VA</td><td>36</td></tr>
-<tr data-s="VA"><td>240</td><td>Roanoke, VA</td><td>VA</td><td>43</td></tr>
-<tr data-s="VA"><td>241</td><td>Salem, VA</td><td>VA</td><td>40</td></tr>
-<tr data-s="VA"><td>242</td><td>Bristol, VA</td><td>VA</td><td>44</td></tr>
-<tr data-s="VA"><td>243</td><td>Pulaski, VA</td><td>VA</td><td>40</td></tr>
-<tr data-s="VA"><td>244</td><td>Staunton, VA</td><td>VA</td><td>43</td></tr>
-<tr data-s="VA"><td>245</td><td>Lynchburg, VA</td><td>VA</td><td>56</td></tr>
-<tr data-s="VA"><td>246</td><td>Richlands, VA</td><td>VA</td><td>25</td></tr>
-<tr data-s="WV"><td>247</td><td>Bluefield, WV</td><td>WV</td><td>17</td></tr>
-<tr data-s="WV"><td>248</td><td>Welch, WV</td><td>WV</td><td>55</td></tr>
-<tr data-s="WV"><td>249</td><td>Lewisburg, WV</td><td>WV</td><td>35</td></tr>
-<tr data-s="WV"><td>250</td><td>Dunbar, WV</td><td>WV</td><td>50</td></tr>
-<tr data-s="WV"><td>251</td><td>St. Albans, WV</td><td>WV</td><td>52</td></tr>
-<tr data-s="WV"><td>252</td><td>Ripley, WV</td><td>WV</td><td>40</td></tr>
-<tr data-s="WV"><td>253</td><td>Charleston, WV</td><td>WV</td><td>14</td></tr>
-<tr data-s="WV"><td>254</td><td>Martinsburg, WV</td><td>WV</td><td>24</td></tr>
-<tr data-s="WV"><td>255</td><td>Hurricane, WV</td><td>WV</td><td>40</td></tr>
-<tr data-s="WV"><td>256</td><td>Williamson, WV</td><td>WV</td><td>43</td></tr>
-<tr data-s="WV"><td>257</td><td>Huntington, WV</td><td>WV</td><td>6</td></tr>
-<tr data-s="WV"><td>258</td><td>Beckley, WV</td><td>WV</td><td>44</td></tr>
-<tr data-s="WV"><td>259</td><td>Oak Hill, WV</td><td>WV</td><td>37</td></tr>
-<tr data-s="WV"><td>260</td><td>Wheeling, WV</td><td>WV</td><td>24</td></tr>
-<tr data-s="WV"><td>261</td><td>Parkersburg, WV</td><td>WV</td><td>33</td></tr>
-<tr data-s="WV"><td>262</td><td>Elkins, WV</td><td>WV</td><td>52</td></tr>
-<tr data-s="WV"><td>263</td><td>Clarksburg, WV</td><td>WV</td><td>31</td></tr>
-<tr data-s="WV"><td>264</td><td>Weston, WV</td><td>WV</td><td>29</td></tr>
-<tr data-s="WV"><td>265</td><td>Morgantown, WV</td><td>WV</td><td>37</td></tr>
-<tr data-s="WV"><td>266</td><td>Summersville, WV</td><td>WV</td><td>28</td></tr>
-<tr data-s="WV"><td>267</td><td>Keyser, WV</td><td>WV</td><td>23</td></tr>
-<tr data-s="WV"><td>268</td><td>Moorefield, WV</td><td>WV</td><td>24</td></tr>
-<tr data-s="NC"><td>270</td><td>Clemmons, NC</td><td>NC</td><td>34</td></tr>
-<tr data-s="NC"><td>271</td><td>Winston-Salem, NC</td><td>NC</td><td>9</td></tr>
-<tr data-s="NC"><td>272</td><td>High Point, NC</td><td>NC</td><td>44</td></tr>
-<tr data-s="NC"><td>273</td><td>Sanford, NC</td><td>NC</td><td>36</td></tr>
-<tr data-s="NC"><td>274</td><td>Greensboro, NC</td><td>NC</td><td>11</td></tr>
-<tr data-s="NC"><td>275</td><td>Cary, NC</td><td>NC</td><td>72</td></tr>
-<tr data-s="NC"><td>276</td><td>Raleigh, NC</td><td>NC</td><td>17</td></tr>
-<tr data-s="NC"><td>277</td><td>Durham, NC</td><td>NC</td><td>9</td></tr>
-<tr data-s="NC"><td>278</td><td>Greenville, NC</td><td>NC</td><td>83</td></tr>
-<tr data-s="NC"><td>279</td><td>Elizabeth City, NC</td><td>NC</td><td>58</td></tr>
-<tr data-s="NC"><td>280</td><td>Concord, NC</td><td>NC</td><td>49</td></tr>
-<tr data-s="NC"><td>281</td><td>Mooresville, NC</td><td>NC</td><td>43</td></tr>
-<tr data-s="NC"><td>282</td><td>Charlotte, NC</td><td>NC</td><td>29</td></tr>
-<tr data-s="NC"><td>283</td><td>Fayetteville, NC</td><td>NC</td><td>77</td></tr>
-<tr data-s="NC"><td>284</td><td>Wilmington, NC</td><td>NC</td><td>55</td></tr>
-<tr data-s="NC"><td>285</td><td>Jacksonville, NC</td><td>NC</td><td>62</td></tr>
-<tr data-s="NC"><td>286</td><td>Hickory, NC</td><td>NC</td><td>79</td></tr>
-<tr data-s="NC"><td>287</td><td>Hendersonville, NC</td><td>NC</td><td>75</td></tr>
-<tr data-s="NC"><td>288</td><td>Asheville, NC</td><td>NC</td><td>5</td></tr>
-<tr data-s="NC"><td>289</td><td>Andrews, NC</td><td>NC</td><td>6</td></tr>
-<tr data-s="SC"><td>290</td><td>Lexington, SC</td><td>SC</td><td>49</td></tr>
-<tr data-s="SC"><td>291</td><td>Sumter, SC</td><td>SC</td><td>47</td></tr>
-<tr data-s="SC"><td>292</td><td>Columbia, SC</td><td>SC</td><td>13</td></tr>
-<tr data-s="SC"><td>293</td><td>Spartanburg, SC</td><td>SC</td><td>45</td></tr>
-<tr data-s="SC"><td>294</td><td>Charleston, SC</td><td>SC</td><td>57</td></tr>
-<tr data-s="SC"><td>295</td><td>Florence, SC</td><td>SC</td><td>57</td></tr>
-<tr data-s="SC"><td>296</td><td>Greenville, SC</td><td>SC</td><td>65</td></tr>
-<tr data-s="SC"><td>297</td><td>Rock Hill, SC</td><td>SC</td><td>25</td></tr>
-<tr data-s="SC"><td>298</td><td>Aiken, SC</td><td>SC</td><td>35</td></tr>
-<tr data-s="SC"><td>299</td><td>Hilton Head Island, SC</td><td>SC</td><td>31</td></tr>
-<tr data-s="GA"><td>300</td><td>Roswell, GA</td><td>GA</td><td>62</td></tr>
-<tr data-s="GA"><td>301</td><td>Rome, GA</td><td>GA</td><td>57</td></tr>
-<tr data-s="GA"><td>302</td><td>South Fulton, GA</td><td>GA</td><td>56</td></tr>
-<tr data-s="GA"><td>303</td><td>Atlanta, GA</td><td>GA</td><td>40</td></tr>
-<tr data-s="GA"><td>304</td><td>Statesboro, GA</td><td>GA</td><td>43</td></tr>
-<tr data-s="GA"><td>305</td><td>Gainesville, GA</td><td>GA</td><td>63</td></tr>
-<tr data-s="GA"><td>306</td><td>Athens, GA</td><td>GA</td><td>44</td></tr>
-<tr data-s="GA"><td>307</td><td>Dalton, GA</td><td>GA</td><td>32</td></tr>
-<tr data-s="GA"><td>308</td><td>Augusta, GA</td><td>GA</td><td>22</td></tr>
-<tr data-s="GA"><td>309</td><td>Augusta, GA</td><td>GA</td><td>7</td></tr>
-<tr data-s="GA"><td>310</td><td>Warner Robins, GA</td><td>GA</td><td>84</td></tr>
-<tr data-s="GA"><td>312</td><td>Macon, GA</td><td>GA</td><td>10</td></tr>
-<tr data-s="GA"><td>313</td><td>Hinesville, GA</td><td>GA</td><td>24</td></tr>
-<tr data-s="GA"><td>314</td><td>Savannah, GA</td><td>GA</td><td>12</td></tr>
-<tr data-s="GA"><td>315</td><td>St. Marys, GA</td><td>GA</td><td>47</td></tr>
-<tr data-s="GA"><td>316</td><td>Valdosta, GA</td><td>GA</td><td>31</td></tr>
-<tr data-s="GA"><td>317</td><td>Albany, GA</td><td>GA</td><td>52</td></tr>
-<tr data-s="GA"><td>318</td><td>Columbus, GA</td><td>GA</td><td>27</td></tr>
-<tr data-s="GA"><td>319</td><td>Columbus, GA</td><td>GA</td><td>7</td></tr>
-<tr data-s="FL"><td>320</td><td>St. Augustine, FL</td><td>FL</td><td>46</td></tr>
-<tr data-s="FL"><td>321</td><td>Palm Coast, FL</td><td>FL</td><td>45</td></tr>
-<tr data-s="FL"><td>322</td><td>Jacksonville, FL</td><td>FL</td><td>37</td></tr>
-<tr data-s="FL"><td>323</td><td>Tallahassee, FL</td><td>FL</td><td>43</td></tr>
-<tr data-s="FL"><td>324</td><td>Panama City, FL</td><td>FL</td><td>43</td></tr>
-<tr data-s="FL"><td>325</td><td>Pensacola, FL</td><td>FL</td><td>41</td></tr>
-<tr data-s="FL"><td>326</td><td>Gainesville, FL</td><td>FL</td><td>43</td></tr>
-<tr data-s="FL"><td>327</td><td>Deltona, FL</td><td>FL</td><td>44</td></tr>
-<tr data-s="FL"><td>328</td><td>Orlando, FL</td><td>FL</td><td>34</td></tr>
-<tr data-s="FL"><td>329</td><td>Palm Bay, FL</td><td>FL</td><td>34</td></tr>
-<tr data-s="FL"><td>330</td><td>Hialeah, FL</td><td>FL</td><td>51</td></tr>
-<tr data-s="FL"><td>331</td><td>Miami, FL</td><td>FL</td><td>63</td></tr>
-<tr data-s="FL"><td>333</td><td>Fort Lauderdale, FL</td><td>FL</td><td>28</td></tr>
-<tr data-s="FL"><td>334</td><td>West Palm Beach, FL</td><td>FL</td><td>57</td></tr>
-<tr data-s="FL"><td>335</td><td>Plant City, FL</td><td>FL</td><td>44</td></tr>
-<tr data-s="FL"><td>336</td><td>Tampa, FL</td><td>FL</td><td>27</td></tr>
-<tr data-s="FL"><td>337</td><td>St. Petersburg, FL</td><td>FL</td><td>39</td></tr>
-<tr data-s="FL"><td>338</td><td>Lakeland, FL</td><td>FL</td><td>52</td></tr>
-<tr data-s="FL"><td>339</td><td>Cape Coral, FL</td><td>FL</td><td>49</td></tr>
-<tr data-s="FL"><td>341</td><td>Bonita Springs, FL</td><td>FL</td><td>24</td></tr>
-<tr data-s="FL"><td>342</td><td>North Port, FL</td><td>FL</td><td>48</td></tr>
-<tr data-s="FL"><td>344</td><td>Ocala, FL</td><td>FL</td><td>34</td></tr>
-<tr data-s="FL"><td>346</td><td>Dunedin, FL</td><td>FL</td><td>33</td></tr>
-<tr data-s="FL"><td>347</td><td>Kissimmee, FL</td><td>FL</td><td>32</td></tr>
-<tr data-s="FL"><td>349</td><td>Port St. Lucie, FL</td><td>FL</td><td>22</td></tr>
-<tr data-s="AL"><td>350</td><td>Alabaster, AL</td><td>AL</td><td>57</td></tr>
-<tr data-s="AL"><td>351</td><td>Trussville, AL</td><td>AL</td><td>42</td></tr>
-<tr data-s="AL"><td>352</td><td>Birmingham, AL</td><td>AL</td><td>31</td></tr>
-<tr data-s="AL"><td>354</td><td>Tuscaloosa, AL</td><td>AL</td><td>34</td></tr>
-<tr data-s="AL"><td>355</td><td>Jasper, AL</td><td>AL</td><td>41</td></tr>
-<tr data-s="AL"><td>356</td><td>Decatur, AL</td><td>AL</td><td>37</td></tr>
-<tr data-s="AL"><td>357</td><td>Huntsville, AL</td><td>AL</td><td>32</td></tr>
-<tr data-s="AL"><td>358</td><td>Huntsville, AL</td><td>AL</td><td>11</td></tr>
-<tr data-s="AL"><td>359</td><td>Gadsden, AL</td><td>AL</td><td>39</td></tr>
-<tr data-s="AL"><td>360</td><td>Prattville, AL</td><td>AL</td><td>57</td></tr>
-<tr data-s="AL"><td>361</td><td>Montgomery, AL</td><td>AL</td><td>16</td></tr>
-<tr data-s="AL"><td>362</td><td>Oxford, AL</td><td>AL</td><td>28</td></tr>
-<tr data-s="AL"><td>363</td><td>Dothan, AL</td><td>AL</td><td>34</td></tr>
-<tr data-s="AL"><td>364</td><td>Andalusia, AL</td><td>AL</td><td>32</td></tr>
-<tr data-s="AL"><td>365</td><td>Daphne, AL</td><td>AL</td><td>60</td></tr>
-<tr data-s="AL"><td>366</td><td>Mobile, AL</td><td>AL</td><td>21</td></tr>
-<tr data-s="AL"><td>367</td><td>Selma, AL</td><td>AL</td><td>44</td></tr>
-<tr data-s="AL"><td>368</td><td>Auburn, AL</td><td>AL</td><td>27</td></tr>
-<tr data-s="AL"><td>369</td><td>York, AL</td><td>AL</td><td>13</td></tr>
-<tr data-s="TN"><td>370</td><td>Nashville, TN</td><td>TN</td><td>64</td></tr>
-<tr data-s="TN"><td>371</td><td>Murfreesboro, TN</td><td>TN</td><td>47</td></tr>
-<tr data-s="TN"><td>372</td><td>Nashville, TN</td><td>TN</td><td>23</td></tr>
-<tr data-s="TN"><td>373</td><td>Cleveland, TN</td><td>TN</td><td>77</td></tr>
-<tr data-s="TN"><td>374</td><td>Chattanooga, TN</td><td>TN</td><td>16</td></tr>
-<tr data-s="TN"><td>376</td><td>Johnson City, TN</td><td>TN</td><td>33</td></tr>
-<tr data-s="TN"><td>377</td><td>Greeneville, TN</td><td>TN</td><td>48</td></tr>
-<tr data-s="TN"><td>378</td><td>Maryville, TN</td><td>TN</td><td>58</td></tr>
-<tr data-s="TN"><td>379</td><td>Knoxville, TN</td><td>TN</td><td>19</td></tr>
-<tr data-s="TN"><td>380</td><td>Collierville, TN</td><td>TN</td><td>50</td></tr>
-<tr data-s="TN"><td>381</td><td>Memphis, TN</td><td>TN</td><td>31</td></tr>
-<tr data-s="TN"><td>382</td><td>Union City, TN</td><td>TN</td><td>28</td></tr>
-<tr data-s="TN"><td>383</td><td>Jackson, TN</td><td>TN</td><td>61</td></tr>
-<tr data-s="TN"><td>384</td><td>Columbia, TN</td><td>TN</td><td>34</td></tr>
-<tr data-s="TN"><td>385</td><td>Cookeville, TN</td><td>TN</td><td>47</td></tr>
-<tr data-s="MS"><td>386</td><td>Southaven, MS</td><td>MS</td><td>53</td></tr>
-<tr data-s="MS"><td>387</td><td>Greenville, MS</td><td>MS</td><td>40</td></tr>
-<tr data-s="MS"><td>388</td><td>Tupelo, MS</td><td>MS</td><td>41</td></tr>
-<tr data-s="MS"><td>389</td><td>Greenwood, MS</td><td>MS</td><td>37</td></tr>
-<tr data-s="MS"><td>390</td><td>Clinton, MS</td><td>MS</td><td>36</td></tr>
-<tr data-s="MS"><td>391</td><td>Madison, MS</td><td>MS</td><td>43</td></tr>
-<tr data-s="MS"><td>392</td><td>Jackson, MS</td><td>MS</td><td>17</td></tr>
-<tr data-s="MS"><td>393</td><td>Meridian, MS</td><td>MS</td><td>40</td></tr>
-<tr data-s="MS"><td>394</td><td>Hattiesburg, MS</td><td>MS</td><td>36</td></tr>
-<tr data-s="MS"><td>395</td><td>Gulfport, MS</td><td>MS</td><td>28</td></tr>
-<tr data-s="MS"><td>396</td><td>McComb, MS</td><td>MS</td><td>26</td></tr>
-<tr data-s="MS"><td>397</td><td>Starkville, MS</td><td>MS</td><td>30</td></tr>
-<tr data-s="GA"><td>398</td><td>Bainbridge, GA</td><td>GA</td><td>31</td></tr>
-<tr data-s="KY"><td>400</td><td>Louisville, KY</td><td>KY</td><td>49</td></tr>
-<tr data-s="KY"><td>401</td><td>Louisville, KY</td><td>KY</td><td>31</td></tr>
-<tr data-s="KY"><td>402</td><td>Louisville, KY</td><td>KY</td><td>34</td></tr>
-<tr data-s="KY"><td>403</td><td>Georgetown, KY</td><td>KY</td><td>40</td></tr>
-<tr data-s="KY"><td>404</td><td>Richmond, KY</td><td>KY</td><td>25</td></tr>
-<tr data-s="KY"><td>405</td><td>Lexington, KY</td><td>KY</td><td>16</td></tr>
-<tr data-s="KY"><td>406</td><td>Frankfort, KY</td><td>KY</td><td>1</td></tr>
-<tr data-s="KY"><td>407</td><td>Corbin, KY</td><td>KY</td><td>11</td></tr>
-<tr data-s="KY"><td>408</td><td>Harlan, KY</td><td>KY</td><td>37</td></tr>
-<tr data-s="KY TN"><td>409</td><td>Middlesborough, KY</td><td>KY, TN</td><td>30</td></tr>
-<tr data-s="KY"><td>410</td><td>Covington, KY</td><td>KY</td><td>53</td></tr>
-<tr data-s="KY"><td>411</td><td>Ashland, KY</td><td>KY</td><td>27</td></tr>
-<tr data-s="KY"><td>412</td><td>Paintsville, KY</td><td>KY</td><td>29</td></tr>
-<tr data-s="KY"><td>413</td><td>Jackson, KY</td><td>KY</td><td>19</td></tr>
-<tr data-s="KY"><td>414</td><td>West Liberty, KY</td><td>KY</td><td>6</td></tr>
-<tr data-s="KY"><td>415</td><td>Pikeville, KY</td><td>KY</td><td>38</td></tr>
-<tr data-s="KY"><td>416</td><td>Prestonsburg, KY</td><td>KY</td><td>34</td></tr>
-<tr data-s="KY"><td>417</td><td>Hazard, KY</td><td>KY</td><td>33</td></tr>
-<tr data-s="KY"><td>418</td><td>Whitesburg, KY</td><td>KY</td><td>33</td></tr>
-<tr data-s="KY"><td>420</td><td>Paducah, KY</td><td>KY</td><td>48</td></tr>
-<tr data-s="KY"><td>421</td><td>Bowling Green, KY</td><td>KY</td><td>28</td></tr>
-<tr data-s="KY"><td>422</td><td>Hopkinsville, KY</td><td>KY</td><td>30</td></tr>
-<tr data-s="KY"><td>423</td><td>Owensboro, KY</td><td>KY</td><td>40</td></tr>
-<tr data-s="KY"><td>424</td><td>Henderson, KY</td><td>KY</td><td>28</td></tr>
-<tr data-s="KY"><td>425</td><td>Somerset, KY</td><td>KY</td><td>14</td></tr>
-<tr data-s="KY"><td>426</td><td>Monticello, KY</td><td>KY</td><td>12</td></tr>
-<tr data-s="KY"><td>427</td><td>Elizabethtown, KY</td><td>KY</td><td>34</td></tr>
-<tr data-s="OH"><td>430</td><td>Columbus, OH</td><td>OH</td><td>62</td></tr>
-<tr data-s="OH"><td>431</td><td>Columbus, OH</td><td>OH</td><td>46</td></tr>
-<tr data-s="OH"><td>432</td><td>Columbus, OH</td><td>OH</td><td>30</td></tr>
-<tr data-s="OH"><td>433</td><td>Marion, OH</td><td>OH</td><td>40</td></tr>
-<tr data-s="OH"><td>434</td><td>Bowling Green, OH</td><td>OH</td><td>43</td></tr>
-<tr data-s="OH"><td>435</td><td>Perrysburg, OH</td><td>OH</td><td>53</td></tr>
-<tr data-s="OH"><td>436</td><td>Toledo, OH</td><td>OH</td><td>17</td></tr>
-<tr data-s="OH"><td>437</td><td>Zanesville, OH</td><td>OH</td><td>56</td></tr>
-<tr data-s="OH"><td>438</td><td>Coshocton, OH</td><td>OH</td><td>17</td></tr>
-<tr data-s="OH"><td>439</td><td>Steubenville, OH</td><td>OH</td><td>55</td></tr>
-<tr data-s="OH"><td>440</td><td>Lorain, OH</td><td>OH</td><td>57</td></tr>
-<tr data-s="OH"><td>441</td><td>Cleveland, OH</td><td>OH</td><td>48</td></tr>
-<tr data-s="OH"><td>442</td><td>Cuyahoga Falls, OH</td><td>OH</td><td>44</td></tr>
-<tr data-s="OH"><td>443</td><td>Akron, OH</td><td>OH</td><td>18</td></tr>
-<tr data-s="OH"><td>444</td><td>Warren, OH</td><td>OH</td><td>52</td></tr>
-<tr data-s="OH"><td>445</td><td>Youngstown, OH</td><td>OH</td><td>13</td></tr>
-<tr data-s="OH"><td>446</td><td>Massillon, OH</td><td>OH</td><td>72</td></tr>
-<tr data-s="OH"><td>447</td><td>Canton, OH</td><td>OH</td><td>14</td></tr>
-<tr data-s="OH"><td>448</td><td>Sandusky, OH</td><td>OH</td><td>56</td></tr>
-<tr data-s="OH"><td>449</td><td>Mansfield, OH</td><td>OH</td><td>7</td></tr>
-<tr data-s="OH"><td>450</td><td>Hamilton, OH</td><td>OH</td><td>33</td></tr>
-<tr data-s="OH"><td>451</td><td>Loveland, OH</td><td>OH</td><td>48</td></tr>
-<tr data-s="OH"><td>452</td><td>Cincinnati, OH</td><td>OH</td><td>46</td></tr>
-<tr data-s="OH"><td>453</td><td>Fairborn, OH</td><td>OH</td><td>77</td></tr>
-<tr data-s="OH"><td>454</td><td>Dayton, OH</td><td>OH</td><td>30</td></tr>
-<tr data-s="OH"><td>455</td><td>Springfield, OH</td><td>OH</td><td>6</td></tr>
-<tr data-s="OH"><td>456</td><td>Chillicothe, OH</td><td>OH</td><td>64</td></tr>
-<tr data-s="OH"><td>457</td><td>Athens, OH</td><td>OH</td><td>47</td></tr>
-<tr data-s="OH"><td>458</td><td>Findlay, OH</td><td>OH</td><td>82</td></tr>
-<tr data-s="IN"><td>460</td><td>Fishers, IN</td><td>IN</td><td>44</td></tr>
-<tr data-s="IN"><td>461</td><td>Greenwood, IN</td><td>IN</td><td>62</td></tr>
-<tr data-s="IN"><td>462</td><td>Indianapolis, IN</td><td>IN</td><td>38</td></tr>
-<tr data-s="IN"><td>463</td><td>Hammond, IN</td><td>IN</td><td>45</td></tr>
-<tr data-s="IN"><td>464</td><td>Gary, IN</td><td>IN</td><td>9</td></tr>
-<tr data-s="IN"><td>465</td><td>Elkhart, IN</td><td>IN</td><td>48</td></tr>
-<tr data-s="IN"><td>466</td><td>South Bend, IN</td><td>IN</td><td>11</td></tr>
-<tr data-s="IN"><td>467</td><td>Huntington, IN</td><td>IN</td><td>62</td></tr>
-<tr data-s="IN"><td>468</td><td>Fort Wayne, IN</td><td>IN</td><td>16</td></tr>
-<tr data-s="IN"><td>469</td><td>Kokomo, IN</td><td>IN</td><td>62</td></tr>
-<tr data-s="IN"><td>470</td><td>Batesville, IN</td><td>IN</td><td>29</td></tr>
-<tr data-s="IN"><td>471</td><td>Jeffersonville, IN</td><td>IN</td><td>45</td></tr>
-<tr data-s="IN"><td>472</td><td>Columbus, IN</td><td>IN</td><td>33</td></tr>
-<tr data-s="IN"><td>473</td><td>Muncie, IN</td><td>IN</td><td>59</td></tr>
-<tr data-s="IN"><td>474</td><td>Bloomington, IN</td><td>IN</td><td>43</td></tr>
-<tr data-s="IN"><td>475</td><td>Vincennes, IN</td><td>IN</td><td>52</td></tr>
-<tr data-s="IN"><td>476</td><td>Princeton, IN</td><td>IN</td><td>26</td></tr>
-<tr data-s="IN"><td>477</td><td>Evansville, IN</td><td>IN</td><td>9</td></tr>
-<tr data-s="IN"><td>478</td><td>Terre Haute, IN</td><td>IN</td><td>49</td></tr>
-<tr data-s="IN"><td>479</td><td>Lafayette, IN</td><td>IN</td><td>65</td></tr>
-<tr data-s="MI"><td>480</td><td>Warren, MI</td><td>MI</td><td>69</td></tr>
-<tr data-s="MI"><td>481</td><td>Ann Arbor, MI</td><td>MI</td><td>70</td></tr>
-<tr data-s="MI"><td>482</td><td>Detroit, MI</td><td>MI</td><td>39</td></tr>
-<tr data-s="MI"><td>483</td><td>Sterling Heights, MI</td><td>MI</td><td>51</td></tr>
-<tr data-s="MI"><td>484</td><td>Fenton, MI</td><td>MI</td><td>59</td></tr>
-<tr data-s="MI"><td>485</td><td>Flint, MI</td><td>MI</td><td>10</td></tr>
-<tr data-s="MI"><td>486</td><td>Saginaw, MI</td><td>MI</td><td>51</td></tr>
-<tr data-s="MI"><td>487</td><td>Bay City, MI</td><td>MI</td><td>50</td></tr>
-<tr data-s="MI"><td>488</td><td>East Lansing, MI</td><td>MI</td><td>79</td></tr>
-<tr data-s="MI"><td>489</td><td>Lansing, MI</td><td>MI</td><td>7</td></tr>
-<tr data-s="MI"><td>490</td><td>Kalamazoo, MI</td><td>MI</td><td>79</td></tr>
-<tr data-s="MI"><td>491</td><td>Niles, MI</td><td>MI</td><td>20</td></tr>
-<tr data-s="MI"><td>492</td><td>Jackson, MI</td><td>MI</td><td>58</td></tr>
-<tr data-s="MI"><td>493</td><td>Big Rapids, MI</td><td>MI</td><td>42</td></tr>
-<tr data-s="MI"><td>494</td><td>Muskegon, MI</td><td>MI</td><td>50</td></tr>
-<tr data-s="MI"><td>495</td><td>Grand Rapids, MI</td><td>MI</td><td>14</td></tr>
-<tr data-s="MI"><td>496</td><td>Traverse City, MI</td><td>MI</td><td>67</td></tr>
-<tr data-s="MI"><td>497</td><td>Sault Ste. Marie, MI</td><td>MI</td><td>66</td></tr>
-<tr data-s="MI"><td>498</td><td>Marquette, MI</td><td>MI</td><td>65</td></tr>
-<tr data-s="MI"><td>499</td><td>Houghton, MI</td><td>MI</td><td>46</td></tr>
-<tr data-s="IA"><td>500</td><td>Ankeny, IA</td><td>IA</td><td>63</td></tr>
-<tr data-s="IA"><td>501</td><td>Marshalltown, IA</td><td>IA</td><td>69</td></tr>
-<tr data-s="IA"><td>502</td><td>West Des Moines, IA</td><td>IA</td><td>64</td></tr>
-<tr data-s="IA"><td>503</td><td>Des Moines, IA</td><td>IA</td><td>17</td></tr>
-<tr data-s="IA"><td>504</td><td>Mason City, IA</td><td>IA</td><td>55</td></tr>
-<tr data-s="IA"><td>505</td><td>Fort Dodge, IA</td><td>IA</td><td>74</td></tr>
-<tr data-s="IA"><td>506</td><td>Cedar Falls, IA</td><td>IA</td><td>68</td></tr>
-<tr data-s="IA"><td>507</td><td>Waterloo, IA</td><td>IA</td><td>4</td></tr>
-<tr data-s="IA"><td>508</td><td>Creston, IA</td><td>IA</td><td>28</td></tr>
-<tr data-s="IA SD"><td>510</td><td>Le Mars, IA</td><td>IA, SD</td><td>55</td></tr>
-<tr data-s="IA"><td>511</td><td>Sioux City, IA</td><td>IA</td><td>8</td></tr>
-<tr data-s="IA"><td>512</td><td>Sioux Center, IA</td><td>IA</td><td>20</td></tr>
-<tr data-s="IA"><td>513</td><td>Spencer, IA</td><td>IA</td><td>23</td></tr>
-<tr data-s="IA"><td>514</td><td>Carroll, IA</td><td>IA</td><td>32</td></tr>
-<tr data-s="IA"><td>515</td><td>Council Bluffs, IA</td><td>IA</td><td>54</td></tr>
-<tr data-s="IA MO"><td>516</td><td>Clarinda, IA</td><td>IA, MO</td><td>20</td></tr>
-<tr data-s="IA"><td>520</td><td>Dubuque, IA</td><td>IA</td><td>44</td></tr>
-<tr data-s="IA"><td>521</td><td>Decorah, IA</td><td>IA</td><td>32</td></tr>
-<tr data-s="IA"><td>522</td><td>Iowa City, IA</td><td>IA</td><td>47</td></tr>
-<tr data-s="IA"><td>523</td><td>Marion, IA</td><td>IA</td><td>53</td></tr>
-<tr data-s="IA"><td>524</td><td>Cedar Rapids, IA</td><td>IA</td><td>6</td></tr>
-<tr data-s="IA"><td>525</td><td>Ottumwa, IA</td><td>IA</td><td>50</td></tr>
-<tr data-s="IA MO"><td>526</td><td>Burlington, IA</td><td>IA, MO</td><td>34</td></tr>
-<tr data-s="IA"><td>527</td><td>Bettendorf, IA</td><td>IA</td><td>44</td></tr>
-<tr data-s="IA"><td>528</td><td>Davenport, IA</td><td>IA</td><td>6</td></tr>
-<tr data-s="WI"><td>530</td><td>Sheboygan, WI</td><td>WI</td><td>75</td></tr>
-<tr data-s="WI"><td>531</td><td>Kenosha, WI</td><td>WI</td><td>55</td></tr>
-<tr data-s="WI"><td>532</td><td>Milwaukee, WI</td><td>WI</td><td>30</td></tr>
-<tr data-s="WI"><td>534</td><td>Racine, WI</td><td>WI</td><td>5</td></tr>
-<tr data-s="WI"><td>535</td><td>Janesville, WI</td><td>WI</td><td>81</td></tr>
-<tr data-s="WI"><td>537</td><td>Madison, WI</td><td>WI</td><td>14</td></tr>
-<tr data-s="WI"><td>538</td><td>Platteville, WI</td><td>WI</td><td>21</td></tr>
-<tr data-s="WI"><td>539</td><td>Beaver Dam, WI</td><td>WI</td><td>48</td></tr>
-<tr data-s="WI"><td>540</td><td>River Falls, WI</td><td>WI</td><td>24</td></tr>
-<tr data-s="WI"><td>541</td><td>De Pere, WI</td><td>WI</td><td>54</td></tr>
-<tr data-s="WI"><td>542</td><td>Manitowoc, WI</td><td>WI</td><td>27</td></tr>
-<tr data-s="WI"><td>543</td><td>Green Bay, WI</td><td>WI</td><td>7</td></tr>
-<tr data-s="WI"><td>544</td><td>Wausau, WI</td><td>WI</td><td>77</td></tr>
-<tr data-s="WI"><td>545</td><td>Rhinelander, WI</td><td>WI</td><td>45</td></tr>
-<tr data-s="WI"><td>546</td><td>La Crosse, WI</td><td>WI</td><td>53</td></tr>
-<tr data-s="WI"><td>547</td><td>Eau Claire, WI</td><td>WI</td><td>49</td></tr>
-<tr data-s="WI"><td>548</td><td>Superior, WI</td><td>WI</td><td>62</td></tr>
-<tr data-s="WI"><td>549</td><td>Appleton, WI</td><td>WI</td><td>56</td></tr>
-<tr data-s="MN"><td>550</td><td>Lakeville, MN</td><td>MN</td><td>69</td></tr>
-<tr data-s="MN"><td>551</td><td>St. Paul, MN</td><td>MN</td><td>32</td></tr>
-<tr data-s="MN"><td>553</td><td>Maple Grove, MN</td><td>MN</td><td>86</td></tr>
-<tr data-s="MN"><td>554</td><td>Minneapolis, MN</td><td>MN</td><td>51</td></tr>
-<tr data-s="MN"><td>556</td><td>Two Harbors, MN</td><td>MN</td><td>13</td></tr>
-<tr data-s="MN"><td>557</td><td>Hibbing, MN</td><td>MN</td><td>69</td></tr>
-<tr data-s="MN"><td>558</td><td>Duluth, MN</td><td>MN</td><td>11</td></tr>
-<tr data-s="MN"><td>559</td><td>Rochester, MN</td><td>MN</td><td>71</td></tr>
-<tr data-s="MN"><td>560</td><td>Mankato, MN</td><td>MN</td><td>71</td></tr>
-<tr data-s="MN"><td>561</td><td>Worthington, MN</td><td>MN</td><td>66</td></tr>
-<tr data-s="MN"><td>562</td><td>Willmar, MN</td><td>MN</td><td>74</td></tr>
-<tr data-s="MN"><td>563</td><td>St. Cloud, MN</td><td>MN</td><td>70</td></tr>
-<tr data-s="MN"><td>564</td><td>Brainerd, MN</td><td>MN</td><td>39</td></tr>
-<tr data-s="MN"><td>565</td><td>Moorhead, MN</td><td>MN</td><td>71</td></tr>
-<tr data-s="MN"><td>566</td><td>Bemidji, MN</td><td>MN</td><td>48</td></tr>
-<tr data-s="MN"><td>567</td><td>East Grand Forks, MN</td><td>MN</td><td>40</td></tr>
-<tr data-s="SD"><td>570</td><td>Brookings, SD</td><td>SD</td><td>69</td></tr>
-<tr data-s="SD"><td>571</td><td>Sioux Falls, SD</td><td>SD</td><td>9</td></tr>
-<tr data-s="SD"><td>572</td><td>Watertown, SD</td><td>SD</td><td>56</td></tr>
-<tr data-s="SD"><td>573</td><td>Mitchell, SD</td><td>SD</td><td>60</td></tr>
-<tr data-s="SD"><td>574</td><td>Aberdeen, SD</td><td>SD</td><td>49</td></tr>
-<tr data-s="SD"><td>575</td><td>Pierre, SD</td><td>SD</td><td>43</td></tr>
-<tr data-s="SD ND"><td>576</td><td>Mobridge, SD</td><td>SD, ND</td><td>32</td></tr>
-<tr data-s="SD MT WY"><td>577</td><td>Rapid City, SD</td><td>SD, MT, WY</td><td>57</td></tr>
-<tr data-s="ND"><td>580</td><td>West Fargo, ND</td><td>ND</td><td>60</td></tr>
-<tr data-s="ND"><td>581</td><td>Fargo, ND</td><td>ND</td><td>4</td></tr>
-<tr data-s="ND"><td>582</td><td>Grand Forks, ND</td><td>ND</td><td>58</td></tr>
-<tr data-s="ND"><td>583</td><td>Devils Lake, ND</td><td>ND</td><td>50</td></tr>
-<tr data-s="ND SD"><td>584</td><td>Jamestown, ND</td><td>ND, SD</td><td>62</td></tr>
-<tr data-s="ND"><td>585</td><td>Bismarck, ND</td><td>ND</td><td>45</td></tr>
-<tr data-s="ND SD"><td>586</td><td>Dickinson, ND</td><td>ND, SD</td><td>31</td></tr>
-<tr data-s="ND"><td>587</td><td>Minot, ND</td><td>ND</td><td>63</td></tr>
-<tr data-s="ND"><td>588</td><td>Williston, ND</td><td>ND</td><td>15</td></tr>
-<tr data-s="MT"><td>590</td><td>Livingston, MT</td><td>MT</td><td>72</td></tr>
-<tr data-s="MT"><td>591</td><td>Billings, MT</td><td>MT</td><td>4</td></tr>
-<tr data-s="MT ND"><td>592</td><td>Sidney, MT</td><td>MT, ND</td><td>41</td></tr>
-<tr data-s="MT"><td>593</td><td>Miles City, MT</td><td>MT</td><td>30</td></tr>
-<tr data-s="MT"><td>594</td><td>Great Falls, MT</td><td>MT</td><td>61</td></tr>
-<tr data-s="MT"><td>595</td><td>Havre, MT</td><td>MT</td><td>23</td></tr>
-<tr data-s="MT"><td>596</td><td>Helena, MT</td><td>MT</td><td>19</td></tr>
-<tr data-s="MT"><td>597</td><td>Bozeman, MT</td><td>MT</td><td>42</td></tr>
-<tr data-s="MT"><td>598</td><td>Missoula, MT</td><td>MT</td><td>50</td></tr>
-<tr data-s="MT"><td>599</td><td>Kalispell, MT</td><td>MT</td><td>27</td></tr>
-<tr data-s="IL"><td>600</td><td>Chicago, IL</td><td>IL</td><td>65</td></tr>
-<tr data-s="IL"><td>601</td><td>Elgin, IL</td><td>IL</td><td>72</td></tr>
-<tr data-s="IL"><td>602</td><td>Evanston, IL</td><td>IL</td><td>4</td></tr>
-<tr data-s="IL"><td>603</td><td>Oak Park, IL</td><td>IL</td><td>4</td></tr>
-<tr data-s="IL"><td>604</td><td>Joliet, IL</td><td>IL</td><td>79</td></tr>
-<tr data-s="IL"><td>605</td><td>Aurora, IL</td><td>IL</td><td>56</td></tr>
-<tr data-s="IL"><td>606</td><td>Chicago, IL</td><td>IL</td><td>56</td></tr>
-<tr data-s="IL"><td>607</td><td>Niles, IL</td><td>IL</td><td>4</td></tr>
-<tr data-s="IL"><td>608</td><td>Cicero, IL</td><td>IL</td><td>4</td></tr>
-<tr data-s="IL"><td>609</td><td>Kankakee, IL</td><td>IL</td><td>56</td></tr>
-<tr data-s="IL"><td>610</td><td>Belvidere, IL</td><td>IL</td><td>66</td></tr>
-<tr data-s="IL"><td>611</td><td>Rockford, IL</td><td>IL</td><td>11</td></tr>
-<tr data-s="IL"><td>612</td><td>Moline, IL</td><td>IL</td><td>44</td></tr>
-<tr data-s="IL"><td>613</td><td>Ottawa, IL</td><td>IL</td><td>62</td></tr>
-<tr data-s="IL"><td>614</td><td>Galesburg, IL</td><td>IL</td><td>73</td></tr>
-<tr data-s="IL"><td>615</td><td>Pekin, IL</td><td>IL</td><td>46</td></tr>
-<tr data-s="IL"><td>616</td><td>Peoria, IL</td><td>IL</td><td>12</td></tr>
-<tr data-s="IL"><td>617</td><td>Bloomington, IL</td><td>IL</td><td>53</td></tr>
-<tr data-s="IL"><td>618</td><td>Champaign, IL</td><td>IL</td><td>58</td></tr>
-<tr data-s="IL"><td>619</td><td>Charleston, IL</td><td>IL</td><td>30</td></tr>
-<tr data-s="IL"><td>620</td><td>Granite City, IL</td><td>IL</td><td>75</td></tr>
-<tr data-s="IL"><td>622</td><td>Belleville, IL</td><td>IL</td><td>74</td></tr>
-<tr data-s="IL"><td>623</td><td>Quincy, IL</td><td>IL</td><td>52</td></tr>
-<tr data-s="IL"><td>624</td><td>Effingham, IL</td><td>IL</td><td>60</td></tr>
-<tr data-s="IL"><td>625</td><td>Decatur, IL</td><td>IL</td><td>51</td></tr>
-<tr data-s="IL"><td>626</td><td>Jacksonville, IL</td><td>IL</td><td>57</td></tr>
-<tr data-s="IL"><td>627</td><td>Springfield, IL</td><td>IL</td><td>8</td></tr>
-<tr data-s="IL"><td>628</td><td>Mount Vernon, IL</td><td>IL</td><td>86</td></tr>
-<tr data-s="IL"><td>629</td><td>Carbondale, IL</td><td>IL</td><td>78</td></tr>
-<tr data-s="MO"><td>630</td><td>Florissant, MO</td><td>MO</td><td>57</td></tr>
-<tr data-s="MO"><td>631</td><td>St. Louis, MO</td><td>MO</td><td>46</td></tr>
-<tr data-s="MO"><td>633</td><td>O'Fallon, MO</td><td>MO</td><td>45</td></tr>
-<tr data-s="MO"><td>634</td><td>Hannibal, MO</td><td>MO</td><td>40</td></tr>
-<tr data-s="MO"><td>635</td><td>Kirksville, MO</td><td>MO</td><td>33</td></tr>
-<tr data-s="MO"><td>636</td><td>Farmington, MO</td><td>MO</td><td>34</td></tr>
-<tr data-s="MO"><td>637</td><td>Cape Girardeau, MO</td><td>MO</td><td>37</td></tr>
-<tr data-s="MO"><td>638</td><td>Sikeston, MO</td><td>MO</td><td>45</td></tr>
-<tr data-s="MO"><td>639</td><td>Poplar Bluff, MO</td><td>MO</td><td>29</td></tr>
-<tr data-s="MO"><td>640</td><td>Independence, MO</td><td>MO</td><td>63</td></tr>
-<tr data-s="MO"><td>641</td><td>Kansas City, MO</td><td>MO</td><td>51</td></tr>
-<tr data-s="MO"><td>644</td><td>Maryville, MO</td><td>MO</td><td>70</td></tr>
-<tr data-s="MO"><td>645</td><td>St. Joseph, MO</td><td>MO</td><td>6</td></tr>
-<tr data-s="MO"><td>646</td><td>Chillicothe, MO</td><td>MO</td><td>54</td></tr>
-<tr data-s="MO"><td>647</td><td>Harrisonville, MO</td><td>MO</td><td>46</td></tr>
-<tr data-s="MO"><td>648</td><td>Joplin, MO</td><td>MO</td><td>34</td></tr>
-<tr data-s="MO"><td>650</td><td>Osage Beach, MO</td><td>MO</td><td>54</td></tr>
-<tr data-s="MO"><td>651</td><td>Jefferson City, MO</td><td>MO</td><td>2</td></tr>
-<tr data-s="MO"><td>652</td><td>Columbia, MO</td><td>MO</td><td>46</td></tr>
-<tr data-s="MO"><td>653</td><td>Sedalia, MO</td><td>MO</td><td>31</td></tr>
-<tr data-s="MO"><td>654</td><td>Rolla, MO</td><td>MO</td><td>28</td></tr>
-<tr data-s="MO"><td>655</td><td>Lebanon, MO</td><td>MO</td><td>31</td></tr>
-<tr data-s="MO"><td>656</td><td>Branson, MO</td><td>MO</td><td>70</td></tr>
-<tr data-s="MO"><td>657</td><td>Nixa, MO</td><td>MO</td><td>74</td></tr>
-<tr data-s="MO"><td>658</td><td>Springfield, MO</td><td>MO</td><td>9</td></tr>
-<tr data-s="KS"><td>660</td><td>Olathe, KS</td><td>KS</td><td>68</td></tr>
-<tr data-s="KS"><td>661</td><td>Kansas City, KS</td><td>KS</td><td>12</td></tr>
-<tr data-s="KS"><td>662</td><td>Overland Park, KS</td><td>KS</td><td>25</td></tr>
-<tr data-s="KS"><td>664</td><td>Junction City, KS</td><td>KS</td><td>35</td></tr>
-<tr data-s="KS"><td>665</td><td>Manhattan, KS</td><td>KS</td><td>43</td></tr>
-<tr data-s="KS"><td>666</td><td>Topeka, KS</td><td>KS</td><td>18</td></tr>
-<tr data-s="KS"><td>667</td><td>Pittsburg, KS</td><td>KS</td><td>51</td></tr>
-<tr data-s="KS"><td>668</td><td>Emporia, KS</td><td>KS</td><td>35</td></tr>
-<tr data-s="KS"><td>669</td><td>Concordia, KS</td><td>KS</td><td>34</td></tr>
-<tr data-s="KS"><td>670</td><td>Derby, KS</td><td>KS</td><td>58</td></tr>
-<tr data-s="KS"><td>671</td><td>Newton, KS</td><td>KS</td><td>42</td></tr>
-<tr data-s="KS"><td>672</td><td>Wichita, KS</td><td>KS</td><td>28</td></tr>
-<tr data-s="KS"><td>673</td><td>Parsons, KS</td><td>KS</td><td>27</td></tr>
-<tr data-s="KS"><td>674</td><td>Salina, KS</td><td>KS</td><td>57</td></tr>
-<tr data-s="KS"><td>675</td><td>Hutchinson, KS</td><td>KS</td><td>53</td></tr>
-<tr data-s="KS"><td>676</td><td>Hays, KS</td><td>KS</td><td>45</td></tr>
-<tr data-s="KS"><td>677</td><td>Colby, KS</td><td>KS</td><td>28</td></tr>
-<tr data-s="KS"><td>678</td><td>Garden City, KS</td><td>KS</td><td>39</td></tr>
-<tr data-s="KS"><td>679</td><td>Liberal, KS</td><td>KS</td><td>6</td></tr>
-<tr data-s="NE"><td>680</td><td>Fremont, NE</td><td>NE</td><td>55</td></tr>
-<tr data-s="NE"><td>681</td><td>Omaha, NE</td><td>NE</td><td>38</td></tr>
-<tr data-s="NE"><td>683</td><td>Beatrice, NE</td><td>NE</td><td>70</td></tr>
-<tr data-s="NE"><td>684</td><td>York, NE</td><td>NE</td><td>56</td></tr>
-<tr data-s="NE"><td>685</td><td>Lincoln, NE</td><td>NE</td><td>23</td></tr>
-<tr data-s="NE"><td>686</td><td>Columbus, NE</td><td>NE</td><td>42</td></tr>
-<tr data-s="NE"><td>687</td><td>Norfolk, NE</td><td>NE</td><td>73</td></tr>
-<tr data-s="NE"><td>688</td><td>Grand Island, NE</td><td>NE</td><td>64</td></tr>
-<tr data-s="NE"><td>689</td><td>Hastings, NE</td><td>NE</td><td>55</td></tr>
-<tr data-s="NE"><td>690</td><td>McCook, NE</td><td>NE</td><td>26</td></tr>
-<tr data-s="NE"><td>691</td><td>North Platte, NE</td><td>NE</td><td>44</td></tr>
-<tr data-s="NE SD"><td>692</td><td>Valentine, NE</td><td>NE, SD</td><td>11</td></tr>
-<tr data-s="NE"><td>693</td><td>Scottsbluff, NE</td><td>NE</td><td>29</td></tr>
-<tr data-s="LA"><td>700</td><td>Kenner, LA</td><td>LA</td><td>45</td></tr>
-<tr data-s="LA"><td>701</td><td>New Orleans, LA</td><td>LA</td><td>22</td></tr>
-<tr data-s="LA"><td>703</td><td>Houma, LA</td><td>LA</td><td>34</td></tr>
-<tr data-s="LA"><td>704</td><td>Slidell, LA</td><td>LA</td><td>39</td></tr>
-<tr data-s="LA"><td>705</td><td>Lafayette, LA</td><td>LA</td><td>61</td></tr>
-<tr data-s="LA"><td>706</td><td>Lake Charles, LA</td><td>LA</td><td>39</td></tr>
-<tr data-s="LA"><td>707</td><td>Central, LA</td><td>LA</td><td>58</td></tr>
-<tr data-s="LA"><td>708</td><td>Baton Rouge, LA</td><td>LA</td><td>21</td></tr>
-<tr data-s="LA"><td>710</td><td>Minden, LA</td><td>LA</td><td>53</td></tr>
-<tr data-s="LA"><td>711</td><td>Shreveport, LA</td><td>LA</td><td>15</td></tr>
-<tr data-s="LA"><td>712</td><td>Monroe, LA</td><td>LA</td><td>51</td></tr>
-<tr data-s="LA"><td>713</td><td>Alexandria, LA</td><td>LA</td><td>42</td></tr>
-<tr data-s="LA"><td>714</td><td>Natchitoches, LA</td><td>LA</td><td>59</td></tr>
-<tr data-s="AR"><td>716</td><td>Pine Bluff, AR</td><td>AR</td><td>35</td></tr>
-<tr data-s="AR"><td>717</td><td>El Dorado, AR</td><td>AR</td><td>29</td></tr>
-<tr data-s="AR"><td>718</td><td>Texarkana, AR</td><td>AR</td><td>35</td></tr>
-<tr data-s="AR OK"><td>719</td><td>Hot Springs, AR</td><td>AR, OK</td><td>37</td></tr>
-<tr data-s="AR"><td>720</td><td>Conway, AR</td><td>AR</td><td>75</td></tr>
-<tr data-s="AR"><td>721</td><td>North Little Rock, AR</td><td>AR</td><td>60</td></tr>
-<tr data-s="AR"><td>722</td><td>Little Rock, AR</td><td>AR</td><td>12</td></tr>
-<tr data-s="AR"><td>723</td><td>West Memphis, AR</td><td>AR</td><td>58</td></tr>
-<tr data-s="AR"><td>724</td><td>Jonesboro, AR</td><td>AR</td><td>60</td></tr>
-<tr data-s="AR"><td>725</td><td>Batesville, AR</td><td>AR</td><td>55</td></tr>
-<tr data-s="AR"><td>726</td><td>Harrison, AR</td><td>AR</td><td>49</td></tr>
-<tr data-s="AR"><td>727</td><td>Fayetteville, AR</td><td>AR</td><td>40</td></tr>
-<tr data-s="AR"><td>728</td><td>Russellville, AR</td><td>AR</td><td>35</td></tr>
-<tr data-s="AR"><td>729</td><td>Fort Smith, AR</td><td>AR</td><td>35</td></tr>
-<tr data-s="OK"><td>730</td><td>Oklahoma City, OK</td><td>OK</td><td>85</td></tr>
-<tr data-s="OK"><td>731</td><td>Oklahoma City, OK</td><td>OK</td><td>43</td></tr>
-<tr data-s="OK"><td>734</td><td>Ardmore, OK</td><td>OK</td><td>33</td></tr>
-<tr data-s="OK"><td>735</td><td>Lawton, OK</td><td>OK</td><td>48</td></tr>
-<tr data-s="OK"><td>736</td><td>Elk City, OK</td><td>OK</td><td>33</td></tr>
-<tr data-s="OK"><td>737</td><td>Enid, OK</td><td>OK</td><td>49</td></tr>
-<tr data-s="OK"><td>738</td><td>Woodward, OK</td><td>OK</td><td>19</td></tr>
-<tr data-s="OK TX"><td>739</td><td>Guymon, OK</td><td>OK, TX</td><td>16</td></tr>
-<tr data-s="OK"><td>740</td><td>Broken Arrow, OK</td><td>OK</td><td>67</td></tr>
-<tr data-s="OK"><td>741</td><td>Tulsa, OK</td><td>OK</td><td>29</td></tr>
-<tr data-s="OK"><td>743</td><td>Miami, OK</td><td>OK</td><td>30</td></tr>
-<tr data-s="OK"><td>744</td><td>Muskogee, OK</td><td>OK</td><td>43</td></tr>
-<tr data-s="OK"><td>745</td><td>McAlester, OK</td><td>OK</td><td>39</td></tr>
-<tr data-s="OK"><td>746</td><td>Ponca City, OK</td><td>OK</td><td>18</td></tr>
-<tr data-s="OK"><td>747</td><td>Durant, OK</td><td>OK</td><td>34</td></tr>
-<tr data-s="OK"><td>748</td><td>Oklahoma City, OK</td><td>OK</td><td>47</td></tr>
-<tr data-s="OK"><td>749</td><td>Poteau, OK</td><td>OK</td><td>32</td></tr>
-<tr data-s="TX"><td>750</td><td>Plano, TX</td><td>TX</td><td>62</td></tr>
-<tr data-s="TX"><td>751</td><td>Mesquite, TX</td><td>TX</td><td>52</td></tr>
-<tr data-s="TX"><td>752</td><td>Dallas, TX</td><td>TX</td><td>50</td></tr>
-<tr data-s="TX"><td>753</td><td>Dallas, TX</td><td>TX</td><td>1</td></tr>
-<tr data-s="TX"><td>754</td><td>Greenville, TX</td><td>TX</td><td>74</td></tr>
-<tr data-s="TX"><td>755</td><td>Texarkana, TX</td><td>TX</td><td>24</td></tr>
-<tr data-s="TX"><td>756</td><td>Longview, TX</td><td>TX</td><td>45</td></tr>
-<tr data-s="TX"><td>757</td><td>Tyler, TX</td><td>TX</td><td>40</td></tr>
-<tr data-s="TX"><td>758</td><td>Palestine, TX</td><td>TX</td><td>28</td></tr>
-<tr data-s="TX"><td>759</td><td>Lufkin, TX</td><td>TX</td><td>44</td></tr>
-<tr data-s="TX"><td>760</td><td>Arlington, TX</td><td>TX</td><td>60</td></tr>
-<tr data-s="TX"><td>761</td><td>Fort Worth, TX</td><td>TX</td><td>36</td></tr>
-<tr data-s="TX"><td>762</td><td>Denton, TX</td><td>TX</td><td>42</td></tr>
-<tr data-s="TX"><td>763</td><td>Wichita Falls, TX</td><td>TX</td><td>28</td></tr>
-<tr data-s="TX"><td>764</td><td>Stephenville, TX</td><td>TX</td><td>48</td></tr>
-<tr data-s="TX"><td>765</td><td>Killeen, TX</td><td>TX</td><td>47</td></tr>
-<tr data-s="TX"><td>766</td><td>Hewitt, TX</td><td>TX</td><td>56</td></tr>
-<tr data-s="TX"><td>767</td><td>Waco, TX</td><td>TX</td><td>10</td></tr>
-<tr data-s="TX"><td>768</td><td>Brownwood, TX</td><td>TX</td><td>48</td></tr>
-<tr data-s="TX"><td>769</td><td>San Angelo, TX</td><td>TX</td><td>25</td></tr>
-<tr data-s="TX"><td>770</td><td>Houston, TX</td><td>TX</td><td>96</td></tr>
-<tr data-s="TX"><td>772</td><td>Houston, TX</td><td>TX</td><td>1</td></tr>
-<tr data-s="TX"><td>773</td><td>Houston, TX</td><td>TX</td><td>56</td></tr>
-<tr data-s="TX"><td>774</td><td>Sugar Land, TX</td><td>TX</td><td>71</td></tr>
-<tr data-s="TX"><td>775</td><td>Pasadena, TX</td><td>TX</td><td>58</td></tr>
-<tr data-s="TX"><td>776</td><td>Port Arthur, TX</td><td>TX</td><td>30</td></tr>
-<tr data-s="TX"><td>777</td><td>Beaumont, TX</td><td>TX</td><td>8</td></tr>
-<tr data-s="TX"><td>778</td><td>College Station, TX</td><td>TX</td><td>36</td></tr>
-<tr data-s="TX"><td>779</td><td>Victoria, TX</td><td>TX</td><td>34</td></tr>
-<tr data-s="TX"><td>780</td><td>Laredo, TX</td><td>TX</td><td>56</td></tr>
-<tr data-s="TX"><td>781</td><td>New Braunfels, TX</td><td>TX</td><td>42</td></tr>
-<tr data-s="TX"><td>782</td><td>San Antonio, TX</td><td>TX</td><td>61</td></tr>
-<tr data-s="TX"><td>783</td><td>Kingsville, TX</td><td>TX</td><td>44</td></tr>
-<tr data-s="TX"><td>784</td><td>Corpus Christi, TX</td><td>TX</td><td>18</td></tr>
-<tr data-s="TX"><td>785</td><td>Brownsville, TX</td><td>TX</td><td>61</td></tr>
-<tr data-s="TX"><td>786</td><td>Round Rock, TX</td><td>TX</td><td>64</td></tr>
-<tr data-s="TX"><td>787</td><td>Austin, TX</td><td>TX</td><td>44</td></tr>
-<tr data-s="TX"><td>788</td><td>Del Rio, TX</td><td>TX</td><td>34</td></tr>
-<tr data-s="TX"><td>789</td><td>Giddings, TX</td><td>TX</td><td>25</td></tr>
-<tr data-s="TX"><td>790</td><td>Plainview, TX</td><td>TX</td><td>73</td></tr>
-<tr data-s="TX"><td>791</td><td>Amarillo, TX</td><td>TX</td><td>14</td></tr>
-<tr data-s="TX"><td>792</td><td>Childress, TX</td><td>TX</td><td>31</td></tr>
-<tr data-s="TX"><td>793</td><td>Levelland, TX</td><td>TX</td><td>47</td></tr>
-<tr data-s="TX"><td>794</td><td>Lubbock, TX</td><td>TX</td><td>15</td></tr>
-<tr data-s="TX"><td>795</td><td>Snyder, TX</td><td>TX</td><td>47</td></tr>
-<tr data-s="TX"><td>796</td><td>Abilene, TX</td><td>TX</td><td>7</td></tr>
-<tr data-s="TX"><td>797</td><td>Midland, TX</td><td>TX</td><td>50</td></tr>
-<tr data-s="TX NM"><td>798</td><td>San Elizario, TX</td><td>TX, NM</td><td>21</td></tr>
-<tr data-s="TX"><td>799</td><td>El Paso, TX</td><td>TX</td><td>25</td></tr>
-<tr data-s="CO"><td>800</td><td>Aurora, CO</td><td>CO</td><td>27</td></tr>
-<tr data-s="CO"><td>801</td><td>Castle Rock, CO</td><td>CO</td><td>35</td></tr>
-<tr data-s="CO"><td>802</td><td>Denver, CO</td><td>CO</td><td>44</td></tr>
-<tr data-s="CO"><td>803</td><td>Boulder, CO</td><td>CO</td><td>6</td></tr>
-<tr data-s="CO"><td>804</td><td>Golden, CO</td><td>CO</td><td>57</td></tr>
-<tr data-s="CO"><td>805</td><td>Fort Collins, CO</td><td>CO</td><td>32</td></tr>
-<tr data-s="CO"><td>806</td><td>Greeley, CO</td><td>CO</td><td>27</td></tr>
-<tr data-s="CO"><td>807</td><td>Sterling, CO</td><td>CO</td><td>33</td></tr>
-<tr data-s="CO"><td>808</td><td>Fountain, CO</td><td>CO</td><td>39</td></tr>
-<tr data-s="CO"><td>809</td><td>Colorado Springs, CO</td><td>CO</td><td>31</td></tr>
-<tr data-s="CO"><td>810</td><td>Pueblo, CO</td><td>CO</td><td>52</td></tr>
-<tr data-s="CO NM"><td>811</td><td>Alamosa, CO</td><td>CO, NM</td><td>29</td></tr>
-<tr data-s="CO"><td>812</td><td>Cañon City, CO</td><td>CO</td><td>29</td></tr>
-<tr data-s="CO UT"><td>813</td><td>Durango, CO</td><td>CO, UT</td><td>15</td></tr>
-<tr data-s="CO"><td>814</td><td>Montrose, CO</td><td>CO</td><td>23</td></tr>
-<tr data-s="CO"><td>815</td><td>Grand Junction, CO</td><td>CO</td><td>14</td></tr>
-<tr data-s="CO"><td>816</td><td>Rifle, CO</td><td>CO</td><td>34</td></tr>
-<tr data-s="WY CO NE"><td>820</td><td>Cheyenne, WY</td><td>WY, CO, NE</td><td>22</td></tr>
-<tr data-s="WY"><td>821</td><td>Mammoth, WY</td><td>WY</td><td>1</td></tr>
-<tr data-s="WY"><td>822</td><td>Torrington, WY</td><td>WY</td><td>20</td></tr>
-<tr data-s="WY"><td>823</td><td>Rawlins, WY</td><td>WY</td><td>14</td></tr>
-<tr data-s="WY"><td>824</td><td>Cody, WY</td><td>WY</td><td>22</td></tr>
-<tr data-s="WY"><td>825</td><td>Riverton, WY</td><td>WY</td><td>9</td></tr>
-<tr data-s="WY"><td>826</td><td>Casper, WY</td><td>WY</td><td>18</td></tr>
-<tr data-s="WY SD"><td>827</td><td>Gillette, WY</td><td>WY, SD</td><td>16</td></tr>
-<tr data-s="WY"><td>828</td><td>Sheridan, WY</td><td>WY</td><td>13</td></tr>
-<tr data-s="WY UT"><td>829</td><td>Rock Springs, WY</td><td>WY, UT</td><td>19</td></tr>
-<tr data-s="WY"><td>830</td><td>Jackson, WY</td><td>WY</td><td>6</td></tr>
-<tr data-s="WY ID"><td>831</td><td>Afton, WY</td><td>WY, ID</td><td>18</td></tr>
-<tr data-s="ID"><td>832</td><td>Pocatello, ID</td><td>ID</td><td>52</td></tr>
-<tr data-s="ID UT"><td>833</td><td>Twin Falls, ID</td><td>ID, UT</td><td>37</td></tr>
-<tr data-s="ID WY"><td>834</td><td>Idaho Falls, ID</td><td>ID, WY</td><td>42</td></tr>
-<tr data-s="ID"><td>835</td><td>Lewiston, ID</td><td>ID</td><td>27</td></tr>
-<tr data-s="ID"><td>836</td><td>Meridian, ID</td><td>ID</td><td>50</td></tr>
-<tr data-s="ID"><td>837</td><td>Boise City, ID</td><td>ID</td><td>12</td></tr>
-<tr data-s="ID"><td>838</td><td>Coeur d'Alene, ID</td><td>ID</td><td>60</td></tr>
-<tr data-s="UT"><td>840</td><td>West Jordan, UT</td><td>UT</td><td>86</td></tr>
-<tr data-s="UT"><td>841</td><td>Salt Lake City, UT</td><td>UT</td><td>27</td></tr>
-<tr data-s="UT"><td>843</td><td>Logan, UT</td><td>UT</td><td>39</td></tr>
-<tr data-s="UT"><td>844</td><td>Ogden, UT</td><td>UT</td><td>6</td></tr>
-<tr data-s="UT"><td>845</td><td>Price, UT</td><td>UT</td><td>26</td></tr>
-<tr data-s="UT"><td>846</td><td>Provo, UT</td><td>UT</td><td>45</td></tr>
-<tr data-s="UT"><td>847</td><td>St. George, UT</td><td>UT</td><td>69</td></tr>
-<tr data-s="AZ"><td>850</td><td>Phoenix, AZ</td><td>AZ</td><td>44</td></tr>
-<tr data-s="AZ"><td>851</td><td>Queen Creek, AZ</td><td>AZ</td><td>25</td></tr>
-<tr data-s="AZ"><td>852</td><td>Mesa, AZ</td><td>AZ</td><td>45</td></tr>
-<tr data-s="AZ"><td>853</td><td>Glendale, AZ</td><td>AZ</td><td>69</td></tr>
-<tr data-s="AZ"><td>855</td><td>Payson, AZ</td><td>AZ</td><td>21</td></tr>
-<tr data-s="AZ"><td>856</td><td>Marana, AZ</td><td>AZ</td><td>45</td></tr>
-<tr data-s="AZ"><td>857</td><td>Tucson, AZ</td><td>AZ</td><td>38</td></tr>
-<tr data-s="AZ"><td>859</td><td>Show Low, AZ</td><td>AZ</td><td>26</td></tr>
-<tr data-s="AZ UT"><td>860</td><td>Flagstaff, AZ</td><td>AZ, UT</td><td>36</td></tr>
-<tr data-s="AZ"><td>863</td><td>Prescott Valley, AZ</td><td>AZ</td><td>25</td></tr>
-<tr data-s="AZ"><td>864</td><td>Lake Havasu City, AZ</td><td>AZ</td><td>23</td></tr>
-<tr data-s="AZ NM UT"><td>865</td><td>Wide Ruins, AZ</td><td>AZ, NM, UT</td><td>20</td></tr>
-<tr data-s="NM"><td>870</td><td>Los Lunas, NM</td><td>NM</td><td>57</td></tr>
-<tr data-s="NM"><td>871</td><td>Albuquerque, NM</td><td>NM</td><td>22</td></tr>
-<tr data-s="NM AZ"><td>873</td><td>Gallup, NM</td><td>NM, AZ</td><td>23</td></tr>
-<tr data-s="NM"><td>874</td><td>Farmington, NM</td><td>NM</td><td>15</td></tr>
-<tr data-s="NM"><td>875</td><td>Santa Fe, NM</td><td>NM</td><td>61</td></tr>
-<tr data-s="NM"><td>877</td><td>Las Vegas, NM</td><td>NM</td><td>30</td></tr>
-<tr data-s="NM"><td>878</td><td>Socorro, NM</td><td>NM</td><td>12</td></tr>
-<tr data-s="NM"><td>879</td><td>Truth or Consequences, NM</td><td>NM</td><td>12</td></tr>
-<tr data-s="NM"><td>880</td><td>Las Cruces, NM</td><td>NM</td><td>44</td></tr>
-<tr data-s="NM"><td>881</td><td>Clovis, NM</td><td>NM</td><td>19</td></tr>
-<tr data-s="NM"><td>882</td><td>Roswell, NM</td><td>NM</td><td>23</td></tr>
-<tr data-s="NM"><td>883</td><td>Alamogordo, NM</td><td>NM</td><td>33</td></tr>
-<tr data-s="NM"><td>884</td><td>Tucumcari, NM</td><td>NM</td><td>20</td></tr>
-<tr data-s="NV CA"><td>890</td><td>Henderson, NV</td><td>NV, CA</td><td>47</td></tr>
-<tr data-s="NV"><td>891</td><td>Las Vegas, NV</td><td>NV</td><td>45</td></tr>
-<tr data-s="NV"><td>893</td><td>Ely, NV</td><td>NV</td><td>9</td></tr>
-<tr data-s="NV OR"><td>894</td><td>Sparks, NV</td><td>NV, OR</td><td>46</td></tr>
-<tr data-s="NV"><td>895</td><td>Reno, NV</td><td>NV</td><td>13</td></tr>
-<tr data-s="NV"><td>897</td><td>Carson City, NV</td><td>NV</td><td>5</td></tr>
-<tr data-s="NV"><td>898</td><td>Elko, NV</td><td>NV</td><td>16</td></tr>
-<tr data-s="CA"><td>900</td><td>Los Angeles, CA</td><td>CA</td><td>68</td></tr>
-<tr data-s="CA"><td>902</td><td>Los Angeles, CA</td><td>CA</td><td>35</td></tr>
-<tr data-s="CA"><td>903</td><td>Inglewood, CA</td><td>CA</td><td>5</td></tr>
-<tr data-s="CA"><td>904</td><td>Santa Monica, CA</td><td>CA</td><td>5</td></tr>
-<tr data-s="CA"><td>905</td><td>Torrance, CA</td><td>CA</td><td>6</td></tr>
-<tr data-s="CA"><td>906</td><td>Norwalk, CA</td><td>CA</td><td>18</td></tr>
-<tr data-s="CA"><td>907</td><td>Los Angeles, CA</td><td>CA</td><td>22</td></tr>
-<tr data-s="CA"><td>908</td><td>Long Beach, CA</td><td>CA</td><td>14</td></tr>
-<tr data-s="CA"><td>910</td><td>Los Angeles, CA</td><td>CA</td><td>13</td></tr>
-<tr data-s="CA"><td>911</td><td>Pasadena, CA</td><td>CA</td><td>8</td></tr>
-<tr data-s="CA"><td>912</td><td>Glendale, CA</td><td>CA</td><td>10</td></tr>
-<tr data-s="CA"><td>913</td><td>Los Angeles, CA</td><td>CA</td><td>38</td></tr>
-<tr data-s="CA"><td>914</td><td>Los Angeles, CA</td><td>CA</td><td>8</td></tr>
-<tr data-s="CA"><td>915</td><td>Burbank, CA</td><td>CA</td><td>5</td></tr>
-<tr data-s="CA"><td>916</td><td>Los Angeles, CA</td><td>CA</td><td>7</td></tr>
-<tr data-s="CA"><td>917</td><td>Ontario, CA</td><td>CA</td><td>46</td></tr>
-<tr data-s="CA"><td>918</td><td>Alhambra, CA</td><td>CA</td><td>2</td></tr>
-<tr data-s="CA"><td>919</td><td>Chula Vista, CA</td><td>CA</td><td>25</td></tr>
-<tr data-s="CA"><td>920</td><td>Oceanside, CA</td><td>CA</td><td>46</td></tr>
-<tr data-s="CA"><td>921</td><td>San Diego, CA</td><td>CA</td><td>43</td></tr>
-<tr data-s="CA"><td>922</td><td>Indio, CA</td><td>CA</td><td>48</td></tr>
-<tr data-s="CA"><td>923</td><td>Fontana, CA</td><td>CA</td><td>63</td></tr>
-<tr data-s="CA"><td>924</td><td>San Bernardino, CA</td><td>CA</td><td>8</td></tr>
-<tr data-s="CA"><td>925</td><td>Riverside, CA</td><td>CA</td><td>40</td></tr>
-<tr data-s="CA"><td>926</td><td>Irvine, CA</td><td>CA</td><td>43</td></tr>
-<tr data-s="CA"><td>927</td><td>Santa Ana, CA</td><td>CA</td><td>9</td></tr>
-<tr data-s="CA"><td>928</td><td>Anaheim, CA</td><td>CA</td><td>33</td></tr>
-<tr data-s="CA"><td>930</td><td>Oxnard, CA</td><td>CA</td><td>24</td></tr>
-<tr data-s="CA"><td>931</td><td>Santa Barbara, CA</td><td>CA</td><td>9</td></tr>
-<tr data-s="CA"><td>932</td><td>Visalia, CA</td><td>CA</td><td>65</td></tr>
-<tr data-s="CA"><td>933</td><td>Bakersfield, CA</td><td>CA</td><td>11</td></tr>
-<tr data-s="CA"><td>934</td><td>Santa Maria, CA</td><td>CA</td><td>38</td></tr>
-<tr data-s="CA"><td>935</td><td>Lancaster, CA</td><td>CA</td><td>42</td></tr>
-<tr data-s="CA"><td>936</td><td>Clovis, CA</td><td>CA</td><td>59</td></tr>
-<tr data-s="CA"><td>937</td><td>Fresno, CA</td><td>CA</td><td>20</td></tr>
-<tr data-s="CA"><td>939</td><td>Salinas, CA</td><td>CA</td><td>25</td></tr>
-<tr data-s="CA"><td>940</td><td>Sunnyvale, CA</td><td>CA</td><td>34</td></tr>
-<tr data-s="CA"><td>941</td><td>San Francisco, CA</td><td>CA</td><td>29</td></tr>
-<tr data-s="CA"><td>943</td><td>Palo Alto, CA</td><td>CA</td><td>5</td></tr>
-<tr data-s="CA"><td>944</td><td>San Mateo, CA</td><td>CA</td><td>4</td></tr>
-<tr data-s="CA"><td>945</td><td>Fremont, CA</td><td>CA</td><td>83</td></tr>
-<tr data-s="CA"><td>946</td><td>Oakland, CA</td><td>CA</td><td>15</td></tr>
-<tr data-s="CA"><td>947</td><td>Berkeley, CA</td><td>CA</td><td>10</td></tr>
-<tr data-s="CA"><td>948</td><td>Richmond, CA</td><td>CA</td><td>5</td></tr>
-<tr data-s="CA"><td>949</td><td>San Rafael, CA</td><td>CA</td><td>36</td></tr>
-<tr data-s="CA"><td>950</td><td>San Jose, CA</td><td>CA</td><td>39</td></tr>
-<tr data-s="CA"><td>951</td><td>San Jose, CA</td><td>CA</td><td>29</td></tr>
-<tr data-s="CA"><td>952</td><td>Stockton, CA</td><td>CA</td><td>41</td></tr>
-<tr data-s="CA"><td>953</td><td>Modesto, CA</td><td>CA</td><td>70</td></tr>
-<tr data-s="CA"><td>954</td><td>Santa Rosa, CA</td><td>CA</td><td>68</td></tr>
-<tr data-s="CA"><td>955</td><td>Eureka, CA</td><td>CA</td><td>47</td></tr>
-<tr data-s="CA"><td>956</td><td>Vacaville, CA</td><td>CA</td><td>87</td></tr>
-<tr data-s="CA"><td>957</td><td>Elk Grove, CA</td><td>CA</td><td>22</td></tr>
-<tr data-s="CA"><td>958</td><td>Sacramento, CA</td><td>CA</td><td>29</td></tr>
-<tr data-s="CA"><td>959</td><td>Chico, CA</td><td>CA</td><td>70</td></tr>
-<tr data-s="CA"><td>960</td><td>Redding, CA</td><td>CA</td><td>74</td></tr>
-<tr data-s="CA"><td>961</td><td>South Lake Tahoe, CA</td><td>CA</td><td>44</td></tr>
-<tr data-s="HI"><td>967</td><td>Pearl City, HI</td><td>HI</td><td>77</td></tr>
-<tr data-s="HI"><td>968</td><td>Honolulu, HI</td><td>HI</td><td>20</td></tr>
-<tr data-s="OR"><td>970</td><td>Gresham, OR</td><td>OR</td><td>62</td></tr>
-<tr data-s="OR"><td>971</td><td>Hillsboro, OR</td><td>OR</td><td>41</td></tr>
-<tr data-s="OR"><td>972</td><td>Portland, OR</td><td>OR</td><td>35</td></tr>
-<tr data-s="OR"><td>973</td><td>Salem, OR</td><td>OR</td><td>65</td></tr>
-<tr data-s="OR"><td>974</td><td>Eugene, OR</td><td>OR</td><td>78</td></tr>
-<tr data-s="OR"><td>975</td><td>Medford, OR</td><td>OR</td><td>24</td></tr>
-<tr data-s="OR"><td>976</td><td>Klamath Falls, OR</td><td>OR</td><td>22</td></tr>
-<tr data-s="OR"><td>977</td><td>Bend, OR</td><td>OR</td><td>32</td></tr>
-<tr data-s="OR"><td>978</td><td>Hermiston, OR</td><td>OR</td><td>53</td></tr>
-<tr data-s="OR ID"><td>979</td><td>Ontario, OR</td><td>OR, ID</td><td>16</td></tr>
-<tr data-s="WA"><td>980</td><td>Bellevue, WA</td><td>WA</td><td>55</td></tr>
-<tr data-s="WA"><td>981</td><td>Seattle, WA</td><td>WA</td><td>39</td></tr>
-<tr data-s="WA"><td>982</td><td>Everett, WA</td><td>WA</td><td>67</td></tr>
-<tr data-s="WA"><td>983</td><td>Bremerton, WA</td><td>WA</td><td>68</td></tr>
-<tr data-s="WA"><td>984</td><td>Tacoma, WA</td><td>WA</td><td>27</td></tr>
-<tr data-s="WA"><td>985</td><td>Lacey, WA</td><td>WA</td><td>67</td></tr>
-<tr data-s="WA"><td>986</td><td>Vancouver, WA</td><td>WA</td><td>57</td></tr>
-<tr data-s="WA"><td>988</td><td>Wenatchee, WA</td><td>WA</td><td>45</td></tr>
-<tr data-s="WA"><td>989</td><td>Yakima, WA</td><td>WA</td><td>30</td></tr>
-<tr data-s="WA"><td>990</td><td>Spokane Valley, WA</td><td>WA</td><td>32</td></tr>
-<tr data-s="WA"><td>991</td><td>Pullman, WA</td><td>WA</td><td>64</td></tr>
-<tr data-s="WA"><td>992</td><td>Spokane, WA</td><td>WA</td><td>16</td></tr>
-<tr data-s="WA"><td>993</td><td>Kennewick, WA</td><td>WA</td><td>35</td></tr>
-<tr data-s="WA"><td>994</td><td>Clarkston, WA</td><td>WA</td><td>3</td></tr>
-<tr data-s="AK"><td>995</td><td>Anchorage, AK</td><td>AK</td><td>57</td></tr>
-<tr data-s="AK"><td>996</td><td>Wasilla, AK</td><td>AK</td><td>85</td></tr>
-<tr data-s="AK"><td>997</td><td>Fairbanks, AK</td><td>AK</td><td>77</td></tr>
-<tr data-s="AK"><td>998</td><td>Juneau, AK</td><td>AK</td><td>15</td></tr>
-<tr data-s="AK"><td>999</td><td>Ketchikan, AK</td><td>AK</td><td>11</td></tr>
+<tr data-z="010" data-s="MA"><td>010</td><td>Chicopee, MA</td><td>MA</td><td>62</td><td></td></tr>
+<tr data-z="011" data-s="MA"><td>011</td><td>Springfield, MA</td><td>MA</td><td>13</td><td></td></tr>
+<tr data-z="012" data-s="MA"><td>012</td><td>Pittsfield, MA</td><td>MA</td><td>32</td><td></td></tr>
+<tr data-z="013" data-s="MA"><td>013</td><td>Greenfield, MA</td><td>MA</td><td>30</td><td></td></tr>
+<tr data-z="014" data-s="MA"><td>014</td><td>Leominster, MA</td><td>MA</td><td>21</td><td></td></tr>
+<tr data-z="015" data-s="MA"><td>015</td><td>Southbridge, MA</td><td>MA</td><td>45</td><td></td></tr>
+<tr data-z="016" data-s="MA"><td>016</td><td>Worcester, MA</td><td>MA</td><td>11</td><td></td></tr>
+<tr data-z="017" data-s="MA"><td>017</td><td>Framingham, MA</td><td>MA</td><td>27</td><td></td></tr>
+<tr data-z="018" data-s="MA"><td>018</td><td>Lowell, MA</td><td>MA</td><td>32</td><td></td></tr>
+<tr data-z="019" data-s="MA"><td>019</td><td>Lynn, MA</td><td>MA</td><td>32</td><td></td></tr>
+<tr data-z="020" data-s="MA"><td>020</td><td>Franklin, MA</td><td>MA</td><td>26</td><td></td></tr>
+<tr data-z="021" data-s="MA"><td>021</td><td>Boston, MA</td><td>MA</td><td>53</td><td></td></tr>
+<tr data-z="022" data-s="MA"><td>022</td><td>Boston, MA</td><td>MA</td><td>4</td><td></td></tr>
+<tr data-z="023" data-s="MA"><td>023</td><td>Brockton, MA</td><td>MA</td><td>28</td><td></td></tr>
+<tr data-z="024" data-s="MA"><td>024</td><td>Newton, MA</td><td>MA</td><td>27</td><td></td></tr>
+<tr data-z="025" data-s="MA"><td>025</td><td>Barnstable, MA</td><td>MA</td><td>25</td><td></td></tr>
+<tr data-z="026" data-s="MA"><td>026</td><td>Barnstable, MA</td><td>MA</td><td>35</td><td></td></tr>
+<tr data-z="027" data-s="MA"><td>027</td><td>New Bedford, MA</td><td>MA</td><td>36</td><td></td></tr>
+<tr data-z="028" data-s="RI"><td>028</td><td>Warwick, RI</td><td>RI</td><td>63</td><td></td></tr>
+<tr data-z="029" data-s="RI"><td>029</td><td>Providence, RI</td><td>RI</td><td>18</td><td></td></tr>
+<tr data-z="030" data-s="NH"><td>030</td><td>Nashua, NH</td><td>NH</td><td>34</td><td></td></tr>
+<tr data-z="031" data-s="NH"><td>031</td><td>Manchester, NH</td><td>NH</td><td>7</td><td></td></tr>
+<tr data-z="032" data-s="NH"><td>032</td><td>Laconia, NH</td><td>NH</td><td>58</td><td></td></tr>
+<tr data-z="033" data-s="NH"><td>033</td><td>Concord, NH</td><td>NH</td><td>4</td><td></td></tr>
+<tr data-z="034" data-s="NH"><td>034</td><td>Keene, NH</td><td>NH</td><td>25</td><td></td></tr>
+<tr data-z="035" data-s="NH ME"><td>035</td><td>Berlin, NH</td><td>NH, ME</td><td>20</td><td></td></tr>
+<tr data-z="036" data-s="NH"><td>036</td><td>Charlestown, NH</td><td>NH</td><td>8</td><td></td></tr>
+<tr data-z="037" data-s="NH"><td>037</td><td>Lebanon, NH</td><td>NH</td><td>24</td><td></td></tr>
+<tr data-z="038" data-s="NH"><td>038</td><td>Dover, NH</td><td>NH</td><td>67</td><td></td></tr>
+<tr data-z="039" data-s="ME"><td>039</td><td>Berwick, ME</td><td>ME</td><td>11</td><td></td></tr>
+<tr data-z="040" data-s="ME"><td>040</td><td>Biddeford, ME</td><td>ME</td><td>62</td><td></td></tr>
+<tr data-z="041" data-s="ME"><td>041</td><td>Portland, ME</td><td>ME</td><td>9</td><td></td></tr>
+<tr data-z="042" data-s="ME"><td>042</td><td>Lewiston, ME</td><td>ME</td><td>48</td><td></td></tr>
+<tr data-z="043" data-s="ME"><td>043</td><td>Augusta, ME</td><td>ME</td><td>21</td><td></td></tr>
+<tr data-z="044" data-s="ME"><td>044</td><td>Bangor, ME</td><td>ME</td><td>66</td><td></td></tr>
+<tr data-z="045" data-s="ME"><td>045</td><td>Bath, ME</td><td>ME</td><td>29</td><td></td></tr>
+<tr data-z="046" data-s="ME"><td>046</td><td>Ellsworth, ME</td><td>ME</td><td>59</td><td></td></tr>
+<tr data-z="047" data-s="ME"><td>047</td><td>Presque Isle, ME</td><td>ME</td><td>39</td><td></td></tr>
+<tr data-z="048" data-s="ME"><td>048</td><td>Rockland, ME</td><td>ME</td><td>18</td><td></td></tr>
+<tr data-z="049" data-s="ME"><td>049</td><td>Waterville, ME</td><td>ME</td><td>64</td><td></td></tr>
+<tr data-z="050" data-s="VT"><td>050</td><td>Woodstock, VT</td><td>VT</td><td>49</td><td></td></tr>
+<tr data-z="051" data-s="VT"><td>051</td><td>Bellows Falls, VT</td><td>VT</td><td>16</td><td></td></tr>
+<tr data-z="052" data-s="VT"><td>052</td><td>North Bennington, VT</td><td>VT</td><td>11</td><td></td></tr>
+<tr data-z="053" data-s="VT"><td>053</td><td>Jacksonville, VT</td><td>VT</td><td>21</td><td></td></tr>
+<tr data-z="054" data-s="VT"><td>054</td><td>Burlington, VT</td><td>VT</td><td>48</td><td></td></tr>
+<tr data-z="056" data-s="VT"><td>056</td><td>Barre, VT</td><td>VT</td><td>33</td><td></td></tr>
+<tr data-z="057" data-s="VT"><td>057</td><td>Rutland, VT</td><td>VT</td><td>40</td><td></td></tr>
+<tr data-z="058" data-s="VT"><td>058</td><td>Newport, VT</td><td>VT</td><td>40</td><td></td></tr>
+<tr data-z="059" data-s="VT"><td>059</td><td>Beecher Falls, VT</td><td>VT</td><td>7</td><td></td></tr>
+<tr data-z="060" data-s="CT"><td>060</td><td>New Britain, CT</td><td>CT</td><td>61</td><td></td></tr>
+<tr data-z="061" data-s="CT"><td>061</td><td>Hartford, CT</td><td>CT</td><td>14</td><td></td></tr>
+<tr data-z="062" data-s="CT"><td>062</td><td>Danielson, CT</td><td>CT</td><td>33</td><td></td></tr>
+<tr data-z="063" data-s="CT"><td>063</td><td>Norwich, CT</td><td>CT</td><td>36</td><td></td></tr>
+<tr data-z="064" data-s="CT"><td>064</td><td>Meriden, CT</td><td>CT</td><td>54</td><td></td></tr>
+<tr data-z="065" data-s="CT"><td>065</td><td>New Haven, CT</td><td>CT</td><td>12</td><td></td></tr>
+<tr data-z="066" data-s="CT"><td>066</td><td>Bridgeport, CT</td><td>CT</td><td>10</td><td></td></tr>
+<tr data-z="067" data-s="CT"><td>067</td><td>Waterbury, CT</td><td>CT</td><td>38</td><td></td></tr>
+<tr data-z="068" data-s="CT"><td>068</td><td>Norwalk, CT</td><td>CT</td><td>25</td><td></td></tr>
+<tr data-z="069" data-s="CT"><td>069</td><td>Stamford, CT</td><td>CT</td><td>6</td><td></td></tr>
+<tr data-z="070" data-s="NJ"><td>070</td><td>Clifton, NJ</td><td>NJ</td><td>79</td><td></td></tr>
+<tr data-z="071" data-s="NJ"><td>071</td><td>Newark, NJ</td><td>NJ</td><td>12</td><td></td></tr>
+<tr data-z="072" data-s="NJ"><td>072</td><td>Elizabeth, NJ</td><td>NJ</td><td>7</td><td></td></tr>
+<tr data-z="073" data-s="NJ"><td>073</td><td>Jersey City, NJ</td><td>NJ</td><td>7</td><td></td></tr>
+<tr data-z="074" data-s="NJ"><td>074</td><td>Fair Lawn, NJ</td><td>NJ</td><td>37</td><td></td></tr>
+<tr data-z="075" data-s="NJ"><td>075</td><td>Paterson, NJ</td><td>NJ</td><td>12</td><td></td></tr>
+<tr data-z="076" data-s="NJ"><td>076</td><td>Hackensack, NJ</td><td>NJ</td><td>39</td><td></td></tr>
+<tr data-z="077" data-s="NJ"><td>077</td><td>Long Branch, NJ</td><td>NJ</td><td>41</td><td></td></tr>
+<tr data-z="078" data-s="NJ"><td>078</td><td>Dover, NJ</td><td>NJ</td><td>45</td><td></td></tr>
+<tr data-z="079" data-s="NJ"><td>079</td><td>Summit, NJ</td><td>NJ</td><td>29</td><td></td></tr>
+<tr data-z="080" data-s="NJ"><td>080</td><td>Glassboro, NJ</td><td>NJ</td><td>87</td><td></td></tr>
+<tr data-z="081" data-s="NJ"><td>081</td><td>Camden, NJ</td><td>NJ</td><td>9</td><td></td></tr>
+<tr data-z="082" data-s="NJ"><td>082</td><td>Pleasantville, NJ</td><td>NJ</td><td>29</td><td></td></tr>
+<tr data-z="083" data-s="NJ"><td>083</td><td>Vineland, NJ</td><td>NJ</td><td>33</td><td></td></tr>
+<tr data-z="084" data-s="NJ"><td>084</td><td>Atlantic City, NJ</td><td>NJ</td><td>4</td><td></td></tr>
+<tr data-z="085" data-s="NJ"><td>085</td><td>Princeton, NJ</td><td>NJ</td><td>31</td><td></td></tr>
+<tr data-z="086" data-s="NJ"><td>086</td><td>Trenton, NJ</td><td>NJ</td><td>15</td><td></td></tr>
+<tr data-z="087" data-s="NJ"><td>087</td><td>Point Pleasant, NJ</td><td>NJ</td><td>25</td><td></td></tr>
+<tr data-z="088" data-s="NJ"><td>088</td><td>Perth Amboy, NJ</td><td>NJ</td><td>54</td><td></td></tr>
+<tr data-z="089" data-s="NJ"><td>089</td><td>New Brunswick, NJ</td><td>NJ</td><td>3</td><td></td></tr>
+<tr data-z="100" data-s="NY"><td>100</td><td>Manhattan, NY</td><td>NY</td><td>42</td><td></td></tr>
+<tr data-z="101" data-s="NY"><td>101</td><td>Manhattan, NY</td><td>NY</td><td>22</td><td></td></tr>
+<tr data-z="102" data-s="NY"><td>102</td><td>Manhattan, NY</td><td>NY</td><td>5</td><td></td></tr>
+<tr data-z="103" data-s="NY"><td>103</td><td>Staten Island, NY</td><td>NY</td><td>13</td><td></td></tr>
+<tr data-z="104" data-s="NY"><td>104</td><td>Bronx, NY</td><td>NY</td><td>25</td><td></td></tr>
+<tr data-z="105" data-s="NY"><td>105</td><td>Mount Vernon, NY</td><td>NY</td><td>63</td><td></td></tr>
+<tr data-z="106" data-s="NY"><td>106</td><td>White Plains, NY</td><td>NY</td><td>6</td><td></td></tr>
+<tr data-z="107" data-s="NY"><td>107</td><td>Yonkers, NY</td><td>NY</td><td>9</td><td></td></tr>
+<tr data-z="108" data-s="NY"><td>108</td><td>New Rochelle, NY</td><td>NY</td><td>4</td><td></td></tr>
+<tr data-z="109" data-s="NY"><td>109</td><td>Kiryas Joel, NY</td><td>NY</td><td>59</td><td></td></tr>
+<tr data-z="110" data-s="NY"><td>110</td><td>Queens, NY</td><td>NY</td><td>14</td><td></td></tr>
+<tr data-z="111" data-s="NY"><td>111</td><td>Queens, NY</td><td>NY</td><td>7</td><td></td></tr>
+<tr data-z="112" data-s="NY"><td>112</td><td>Brooklyn, NY</td><td>NY</td><td>38</td><td></td></tr>
+<tr data-z="113" data-s="NY"><td>113</td><td>Queens, NY</td><td>NY</td><td>26</td><td></td></tr>
+<tr data-z="114" data-s="NY"><td>114</td><td>Queens, NY</td><td>NY</td><td>26</td><td></td></tr>
+<tr data-z="115" data-s="NY"><td>115</td><td>Hempstead, NY</td><td>NY</td><td>40</td><td></td></tr>
+<tr data-z="116" data-s="NY"><td>116</td><td>Queens, NY</td><td>NY</td><td>5</td><td></td></tr>
+<tr data-z="117" data-s="NY"><td>117</td><td>Lindenhurst, NY</td><td>NY</td><td>77</td><td></td></tr>
+<tr data-z="118" data-s="NY"><td>118</td><td>Plainview, NY</td><td>NY</td><td>3</td><td></td></tr>
+<tr data-z="119" data-s="NY"><td>119</td><td>Southampton, NY</td><td>NY</td><td>44</td><td></td></tr>
+<tr data-z="120" data-s="NY"><td>120</td><td>Amsterdam, NY</td><td>NY</td><td>66</td><td></td></tr>
+<tr data-z="121" data-s="NY"><td>121</td><td>Troy, NY</td><td>NY</td><td>68</td><td></td></tr>
+<tr data-z="122" data-s="NY"><td>122</td><td>Albany, NY</td><td>NY</td><td>12</td><td></td></tr>
+<tr data-z="123" data-s="NY"><td>123</td><td>Schenectady, NY</td><td>NY</td><td>8</td><td></td></tr>
+<tr data-z="124" data-s="NY"><td>124</td><td>Kingston, NY</td><td>NY</td><td>82</td><td></td></tr>
+<tr data-z="125" data-s="NY"><td>125</td><td>Newburgh, NY</td><td>NY</td><td>63</td><td></td></tr>
+<tr data-z="126" data-s="NY"><td>126</td><td>Poughkeepsie, NY</td><td>NY</td><td>3</td><td></td></tr>
+<tr data-z="127" data-s="NY"><td>127</td><td>Port Jervis, NY</td><td>NY</td><td>59</td><td></td></tr>
+<tr data-z="128" data-s="NY"><td>128</td><td>Saratoga Springs, NY</td><td>NY</td><td>65</td><td></td></tr>
+<tr data-z="129" data-s="NY"><td>129</td><td>Plattsburgh, NY</td><td>NY</td><td>72</td><td></td></tr>
+<tr data-z="130" data-s="NY"><td>130</td><td>Auburn, NY</td><td>NY</td><td>50</td><td></td></tr>
+<tr data-z="131" data-s="NY"><td>131</td><td>Oswego, NY</td><td>NY</td><td>51</td><td></td></tr>
+<tr data-z="132" data-s="NY"><td>132</td><td>Syracuse, NY</td><td>NY</td><td>17</td><td></td></tr>
+<tr data-z="133" data-s="NY"><td>133</td><td>Ilion, NY</td><td>NY</td><td>53</td><td></td></tr>
+<tr data-z="134" data-s="NY"><td>134</td><td>Rome, NY</td><td>NY</td><td>62</td><td></td></tr>
+<tr data-z="135" data-s="NY"><td>135</td><td>Utica, NY</td><td>NY</td><td>2</td><td></td></tr>
+<tr data-z="136" data-s="NY"><td>136</td><td>Watertown, NY</td><td>NY</td><td>83</td><td></td></tr>
+<tr data-z="137" data-s="NY"><td>137</td><td>Johnson City, NY</td><td>NY</td><td>39</td><td></td></tr>
+<tr data-z="138" data-s="NY"><td>138</td><td>Oneonta, NY</td><td>NY</td><td>41</td><td></td></tr>
+<tr data-z="139" data-s="NY"><td>139</td><td>Binghamton, NY</td><td>NY</td><td>5</td><td></td></tr>
+<tr data-z="140" data-s="NY"><td>140</td><td>Lockport, NY</td><td>NY</td><td>61</td><td></td></tr>
+<tr data-z="141" data-s="NY"><td>141</td><td>North Tonawanda, NY</td><td>NY</td><td>35</td><td></td></tr>
+<tr data-z="142" data-s="NY"><td>142</td><td>Buffalo, NY</td><td>NY</td><td>29</td><td></td></tr>
+<tr data-z="143" data-s="NY"><td>143</td><td>Niagara Falls, NY</td><td>NY</td><td>5</td><td></td></tr>
+<tr data-z="144" data-s="NY"><td>144</td><td>Geneva, NY</td><td>NY</td><td>45</td><td></td></tr>
+<tr data-z="145" data-s="NY"><td>145</td><td>Newark, NY</td><td>NY</td><td>56</td><td></td></tr>
+<tr data-z="146" data-s="NY"><td>146</td><td>Rochester, NY</td><td>NY</td><td>25</td><td></td></tr>
+<tr data-z="147" data-s="NY"><td>147</td><td>Jamestown, NY</td><td>NY</td><td>62</td><td></td></tr>
+<tr data-z="148" data-s="NY"><td>148</td><td>Ithaca, NY</td><td>NY</td><td>74</td><td></td></tr>
+<tr data-z="149" data-s="NY"><td>149</td><td>Elmira, NY</td><td>NY</td><td>4</td><td></td></tr>
+<tr data-z="150" data-s="PA"><td>150</td><td>New Kensington, PA</td><td>PA</td><td>71</td><td></td></tr>
+<tr data-z="151" data-s="PA"><td>151</td><td>Bethel Park, PA</td><td>PA</td><td>28</td><td></td></tr>
+<tr data-z="152" data-s="PA"><td>152</td><td>Pittsburgh, PA</td><td>PA</td><td>43</td><td></td></tr>
+<tr data-z="153" data-s="PA"><td>153</td><td>Washington, PA</td><td>PA</td><td>55</td><td></td></tr>
+<tr data-z="154" data-s="PA"><td>154</td><td>Uniontown, PA</td><td>PA</td><td>70</td><td></td></tr>
+<tr data-z="155" data-s="PA"><td>155</td><td>Somerset, PA</td><td>PA</td><td>37</td><td></td></tr>
+<tr data-z="156" data-s="PA"><td>156</td><td>Murrysville, PA</td><td>PA</td><td>72</td><td></td></tr>
+<tr data-z="157" data-s="PA"><td>157</td><td>Indiana, PA</td><td>PA</td><td>63</td><td></td></tr>
+<tr data-z="158" data-s="PA"><td>158</td><td>St. Marys, PA</td><td>PA</td><td>30</td><td></td></tr>
+<tr data-z="159" data-s="PA"><td>159</td><td>Johnstown, PA</td><td>PA</td><td>43</td><td></td></tr>
+<tr data-z="160" data-s="PA"><td>160</td><td>Butler, PA</td><td>PA</td><td>35</td><td></td></tr>
+<tr data-z="161" data-s="PA"><td>161</td><td>New Castle, PA</td><td>PA</td><td>42</td><td></td></tr>
+<tr data-z="162" data-s="PA"><td>162</td><td>Clarion, PA</td><td>PA</td><td>39</td><td></td></tr>
+<tr data-z="163" data-s="PA"><td>163</td><td>Meadville, PA</td><td>PA</td><td>43</td><td></td></tr>
+<tr data-z="164" data-s="PA"><td>164</td><td>Corry, PA</td><td>PA</td><td>33</td><td></td></tr>
+<tr data-z="165" data-s="PA"><td>165</td><td>Erie, PA</td><td>PA</td><td>14</td><td></td></tr>
+<tr data-z="166" data-s="PA"><td>166</td><td>Altoona, PA</td><td>PA</td><td>67</td><td></td></tr>
+<tr data-z="167" data-s="PA"><td>167</td><td>Bradford, PA</td><td>PA</td><td>22</td><td></td></tr>
+<tr data-z="168" data-s="PA"><td>168</td><td>State College, PA</td><td>PA</td><td>55</td><td></td></tr>
+<tr data-z="169" data-s="PA"><td>169</td><td>Wellsboro, PA</td><td>PA</td><td>32</td><td></td></tr>
+<tr data-z="170" data-s="PA"><td>170</td><td>Lebanon, PA</td><td>PA</td><td>86</td><td></td></tr>
+<tr data-z="171" data-s="PA"><td>171</td><td>Harrisburg, PA</td><td>PA</td><td>10</td><td></td></tr>
+<tr data-z="172" data-s="PA"><td>172</td><td>Chambersburg, PA</td><td>PA</td><td>49</td><td></td></tr>
+<tr data-z="173" data-s="PA"><td>173</td><td>Hanover, PA</td><td>PA</td><td>48</td><td></td></tr>
+<tr data-z="174" data-s="PA"><td>174</td><td>York, PA</td><td>PA</td><td>7</td><td></td></tr>
+<tr data-z="175" data-s="PA"><td>175</td><td>Ephrata, PA</td><td>PA</td><td>47</td><td></td></tr>
+<tr data-z="176" data-s="PA"><td>176</td><td>Lancaster, PA</td><td>PA</td><td>4</td><td></td></tr>
+<tr data-z="177" data-s="PA"><td>177</td><td>Williamsport, PA</td><td>PA</td><td>40</td><td></td></tr>
+<tr data-z="178" data-s="PA"><td>178</td><td>Bloomsburg, PA</td><td>PA</td><td>54</td><td></td></tr>
+<tr data-z="179" data-s="PA"><td>179</td><td>Pottsville, PA</td><td>PA</td><td>45</td><td></td></tr>
+<tr data-z="180" data-s="PA"><td>180</td><td>Bethlehem, PA</td><td>PA</td><td>55</td><td></td></tr>
+<tr data-z="181" data-s="PA"><td>181</td><td>Allentown, PA</td><td>PA</td><td>7</td><td></td></tr>
+<tr data-z="182" data-s="PA"><td>182</td><td>Hazleton, PA</td><td>PA</td><td>36</td><td></td></tr>
+<tr data-z="183" data-s="PA"><td>183</td><td>East Stroudsburg, PA</td><td>PA</td><td>36</td><td></td></tr>
+<tr data-z="184" data-s="PA"><td>184</td><td>Carbondale, PA</td><td>PA</td><td>51</td><td></td></tr>
+<tr data-z="185" data-s="PA"><td>185</td><td>Scranton, PA</td><td>PA</td><td>11</td><td></td></tr>
+<tr data-z="186" data-s="PA"><td>186</td><td>Nanticoke, PA</td><td>PA</td><td>36</td><td></td></tr>
+<tr data-z="187" data-s="PA"><td>187</td><td>Wilkes-Barre, PA</td><td>PA</td><td>8</td><td></td></tr>
+<tr data-z="188" data-s="PA"><td>188</td><td>Sayre, PA</td><td>PA</td><td>34</td><td></td></tr>
+<tr data-z="189" data-s="PA"><td>189</td><td>Quakertown, PA</td><td>PA</td><td>39</td><td></td></tr>
+<tr data-z="190" data-s="PA"><td>190</td><td>Chester, PA</td><td>PA</td><td>68</td><td></td></tr>
+<tr data-z="191" data-s="PA"><td>191</td><td>Philadelphia, PA</td><td>PA</td><td>50</td><td></td></tr>
+<tr data-z="193" data-s="PA"><td>193</td><td>West Chester, PA</td><td>PA</td><td>34</td><td></td></tr>
+<tr data-z="194" data-s="PA"><td>194</td><td>Norristown, PA</td><td>PA</td><td>32</td><td></td></tr>
+<tr data-z="195" data-s="PA"><td>195</td><td>Birdsboro, PA</td><td>PA</td><td>42</td><td></td></tr>
+<tr data-z="196" data-s="PA"><td>196</td><td>Reading, PA</td><td>PA</td><td>10</td><td></td></tr>
+<tr data-z="197" data-s="DE"><td>197</td><td>Newark, DE</td><td>DE</td><td>19</td><td></td></tr>
+<tr data-z="198" data-s="DE"><td>198</td><td>Wilmington, DE</td><td>DE</td><td>10</td><td></td></tr>
+<tr data-z="199" data-s="DE"><td>199</td><td>Dover, DE</td><td>DE</td><td>39</td><td></td></tr>
+<tr data-z="200" data-s="DC"><td>200</td><td>Washington, DC</td><td>DC</td><td>27</td><td></td></tr>
+<tr data-z="201" data-s="VA"><td>201</td><td>Leesburg, VA</td><td>VA</td><td>45</td><td></td></tr>
+<tr data-z="202" data-s="DC"><td>202</td><td>Washington, DC</td><td>DC</td><td>7</td><td></td></tr>
+<tr data-z="203" data-s="DC"><td>203</td><td>Washington, DC</td><td>DC</td><td>5</td><td></td></tr>
+<tr data-z="204" data-s="DC"><td>204</td><td>Washington, DC</td><td>DC</td><td>6</td><td></td></tr>
+<tr data-z="205" data-s="DC"><td>205</td><td>Washington, DC</td><td>DC</td><td>12</td><td></td></tr>
+<tr data-z="206" data-s="MD"><td>206</td><td>La Plata, MD</td><td>MD</td><td>61</td><td></td></tr>
+<tr data-z="207" data-s="MD"><td>207</td><td>Bowie, MD</td><td>MD</td><td>53</td><td></td></tr>
+<tr data-z="208" data-s="MD"><td>208</td><td>Gaithersburg, MD</td><td>MD</td><td>40</td><td></td></tr>
+<tr data-z="209" data-s="MD"><td>209</td><td>Takoma Park, MD</td><td>MD</td><td>8</td><td></td></tr>
+<tr data-z="210" data-s="MD"><td>210</td><td>Aberdeen, MD</td><td>MD</td><td>48</td><td></td></tr>
+<tr data-z="211" data-s="MD"><td>211</td><td>Westminster, MD</td><td>MD</td><td>30</td><td></td></tr>
+<tr data-z="212" data-s="MD"><td>212</td><td>Baltimore, MD</td><td>MD</td><td>43</td><td></td></tr>
+<tr data-z="214" data-s="MD"><td>214</td><td>Annapolis, MD</td><td>MD</td><td>5</td><td></td></tr>
+<tr data-z="215" data-s="MD"><td>215</td><td>Cumberland, MD</td><td>MD</td><td>23</td><td></td></tr>
+<tr data-z="216" data-s="MD"><td>216</td><td>Easton, MD</td><td>MD</td><td>58</td><td></td></tr>
+<tr data-z="217" data-s="MD"><td>217</td><td>Frederick, MD</td><td>MD</td><td>56</td><td></td></tr>
+<tr data-z="218" data-s="MD"><td>218</td><td>Salisbury, MD</td><td>MD</td><td>37</td><td></td></tr>
+<tr data-z="219" data-s="MD"><td>219</td><td>Elkton, MD</td><td>MD</td><td>15</td><td></td></tr>
+<tr data-z="220" data-s="VA"><td>220</td><td>Fairfax, VA</td><td>VA</td><td>19</td><td></td></tr>
+<tr data-z="221" data-s="VA"><td>221</td><td>Vienna, VA</td><td>VA</td><td>16</td><td></td></tr>
+<tr data-z="222" data-s="VA"><td>222</td><td>Alexandria, VA</td><td>VA</td><td>11</td><td></td></tr>
+<tr data-z="223" data-s="VA"><td>223</td><td>Alexandria, VA</td><td>VA</td><td>14</td><td></td></tr>
+<tr data-z="224" data-s="VA"><td>224</td><td>Fredericksburg, VA</td><td>VA</td><td>24</td><td></td></tr>
+<tr data-z="225" data-s="VA"><td>225</td><td>Tappahannock, VA</td><td>VA</td><td>25</td><td></td></tr>
+<tr data-z="226" data-s="VA"><td>226</td><td>Winchester, VA</td><td>VA</td><td>29</td><td></td></tr>
+<tr data-z="227" data-s="VA"><td>227</td><td>Culpeper, VA</td><td>VA</td><td>35</td><td></td></tr>
+<tr data-z="228" data-s="VA"><td>228</td><td>Harrisonburg, VA</td><td>VA</td><td>28</td><td></td></tr>
+<tr data-z="229" data-s="VA"><td>229</td><td>Charlottesville, VA</td><td>VA</td><td>40</td><td></td></tr>
+<tr data-z="230" data-s="VA"><td>230</td><td>Ashland, VA</td><td>VA</td><td>48</td><td></td></tr>
+<tr data-z="231" data-s="VA"><td>231</td><td>Williamsburg, VA</td><td>VA</td><td>45</td><td></td></tr>
+<tr data-z="232" data-s="VA"><td>232</td><td>Richmond, VA</td><td>VA</td><td>23</td><td></td></tr>
+<tr data-z="233" data-s="VA"><td>233</td><td>Chesapeake, VA</td><td>VA</td><td>29</td><td></td></tr>
+<tr data-z="234" data-s="VA"><td>234</td><td>Virginia Beach, VA</td><td>VA</td><td>45</td><td></td></tr>
+<tr data-z="235" data-s="VA"><td>235</td><td>Norfolk, VA</td><td>VA</td><td>14</td><td></td></tr>
+<tr data-z="236" data-s="VA"><td>236</td><td>Newport News, VA</td><td>VA</td><td>24</td><td></td></tr>
+<tr data-z="237" data-s="VA"><td>237</td><td>Portsmouth, VA</td><td>VA</td><td>7</td><td></td></tr>
+<tr data-z="238" data-s="VA"><td>238</td><td>Petersburg, VA</td><td>VA</td><td>55</td><td></td></tr>
+<tr data-z="239" data-s="VA"><td>239</td><td>Farmville, VA</td><td>VA</td><td>36</td><td></td></tr>
+<tr data-z="240" data-s="VA"><td>240</td><td>Roanoke, VA</td><td>VA</td><td>43</td><td></td></tr>
+<tr data-z="241" data-s="VA"><td>241</td><td>Salem, VA</td><td>VA</td><td>40</td><td></td></tr>
+<tr data-z="242" data-s="VA"><td>242</td><td>Bristol, VA</td><td>VA</td><td>44</td><td></td></tr>
+<tr data-z="243" data-s="VA"><td>243</td><td>Pulaski, VA</td><td>VA</td><td>40</td><td></td></tr>
+<tr data-z="244" data-s="VA"><td>244</td><td>Staunton, VA</td><td>VA</td><td>43</td><td></td></tr>
+<tr data-z="245" data-s="VA"><td>245</td><td>Lynchburg, VA</td><td>VA</td><td>56</td><td></td></tr>
+<tr data-z="246" data-s="VA"><td>246</td><td>Richlands, VA</td><td>VA</td><td>25</td><td></td></tr>
+<tr data-z="247" data-s="WV"><td>247</td><td>Bluefield, WV</td><td>WV</td><td>17</td><td></td></tr>
+<tr data-z="248" data-s="WV"><td>248</td><td>Welch, WV</td><td>WV</td><td>55</td><td></td></tr>
+<tr data-z="249" data-s="WV"><td>249</td><td>Lewisburg, WV</td><td>WV</td><td>35</td><td></td></tr>
+<tr data-z="250" data-s="WV"><td>250</td><td>Dunbar, WV</td><td>WV</td><td>50</td><td></td></tr>
+<tr data-z="251" data-s="WV"><td>251</td><td>St. Albans, WV</td><td>WV</td><td>52</td><td></td></tr>
+<tr data-z="252" data-s="WV"><td>252</td><td>Ripley, WV</td><td>WV</td><td>40</td><td></td></tr>
+<tr data-z="253" data-s="WV"><td>253</td><td>Charleston, WV</td><td>WV</td><td>14</td><td></td></tr>
+<tr data-z="254" data-s="WV"><td>254</td><td>Martinsburg, WV</td><td>WV</td><td>24</td><td></td></tr>
+<tr data-z="255" data-s="WV"><td>255</td><td>Hurricane, WV</td><td>WV</td><td>40</td><td></td></tr>
+<tr data-z="256" data-s="WV"><td>256</td><td>Williamson, WV</td><td>WV</td><td>43</td><td></td></tr>
+<tr data-z="257" data-s="WV"><td>257</td><td>Huntington, WV</td><td>WV</td><td>6</td><td></td></tr>
+<tr data-z="258" data-s="WV"><td>258</td><td>Beckley, WV</td><td>WV</td><td>44</td><td></td></tr>
+<tr data-z="259" data-s="WV"><td>259</td><td>Oak Hill, WV</td><td>WV</td><td>37</td><td></td></tr>
+<tr data-z="260" data-s="WV"><td>260</td><td>Wheeling, WV</td><td>WV</td><td>24</td><td></td></tr>
+<tr data-z="261" data-s="WV"><td>261</td><td>Parkersburg, WV</td><td>WV</td><td>33</td><td></td></tr>
+<tr data-z="262" data-s="WV"><td>262</td><td>Elkins, WV</td><td>WV</td><td>52</td><td></td></tr>
+<tr data-z="263" data-s="WV"><td>263</td><td>Clarksburg, WV</td><td>WV</td><td>31</td><td></td></tr>
+<tr data-z="264" data-s="WV"><td>264</td><td>Weston, WV</td><td>WV</td><td>29</td><td></td></tr>
+<tr data-z="265" data-s="WV"><td>265</td><td>Morgantown, WV</td><td>WV</td><td>37</td><td></td></tr>
+<tr data-z="266" data-s="WV"><td>266</td><td>Summersville, WV</td><td>WV</td><td>28</td><td></td></tr>
+<tr data-z="267" data-s="WV"><td>267</td><td>Keyser, WV</td><td>WV</td><td>23</td><td></td></tr>
+<tr data-z="268" data-s="WV"><td>268</td><td>Moorefield, WV</td><td>WV</td><td>24</td><td></td></tr>
+<tr data-z="270" data-s="NC"><td>270</td><td>Clemmons, NC</td><td>NC</td><td>34</td><td></td></tr>
+<tr data-z="271" data-s="NC"><td>271</td><td>Winston-Salem, NC</td><td>NC</td><td>9</td><td></td></tr>
+<tr data-z="272" data-s="NC"><td>272</td><td>High Point, NC</td><td>NC</td><td>44</td><td></td></tr>
+<tr data-z="273" data-s="NC"><td>273</td><td>Sanford, NC</td><td>NC</td><td>36</td><td></td></tr>
+<tr data-z="274" data-s="NC"><td>274</td><td>Greensboro, NC</td><td>NC</td><td>11</td><td></td></tr>
+<tr data-z="275" data-s="NC"><td>275</td><td>Cary, NC</td><td>NC</td><td>72</td><td></td></tr>
+<tr data-z="276" data-s="NC"><td>276</td><td>Raleigh, NC</td><td>NC</td><td>17</td><td></td></tr>
+<tr data-z="277" data-s="NC"><td>277</td><td>Durham, NC</td><td>NC</td><td>9</td><td></td></tr>
+<tr data-z="278" data-s="NC"><td>278</td><td>Greenville, NC</td><td>NC</td><td>83</td><td></td></tr>
+<tr data-z="279" data-s="NC"><td>279</td><td>Elizabeth City, NC</td><td>NC</td><td>58</td><td></td></tr>
+<tr data-z="280" data-s="NC"><td>280</td><td>Concord, NC</td><td>NC</td><td>49</td><td></td></tr>
+<tr data-z="281" data-s="NC"><td>281</td><td>Mooresville, NC</td><td>NC</td><td>43</td><td></td></tr>
+<tr data-z="282" data-s="NC"><td>282</td><td>Charlotte, NC</td><td>NC</td><td>29</td><td></td></tr>
+<tr data-z="283" data-s="NC"><td>283</td><td>Fayetteville, NC</td><td>NC</td><td>77</td><td></td></tr>
+<tr data-z="284" data-s="NC"><td>284</td><td>Wilmington, NC</td><td>NC</td><td>55</td><td></td></tr>
+<tr data-z="285" data-s="NC"><td>285</td><td>Jacksonville, NC</td><td>NC</td><td>62</td><td></td></tr>
+<tr data-z="286" data-s="NC"><td>286</td><td>Hickory, NC</td><td>NC</td><td>79</td><td></td></tr>
+<tr data-z="287" data-s="NC"><td>287</td><td>Hendersonville, NC</td><td>NC</td><td>75</td><td></td></tr>
+<tr data-z="288" data-s="NC"><td>288</td><td>Asheville, NC</td><td>NC</td><td>5</td><td></td></tr>
+<tr data-z="289" data-s="NC"><td>289</td><td>Andrews, NC</td><td>NC</td><td>6</td><td></td></tr>
+<tr data-z="290" data-s="SC"><td>290</td><td>Lexington, SC</td><td>SC</td><td>49</td><td></td></tr>
+<tr data-z="291" data-s="SC"><td>291</td><td>Sumter, SC</td><td>SC</td><td>47</td><td></td></tr>
+<tr data-z="292" data-s="SC"><td>292</td><td>Columbia, SC</td><td>SC</td><td>13</td><td></td></tr>
+<tr data-z="293" data-s="SC"><td>293</td><td>Spartanburg, SC</td><td>SC</td><td>45</td><td></td></tr>
+<tr data-z="294" data-s="SC"><td>294</td><td>Charleston, SC</td><td>SC</td><td>57</td><td></td></tr>
+<tr data-z="295" data-s="SC"><td>295</td><td>Florence, SC</td><td>SC</td><td>57</td><td></td></tr>
+<tr data-z="296" data-s="SC"><td>296</td><td>Greenville, SC</td><td>SC</td><td>65</td><td></td></tr>
+<tr data-z="297" data-s="SC"><td>297</td><td>Rock Hill, SC</td><td>SC</td><td>25</td><td></td></tr>
+<tr data-z="298" data-s="SC"><td>298</td><td>Aiken, SC</td><td>SC</td><td>35</td><td></td></tr>
+<tr data-z="299" data-s="SC"><td>299</td><td>Hilton Head Island, SC</td><td>SC</td><td>31</td><td></td></tr>
+<tr data-z="300" data-s="GA"><td>300</td><td>Roswell, GA</td><td>GA</td><td>62</td><td></td></tr>
+<tr data-z="301" data-s="GA"><td>301</td><td>Rome, GA</td><td>GA</td><td>57</td><td></td></tr>
+<tr data-z="302" data-s="GA"><td>302</td><td>South Fulton, GA</td><td>GA</td><td>56</td><td></td></tr>
+<tr data-z="303" data-s="GA"><td>303</td><td>Atlanta, GA</td><td>GA</td><td>40</td><td></td></tr>
+<tr data-z="304" data-s="GA"><td>304</td><td>Statesboro, GA</td><td>GA</td><td>43</td><td></td></tr>
+<tr data-z="305" data-s="GA"><td>305</td><td>Gainesville, GA</td><td>GA</td><td>63</td><td></td></tr>
+<tr data-z="306" data-s="GA"><td>306</td><td>Athens, GA</td><td>GA</td><td>44</td><td></td></tr>
+<tr data-z="307" data-s="GA"><td>307</td><td>Dalton, GA</td><td>GA</td><td>32</td><td></td></tr>
+<tr data-z="308" data-s="GA"><td>308</td><td>Augusta, GA</td><td>GA</td><td>22</td><td></td></tr>
+<tr data-z="309" data-s="GA"><td>309</td><td>Augusta, GA</td><td>GA</td><td>7</td><td></td></tr>
+<tr data-z="310" data-s="GA"><td>310</td><td>Warner Robins, GA</td><td>GA</td><td>84</td><td></td></tr>
+<tr data-z="312" data-s="GA"><td>312</td><td>Macon, GA</td><td>GA</td><td>10</td><td></td></tr>
+<tr data-z="313" data-s="GA"><td>313</td><td>Hinesville, GA</td><td>GA</td><td>24</td><td></td></tr>
+<tr data-z="314" data-s="GA"><td>314</td><td>Savannah, GA</td><td>GA</td><td>12</td><td></td></tr>
+<tr data-z="315" data-s="GA"><td>315</td><td>St. Marys, GA</td><td>GA</td><td>47</td><td></td></tr>
+<tr data-z="316" data-s="GA"><td>316</td><td>Valdosta, GA</td><td>GA</td><td>31</td><td></td></tr>
+<tr data-z="317" data-s="GA"><td>317</td><td>Albany, GA</td><td>GA</td><td>52</td><td></td></tr>
+<tr data-z="318" data-s="GA"><td>318</td><td>Columbus, GA</td><td>GA</td><td>27</td><td></td></tr>
+<tr data-z="319" data-s="GA"><td>319</td><td>Columbus, GA</td><td>GA</td><td>7</td><td></td></tr>
+<tr data-z="320" data-s="FL"><td>320</td><td>St. Augustine, FL</td><td>FL</td><td>46</td><td></td></tr>
+<tr data-z="321" data-s="FL"><td>321</td><td>Palm Coast, FL</td><td>FL</td><td>45</td><td></td></tr>
+<tr data-z="322" data-s="FL"><td>322</td><td>Jacksonville, FL</td><td>FL</td><td>37</td><td></td></tr>
+<tr data-z="323" data-s="FL"><td>323</td><td>Tallahassee, FL</td><td>FL</td><td>43</td><td></td></tr>
+<tr data-z="324" data-s="FL"><td>324</td><td>Panama City, FL</td><td>FL</td><td>43</td><td></td></tr>
+<tr data-z="325" data-s="FL"><td>325</td><td>Pensacola, FL</td><td>FL</td><td>41</td><td></td></tr>
+<tr data-z="326" data-s="FL"><td>326</td><td>Gainesville, FL</td><td>FL</td><td>43</td><td></td></tr>
+<tr data-z="327" data-s="FL"><td>327</td><td>Deltona, FL</td><td>FL</td><td>44</td><td></td></tr>
+<tr data-z="328" data-s="FL"><td>328</td><td>Orlando, FL</td><td>FL</td><td>34</td><td></td></tr>
+<tr data-z="329" data-s="FL"><td>329</td><td>Palm Bay, FL</td><td>FL</td><td>34</td><td></td></tr>
+<tr data-z="330" data-s="FL"><td>330</td><td>Hialeah, FL</td><td>FL</td><td>51</td><td></td></tr>
+<tr data-z="331" data-s="FL"><td>331</td><td>Miami, FL</td><td>FL</td><td>63</td><td></td></tr>
+<tr data-z="333" data-s="FL"><td>333</td><td>Fort Lauderdale, FL</td><td>FL</td><td>28</td><td></td></tr>
+<tr data-z="334" data-s="FL"><td>334</td><td>West Palm Beach, FL</td><td>FL</td><td>57</td><td></td></tr>
+<tr data-z="335" data-s="FL"><td>335</td><td>Plant City, FL</td><td>FL</td><td>44</td><td></td></tr>
+<tr data-z="336" data-s="FL"><td>336</td><td>Tampa, FL</td><td>FL</td><td>27</td><td></td></tr>
+<tr data-z="337" data-s="FL"><td>337</td><td>St. Petersburg, FL</td><td>FL</td><td>39</td><td></td></tr>
+<tr data-z="338" data-s="FL"><td>338</td><td>Lakeland, FL</td><td>FL</td><td>52</td><td></td></tr>
+<tr data-z="339" data-s="FL"><td>339</td><td>Cape Coral, FL</td><td>FL</td><td>49</td><td></td></tr>
+<tr data-z="341" data-s="FL"><td>341</td><td>Bonita Springs, FL</td><td>FL</td><td>24</td><td></td></tr>
+<tr data-z="342" data-s="FL"><td>342</td><td>North Port, FL</td><td>FL</td><td>48</td><td></td></tr>
+<tr data-z="344" data-s="FL"><td>344</td><td>Ocala, FL</td><td>FL</td><td>34</td><td></td></tr>
+<tr data-z="346" data-s="FL"><td>346</td><td>Dunedin, FL</td><td>FL</td><td>33</td><td></td></tr>
+<tr data-z="347" data-s="FL"><td>347</td><td>Kissimmee, FL</td><td>FL</td><td>32</td><td></td></tr>
+<tr data-z="349" data-s="FL"><td>349</td><td>Port St. Lucie, FL</td><td>FL</td><td>22</td><td></td></tr>
+<tr data-z="350" data-s="AL"><td>350</td><td>Alabaster, AL</td><td>AL</td><td>57</td><td></td></tr>
+<tr data-z="351" data-s="AL"><td>351</td><td>Trussville, AL</td><td>AL</td><td>42</td><td></td></tr>
+<tr data-z="352" data-s="AL"><td>352</td><td>Birmingham, AL</td><td>AL</td><td>31</td><td></td></tr>
+<tr data-z="354" data-s="AL"><td>354</td><td>Tuscaloosa, AL</td><td>AL</td><td>34</td><td></td></tr>
+<tr data-z="355" data-s="AL"><td>355</td><td>Jasper, AL</td><td>AL</td><td>41</td><td></td></tr>
+<tr data-z="356" data-s="AL"><td>356</td><td>Decatur, AL</td><td>AL</td><td>37</td><td></td></tr>
+<tr data-z="357" data-s="AL"><td>357</td><td>Huntsville, AL</td><td>AL</td><td>32</td><td></td></tr>
+<tr data-z="358" data-s="AL"><td>358</td><td>Huntsville, AL</td><td>AL</td><td>11</td><td></td></tr>
+<tr data-z="359" data-s="AL"><td>359</td><td>Gadsden, AL</td><td>AL</td><td>39</td><td></td></tr>
+<tr data-z="360" data-s="AL"><td>360</td><td>Prattville, AL</td><td>AL</td><td>57</td><td></td></tr>
+<tr data-z="361" data-s="AL"><td>361</td><td>Montgomery, AL</td><td>AL</td><td>16</td><td></td></tr>
+<tr data-z="362" data-s="AL"><td>362</td><td>Oxford, AL</td><td>AL</td><td>28</td><td></td></tr>
+<tr data-z="363" data-s="AL"><td>363</td><td>Dothan, AL</td><td>AL</td><td>34</td><td></td></tr>
+<tr data-z="364" data-s="AL"><td>364</td><td>Andalusia, AL</td><td>AL</td><td>32</td><td></td></tr>
+<tr data-z="365" data-s="AL"><td>365</td><td>Daphne, AL</td><td>AL</td><td>60</td><td></td></tr>
+<tr data-z="366" data-s="AL"><td>366</td><td>Mobile, AL</td><td>AL</td><td>21</td><td></td></tr>
+<tr data-z="367" data-s="AL"><td>367</td><td>Selma, AL</td><td>AL</td><td>44</td><td></td></tr>
+<tr data-z="368" data-s="AL"><td>368</td><td>Auburn, AL</td><td>AL</td><td>27</td><td></td></tr>
+<tr data-z="369" data-s="AL"><td>369</td><td>York, AL</td><td>AL</td><td>13</td><td></td></tr>
+<tr data-z="370" data-s="TN"><td>370</td><td>Nashville, TN</td><td>TN</td><td>64</td><td></td></tr>
+<tr data-z="371" data-s="TN"><td>371</td><td>Murfreesboro, TN</td><td>TN</td><td>47</td><td></td></tr>
+<tr data-z="372" data-s="TN"><td>372</td><td>Nashville, TN</td><td>TN</td><td>23</td><td></td></tr>
+<tr data-z="373" data-s="TN"><td>373</td><td>Cleveland, TN</td><td>TN</td><td>77</td><td></td></tr>
+<tr data-z="374" data-s="TN"><td>374</td><td>Chattanooga, TN</td><td>TN</td><td>16</td><td></td></tr>
+<tr data-z="376" data-s="TN"><td>376</td><td>Johnson City, TN</td><td>TN</td><td>33</td><td></td></tr>
+<tr data-z="377" data-s="TN"><td>377</td><td>Greeneville, TN</td><td>TN</td><td>48</td><td></td></tr>
+<tr data-z="378" data-s="TN"><td>378</td><td>Maryville, TN</td><td>TN</td><td>58</td><td></td></tr>
+<tr data-z="379" data-s="TN"><td>379</td><td>Knoxville, TN</td><td>TN</td><td>19</td><td></td></tr>
+<tr data-z="380" data-s="TN"><td>380</td><td>Collierville, TN</td><td>TN</td><td>50</td><td></td></tr>
+<tr data-z="381" data-s="TN"><td>381</td><td>Memphis, TN</td><td>TN</td><td>31</td><td></td></tr>
+<tr data-z="382" data-s="TN"><td>382</td><td>Union City, TN</td><td>TN</td><td>28</td><td></td></tr>
+<tr data-z="383" data-s="TN"><td>383</td><td>Jackson, TN</td><td>TN</td><td>61</td><td></td></tr>
+<tr data-z="384" data-s="TN"><td>384</td><td>Columbia, TN</td><td>TN</td><td>34</td><td></td></tr>
+<tr data-z="385" data-s="TN"><td>385</td><td>Cookeville, TN</td><td>TN</td><td>47</td><td></td></tr>
+<tr data-z="386" data-s="MS"><td>386</td><td>Southaven, MS</td><td>MS</td><td>53</td><td></td></tr>
+<tr data-z="387" data-s="MS"><td>387</td><td>Greenville, MS</td><td>MS</td><td>40</td><td></td></tr>
+<tr data-z="388" data-s="MS"><td>388</td><td>Tupelo, MS</td><td>MS</td><td>41</td><td></td></tr>
+<tr data-z="389" data-s="MS"><td>389</td><td>Greenwood, MS</td><td>MS</td><td>37</td><td></td></tr>
+<tr data-z="390" data-s="MS"><td>390</td><td>Clinton, MS</td><td>MS</td><td>36</td><td></td></tr>
+<tr data-z="391" data-s="MS"><td>391</td><td>Madison, MS</td><td>MS</td><td>43</td><td></td></tr>
+<tr data-z="392" data-s="MS"><td>392</td><td>Jackson, MS</td><td>MS</td><td>17</td><td></td></tr>
+<tr data-z="393" data-s="MS"><td>393</td><td>Meridian, MS</td><td>MS</td><td>40</td><td></td></tr>
+<tr data-z="394" data-s="MS"><td>394</td><td>Hattiesburg, MS</td><td>MS</td><td>36</td><td></td></tr>
+<tr data-z="395" data-s="MS"><td>395</td><td>Gulfport, MS</td><td>MS</td><td>28</td><td></td></tr>
+<tr data-z="396" data-s="MS"><td>396</td><td>McComb, MS</td><td>MS</td><td>26</td><td></td></tr>
+<tr data-z="397" data-s="MS"><td>397</td><td>Starkville, MS</td><td>MS</td><td>30</td><td></td></tr>
+<tr data-z="398" data-s="GA"><td>398</td><td>Bainbridge, GA</td><td>GA</td><td>31</td><td></td></tr>
+<tr data-z="400" data-s="KY"><td>400</td><td>Louisville, KY</td><td>KY</td><td>49</td><td></td></tr>
+<tr data-z="401" data-s="KY"><td>401</td><td>Louisville, KY</td><td>KY</td><td>31</td><td></td></tr>
+<tr data-z="402" data-s="KY"><td>402</td><td>Louisville, KY</td><td>KY</td><td>34</td><td></td></tr>
+<tr data-z="403" data-s="KY"><td>403</td><td>Georgetown, KY</td><td>KY</td><td>40</td><td></td></tr>
+<tr data-z="404" data-s="KY"><td>404</td><td>Richmond, KY</td><td>KY</td><td>25</td><td></td></tr>
+<tr data-z="405" data-s="KY"><td>405</td><td>Lexington, KY</td><td>KY</td><td>16</td><td></td></tr>
+<tr data-z="406" data-s="KY"><td>406</td><td>Frankfort, KY</td><td>KY</td><td>1</td><td></td></tr>
+<tr data-z="407" data-s="KY"><td>407</td><td>Corbin, KY</td><td>KY</td><td>11</td><td></td></tr>
+<tr data-z="408" data-s="KY"><td>408</td><td>Harlan, KY</td><td>KY</td><td>37</td><td></td></tr>
+<tr data-z="409" data-s="KY TN"><td>409</td><td>Middlesborough, KY</td><td>KY, TN</td><td>30</td><td></td></tr>
+<tr data-z="410" data-s="KY"><td>410</td><td>Covington, KY</td><td>KY</td><td>53</td><td></td></tr>
+<tr data-z="411" data-s="KY"><td>411</td><td>Ashland, KY</td><td>KY</td><td>27</td><td></td></tr>
+<tr data-z="412" data-s="KY"><td>412</td><td>Paintsville, KY</td><td>KY</td><td>29</td><td></td></tr>
+<tr data-z="413" data-s="KY"><td>413</td><td>Jackson, KY</td><td>KY</td><td>19</td><td></td></tr>
+<tr data-z="414" data-s="KY"><td>414</td><td>West Liberty, KY</td><td>KY</td><td>6</td><td></td></tr>
+<tr data-z="415" data-s="KY"><td>415</td><td>Pikeville, KY</td><td>KY</td><td>38</td><td></td></tr>
+<tr data-z="416" data-s="KY"><td>416</td><td>Prestonsburg, KY</td><td>KY</td><td>34</td><td></td></tr>
+<tr data-z="417" data-s="KY"><td>417</td><td>Hazard, KY</td><td>KY</td><td>33</td><td></td></tr>
+<tr data-z="418" data-s="KY"><td>418</td><td>Whitesburg, KY</td><td>KY</td><td>33</td><td></td></tr>
+<tr data-z="420" data-s="KY"><td>420</td><td>Paducah, KY</td><td>KY</td><td>48</td><td></td></tr>
+<tr data-z="421" data-s="KY"><td>421</td><td>Bowling Green, KY</td><td>KY</td><td>28</td><td></td></tr>
+<tr data-z="422" data-s="KY"><td>422</td><td>Hopkinsville, KY</td><td>KY</td><td>30</td><td></td></tr>
+<tr data-z="423" data-s="KY"><td>423</td><td>Owensboro, KY</td><td>KY</td><td>40</td><td></td></tr>
+<tr data-z="424" data-s="KY"><td>424</td><td>Henderson, KY</td><td>KY</td><td>28</td><td></td></tr>
+<tr data-z="425" data-s="KY"><td>425</td><td>Somerset, KY</td><td>KY</td><td>14</td><td></td></tr>
+<tr data-z="426" data-s="KY"><td>426</td><td>Monticello, KY</td><td>KY</td><td>12</td><td></td></tr>
+<tr data-z="427" data-s="KY"><td>427</td><td>Elizabethtown, KY</td><td>KY</td><td>34</td><td></td></tr>
+<tr data-z="430" data-s="OH"><td>430</td><td>Columbus, OH</td><td>OH</td><td>62</td><td></td></tr>
+<tr data-z="431" data-s="OH"><td>431</td><td>Columbus, OH</td><td>OH</td><td>46</td><td></td></tr>
+<tr data-z="432" data-s="OH"><td>432</td><td>Columbus, OH</td><td>OH</td><td>30</td><td></td></tr>
+<tr data-z="433" data-s="OH"><td>433</td><td>Marion, OH</td><td>OH</td><td>40</td><td></td></tr>
+<tr data-z="434" data-s="OH"><td>434</td><td>Bowling Green, OH</td><td>OH</td><td>43</td><td></td></tr>
+<tr data-z="435" data-s="OH"><td>435</td><td>Perrysburg, OH</td><td>OH</td><td>53</td><td></td></tr>
+<tr data-z="436" data-s="OH"><td>436</td><td>Toledo, OH</td><td>OH</td><td>17</td><td></td></tr>
+<tr data-z="437" data-s="OH"><td>437</td><td>Zanesville, OH</td><td>OH</td><td>56</td><td></td></tr>
+<tr data-z="438" data-s="OH"><td>438</td><td>Coshocton, OH</td><td>OH</td><td>17</td><td></td></tr>
+<tr data-z="439" data-s="OH"><td>439</td><td>Steubenville, OH</td><td>OH</td><td>55</td><td></td></tr>
+<tr data-z="440" data-s="OH"><td>440</td><td>Lorain, OH</td><td>OH</td><td>57</td><td></td></tr>
+<tr data-z="441" data-s="OH"><td>441</td><td>Cleveland, OH</td><td>OH</td><td>48</td><td></td></tr>
+<tr data-z="442" data-s="OH"><td>442</td><td>Cuyahoga Falls, OH</td><td>OH</td><td>44</td><td></td></tr>
+<tr data-z="443" data-s="OH"><td>443</td><td>Akron, OH</td><td>OH</td><td>18</td><td></td></tr>
+<tr data-z="444" data-s="OH"><td>444</td><td>Warren, OH</td><td>OH</td><td>52</td><td></td></tr>
+<tr data-z="445" data-s="OH"><td>445</td><td>Youngstown, OH</td><td>OH</td><td>13</td><td></td></tr>
+<tr data-z="446" data-s="OH"><td>446</td><td>Massillon, OH</td><td>OH</td><td>72</td><td></td></tr>
+<tr data-z="447" data-s="OH"><td>447</td><td>Canton, OH</td><td>OH</td><td>14</td><td></td></tr>
+<tr data-z="448" data-s="OH"><td>448</td><td>Sandusky, OH</td><td>OH</td><td>56</td><td></td></tr>
+<tr data-z="449" data-s="OH"><td>449</td><td>Mansfield, OH</td><td>OH</td><td>7</td><td></td></tr>
+<tr data-z="450" data-s="OH"><td>450</td><td>Hamilton, OH</td><td>OH</td><td>33</td><td></td></tr>
+<tr data-z="451" data-s="OH"><td>451</td><td>Loveland, OH</td><td>OH</td><td>48</td><td></td></tr>
+<tr data-z="452" data-s="OH"><td>452</td><td>Cincinnati, OH</td><td>OH</td><td>46</td><td></td></tr>
+<tr data-z="453" data-s="OH"><td>453</td><td>Fairborn, OH</td><td>OH</td><td>77</td><td></td></tr>
+<tr data-z="454" data-s="OH"><td>454</td><td>Dayton, OH</td><td>OH</td><td>30</td><td></td></tr>
+<tr data-z="455" data-s="OH"><td>455</td><td>Springfield, OH</td><td>OH</td><td>6</td><td></td></tr>
+<tr data-z="456" data-s="OH"><td>456</td><td>Chillicothe, OH</td><td>OH</td><td>64</td><td></td></tr>
+<tr data-z="457" data-s="OH"><td>457</td><td>Athens, OH</td><td>OH</td><td>47</td><td></td></tr>
+<tr data-z="458" data-s="OH"><td>458</td><td>Findlay, OH</td><td>OH</td><td>82</td><td></td></tr>
+<tr data-z="460" data-s="IN"><td>460</td><td>Fishers, IN</td><td>IN</td><td>44</td><td></td></tr>
+<tr data-z="461" data-s="IN"><td>461</td><td>Greenwood, IN</td><td>IN</td><td>62</td><td></td></tr>
+<tr data-z="462" data-s="IN"><td>462</td><td>Indianapolis, IN</td><td>IN</td><td>38</td><td></td></tr>
+<tr data-z="463" data-s="IN"><td>463</td><td>Hammond, IN</td><td>IN</td><td>45</td><td></td></tr>
+<tr data-z="464" data-s="IN"><td>464</td><td>Gary, IN</td><td>IN</td><td>9</td><td></td></tr>
+<tr data-z="465" data-s="IN"><td>465</td><td>Elkhart, IN</td><td>IN</td><td>48</td><td></td></tr>
+<tr data-z="466" data-s="IN"><td>466</td><td>South Bend, IN</td><td>IN</td><td>11</td><td></td></tr>
+<tr data-z="467" data-s="IN"><td>467</td><td>Huntington, IN</td><td>IN</td><td>62</td><td></td></tr>
+<tr data-z="468" data-s="IN"><td>468</td><td>Fort Wayne, IN</td><td>IN</td><td>16</td><td></td></tr>
+<tr data-z="469" data-s="IN"><td>469</td><td>Kokomo, IN</td><td>IN</td><td>62</td><td></td></tr>
+<tr data-z="470" data-s="IN"><td>470</td><td>Batesville, IN</td><td>IN</td><td>29</td><td></td></tr>
+<tr data-z="471" data-s="IN"><td>471</td><td>Jeffersonville, IN</td><td>IN</td><td>45</td><td></td></tr>
+<tr data-z="472" data-s="IN"><td>472</td><td>Columbus, IN</td><td>IN</td><td>33</td><td></td></tr>
+<tr data-z="473" data-s="IN"><td>473</td><td>Muncie, IN</td><td>IN</td><td>59</td><td></td></tr>
+<tr data-z="474" data-s="IN"><td>474</td><td>Bloomington, IN</td><td>IN</td><td>43</td><td></td></tr>
+<tr data-z="475" data-s="IN"><td>475</td><td>Vincennes, IN</td><td>IN</td><td>52</td><td></td></tr>
+<tr data-z="476" data-s="IN"><td>476</td><td>Princeton, IN</td><td>IN</td><td>26</td><td></td></tr>
+<tr data-z="477" data-s="IN"><td>477</td><td>Evansville, IN</td><td>IN</td><td>9</td><td></td></tr>
+<tr data-z="478" data-s="IN"><td>478</td><td>Terre Haute, IN</td><td>IN</td><td>49</td><td></td></tr>
+<tr data-z="479" data-s="IN"><td>479</td><td>Lafayette, IN</td><td>IN</td><td>65</td><td></td></tr>
+<tr data-z="480" data-s="MI"><td>480</td><td>Warren, MI</td><td>MI</td><td>69</td><td></td></tr>
+<tr data-z="481" data-s="MI"><td>481</td><td>Ann Arbor, MI</td><td>MI</td><td>70</td><td></td></tr>
+<tr data-z="482" data-s="MI"><td>482</td><td>Detroit, MI</td><td>MI</td><td>39</td><td></td></tr>
+<tr data-z="483" data-s="MI"><td>483</td><td>Sterling Heights, MI</td><td>MI</td><td>51</td><td></td></tr>
+<tr data-z="484" data-s="MI"><td>484</td><td>Fenton, MI</td><td>MI</td><td>59</td><td></td></tr>
+<tr data-z="485" data-s="MI"><td>485</td><td>Flint, MI</td><td>MI</td><td>10</td><td></td></tr>
+<tr data-z="486" data-s="MI"><td>486</td><td>Saginaw, MI</td><td>MI</td><td>51</td><td></td></tr>
+<tr data-z="487" data-s="MI"><td>487</td><td>Bay City, MI</td><td>MI</td><td>50</td><td></td></tr>
+<tr data-z="488" data-s="MI"><td>488</td><td>East Lansing, MI</td><td>MI</td><td>79</td><td></td></tr>
+<tr data-z="489" data-s="MI"><td>489</td><td>Lansing, MI</td><td>MI</td><td>7</td><td></td></tr>
+<tr data-z="490" data-s="MI"><td>490</td><td>Kalamazoo, MI</td><td>MI</td><td>79</td><td></td></tr>
+<tr data-z="491" data-s="MI"><td>491</td><td>Niles, MI</td><td>MI</td><td>20</td><td></td></tr>
+<tr data-z="492" data-s="MI"><td>492</td><td>Jackson, MI</td><td>MI</td><td>58</td><td></td></tr>
+<tr data-z="493" data-s="MI"><td>493</td><td>Big Rapids, MI</td><td>MI</td><td>42</td><td></td></tr>
+<tr data-z="494" data-s="MI"><td>494</td><td>Muskegon, MI</td><td>MI</td><td>50</td><td></td></tr>
+<tr data-z="495" data-s="MI"><td>495</td><td>Grand Rapids, MI</td><td>MI</td><td>14</td><td></td></tr>
+<tr data-z="496" data-s="MI"><td>496</td><td>Traverse City, MI</td><td>MI</td><td>67</td><td></td></tr>
+<tr data-z="497" data-s="MI"><td>497</td><td>Sault Ste. Marie, MI</td><td>MI</td><td>66</td><td></td></tr>
+<tr data-z="498" data-s="MI"><td>498</td><td>Marquette, MI</td><td>MI</td><td>65</td><td></td></tr>
+<tr data-z="499" data-s="MI"><td>499</td><td>Houghton, MI</td><td>MI</td><td>46</td><td></td></tr>
+<tr data-z="500" data-s="IA"><td>500</td><td>Ankeny, IA</td><td>IA</td><td>63</td><td></td></tr>
+<tr data-z="501" data-s="IA"><td>501</td><td>Marshalltown, IA</td><td>IA</td><td>69</td><td></td></tr>
+<tr data-z="502" data-s="IA"><td>502</td><td>West Des Moines, IA</td><td>IA</td><td>64</td><td></td></tr>
+<tr data-z="503" data-s="IA"><td>503</td><td>Des Moines, IA</td><td>IA</td><td>17</td><td></td></tr>
+<tr data-z="504" data-s="IA"><td>504</td><td>Mason City, IA</td><td>IA</td><td>55</td><td></td></tr>
+<tr data-z="505" data-s="IA"><td>505</td><td>Fort Dodge, IA</td><td>IA</td><td>74</td><td></td></tr>
+<tr data-z="506" data-s="IA"><td>506</td><td>Cedar Falls, IA</td><td>IA</td><td>68</td><td></td></tr>
+<tr data-z="507" data-s="IA"><td>507</td><td>Waterloo, IA</td><td>IA</td><td>4</td><td></td></tr>
+<tr data-z="508" data-s="IA"><td>508</td><td>Creston, IA</td><td>IA</td><td>28</td><td></td></tr>
+<tr data-z="510" data-s="IA SD"><td>510</td><td>Le Mars, IA</td><td>IA, SD</td><td>55</td><td></td></tr>
+<tr data-z="511" data-s="IA"><td>511</td><td>Sioux City, IA</td><td>IA</td><td>8</td><td></td></tr>
+<tr data-z="512" data-s="IA"><td>512</td><td>Sioux Center, IA</td><td>IA</td><td>20</td><td></td></tr>
+<tr data-z="513" data-s="IA"><td>513</td><td>Spencer, IA</td><td>IA</td><td>23</td><td></td></tr>
+<tr data-z="514" data-s="IA"><td>514</td><td>Carroll, IA</td><td>IA</td><td>32</td><td></td></tr>
+<tr data-z="515" data-s="IA"><td>515</td><td>Council Bluffs, IA</td><td>IA</td><td>54</td><td></td></tr>
+<tr data-z="516" data-s="IA MO"><td>516</td><td>Clarinda, IA</td><td>IA, MO</td><td>20</td><td></td></tr>
+<tr data-z="520" data-s="IA"><td>520</td><td>Dubuque, IA</td><td>IA</td><td>44</td><td></td></tr>
+<tr data-z="521" data-s="IA"><td>521</td><td>Decorah, IA</td><td>IA</td><td>32</td><td></td></tr>
+<tr data-z="522" data-s="IA"><td>522</td><td>Iowa City, IA</td><td>IA</td><td>47</td><td></td></tr>
+<tr data-z="523" data-s="IA"><td>523</td><td>Marion, IA</td><td>IA</td><td>53</td><td></td></tr>
+<tr data-z="524" data-s="IA"><td>524</td><td>Cedar Rapids, IA</td><td>IA</td><td>6</td><td></td></tr>
+<tr data-z="525" data-s="IA"><td>525</td><td>Ottumwa, IA</td><td>IA</td><td>50</td><td></td></tr>
+<tr data-z="526" data-s="IA MO"><td>526</td><td>Burlington, IA</td><td>IA, MO</td><td>34</td><td></td></tr>
+<tr data-z="527" data-s="IA"><td>527</td><td>Bettendorf, IA</td><td>IA</td><td>44</td><td></td></tr>
+<tr data-z="528" data-s="IA"><td>528</td><td>Davenport, IA</td><td>IA</td><td>6</td><td></td></tr>
+<tr data-z="530" data-s="WI"><td>530</td><td>Sheboygan, WI</td><td>WI</td><td>75</td><td></td></tr>
+<tr data-z="531" data-s="WI"><td>531</td><td>Kenosha, WI</td><td>WI</td><td>55</td><td></td></tr>
+<tr data-z="532" data-s="WI"><td>532</td><td>Milwaukee, WI</td><td>WI</td><td>30</td><td></td></tr>
+<tr data-z="534" data-s="WI"><td>534</td><td>Racine, WI</td><td>WI</td><td>5</td><td></td></tr>
+<tr data-z="535" data-s="WI"><td>535</td><td>Janesville, WI</td><td>WI</td><td>81</td><td></td></tr>
+<tr data-z="537" data-s="WI"><td>537</td><td>Madison, WI</td><td>WI</td><td>14</td><td></td></tr>
+<tr data-z="538" data-s="WI"><td>538</td><td>Platteville, WI</td><td>WI</td><td>21</td><td></td></tr>
+<tr data-z="539" data-s="WI"><td>539</td><td>Beaver Dam, WI</td><td>WI</td><td>48</td><td></td></tr>
+<tr data-z="540" data-s="WI"><td>540</td><td>River Falls, WI</td><td>WI</td><td>24</td><td></td></tr>
+<tr data-z="541" data-s="WI"><td>541</td><td>De Pere, WI</td><td>WI</td><td>54</td><td></td></tr>
+<tr data-z="542" data-s="WI"><td>542</td><td>Manitowoc, WI</td><td>WI</td><td>27</td><td></td></tr>
+<tr data-z="543" data-s="WI"><td>543</td><td>Green Bay, WI</td><td>WI</td><td>7</td><td></td></tr>
+<tr data-z="544" data-s="WI"><td>544</td><td>Wausau, WI</td><td>WI</td><td>77</td><td></td></tr>
+<tr data-z="545" data-s="WI"><td>545</td><td>Rhinelander, WI</td><td>WI</td><td>45</td><td></td></tr>
+<tr data-z="546" data-s="WI"><td>546</td><td>La Crosse, WI</td><td>WI</td><td>53</td><td></td></tr>
+<tr data-z="547" data-s="WI"><td>547</td><td>Eau Claire, WI</td><td>WI</td><td>49</td><td></td></tr>
+<tr data-z="548" data-s="WI"><td>548</td><td>Superior, WI</td><td>WI</td><td>62</td><td></td></tr>
+<tr data-z="549" data-s="WI"><td>549</td><td>Appleton, WI</td><td>WI</td><td>56</td><td></td></tr>
+<tr data-z="550" data-s="MN"><td>550</td><td>Lakeville, MN</td><td>MN</td><td>69</td><td></td></tr>
+<tr data-z="551" data-s="MN"><td>551</td><td>St. Paul, MN</td><td>MN</td><td>32</td><td></td></tr>
+<tr data-z="553" data-s="MN"><td>553</td><td>Maple Grove, MN</td><td>MN</td><td>86</td><td></td></tr>
+<tr data-z="554" data-s="MN"><td>554</td><td>Minneapolis, MN</td><td>MN</td><td>51</td><td></td></tr>
+<tr data-z="556" data-s="MN"><td>556</td><td>Two Harbors, MN</td><td>MN</td><td>13</td><td></td></tr>
+<tr data-z="557" data-s="MN"><td>557</td><td>Hibbing, MN</td><td>MN</td><td>69</td><td></td></tr>
+<tr data-z="558" data-s="MN"><td>558</td><td>Duluth, MN</td><td>MN</td><td>11</td><td></td></tr>
+<tr data-z="559" data-s="MN"><td>559</td><td>Rochester, MN</td><td>MN</td><td>71</td><td></td></tr>
+<tr data-z="560" data-s="MN"><td>560</td><td>Mankato, MN</td><td>MN</td><td>71</td><td></td></tr>
+<tr data-z="561" data-s="MN"><td>561</td><td>Worthington, MN</td><td>MN</td><td>66</td><td></td></tr>
+<tr data-z="562" data-s="MN"><td>562</td><td>Willmar, MN</td><td>MN</td><td>74</td><td></td></tr>
+<tr data-z="563" data-s="MN"><td>563</td><td>St. Cloud, MN</td><td>MN</td><td>70</td><td></td></tr>
+<tr data-z="564" data-s="MN"><td>564</td><td>Brainerd, MN</td><td>MN</td><td>39</td><td></td></tr>
+<tr data-z="565" data-s="MN"><td>565</td><td>Moorhead, MN</td><td>MN</td><td>71</td><td></td></tr>
+<tr data-z="566" data-s="MN"><td>566</td><td>Bemidji, MN</td><td>MN</td><td>48</td><td></td></tr>
+<tr data-z="567" data-s="MN"><td>567</td><td>East Grand Forks, MN</td><td>MN</td><td>40</td><td></td></tr>
+<tr data-z="570" data-s="SD"><td>570</td><td>Brookings, SD</td><td>SD</td><td>69</td><td></td></tr>
+<tr data-z="571" data-s="SD"><td>571</td><td>Sioux Falls, SD</td><td>SD</td><td>9</td><td></td></tr>
+<tr data-z="572" data-s="SD"><td>572</td><td>Watertown, SD</td><td>SD</td><td>56</td><td></td></tr>
+<tr data-z="573" data-s="SD"><td>573</td><td>Mitchell, SD</td><td>SD</td><td>60</td><td></td></tr>
+<tr data-z="574" data-s="SD"><td>574</td><td>Aberdeen, SD</td><td>SD</td><td>49</td><td></td></tr>
+<tr data-z="575" data-s="SD"><td>575</td><td>Pierre, SD</td><td>SD</td><td>43</td><td></td></tr>
+<tr data-z="576" data-s="SD ND"><td>576</td><td>Mobridge, SD</td><td>SD, ND</td><td>32</td><td></td></tr>
+<tr data-z="577" data-s="SD MT WY"><td>577</td><td>Rapid City, SD</td><td>SD, MT, WY</td><td>57</td><td></td></tr>
+<tr data-z="580" data-s="ND"><td>580</td><td>West Fargo, ND</td><td>ND</td><td>60</td><td></td></tr>
+<tr data-z="581" data-s="ND"><td>581</td><td>Fargo, ND</td><td>ND</td><td>4</td><td></td></tr>
+<tr data-z="582" data-s="ND"><td>582</td><td>Grand Forks, ND</td><td>ND</td><td>58</td><td></td></tr>
+<tr data-z="583" data-s="ND"><td>583</td><td>Devils Lake, ND</td><td>ND</td><td>50</td><td></td></tr>
+<tr data-z="584" data-s="ND SD"><td>584</td><td>Jamestown, ND</td><td>ND, SD</td><td>62</td><td></td></tr>
+<tr data-z="585" data-s="ND"><td>585</td><td>Bismarck, ND</td><td>ND</td><td>45</td><td></td></tr>
+<tr data-z="586" data-s="ND SD"><td>586</td><td>Dickinson, ND</td><td>ND, SD</td><td>31</td><td></td></tr>
+<tr data-z="587" data-s="ND"><td>587</td><td>Minot, ND</td><td>ND</td><td>63</td><td></td></tr>
+<tr data-z="588" data-s="ND"><td>588</td><td>Williston, ND</td><td>ND</td><td>15</td><td></td></tr>
+<tr data-z="590" data-s="MT"><td>590</td><td>Livingston, MT</td><td>MT</td><td>72</td><td></td></tr>
+<tr data-z="591" data-s="MT"><td>591</td><td>Billings, MT</td><td>MT</td><td>4</td><td></td></tr>
+<tr data-z="592" data-s="MT ND"><td>592</td><td>Sidney, MT</td><td>MT, ND</td><td>41</td><td></td></tr>
+<tr data-z="593" data-s="MT"><td>593</td><td>Miles City, MT</td><td>MT</td><td>30</td><td></td></tr>
+<tr data-z="594" data-s="MT"><td>594</td><td>Great Falls, MT</td><td>MT</td><td>61</td><td></td></tr>
+<tr data-z="595" data-s="MT"><td>595</td><td>Havre, MT</td><td>MT</td><td>23</td><td></td></tr>
+<tr data-z="596" data-s="MT"><td>596</td><td>Helena, MT</td><td>MT</td><td>19</td><td></td></tr>
+<tr data-z="597" data-s="MT"><td>597</td><td>Bozeman, MT</td><td>MT</td><td>42</td><td></td></tr>
+<tr data-z="598" data-s="MT"><td>598</td><td>Missoula, MT</td><td>MT</td><td>50</td><td></td></tr>
+<tr data-z="599" data-s="MT"><td>599</td><td>Kalispell, MT</td><td>MT</td><td>27</td><td></td></tr>
+<tr data-z="600" data-s="IL"><td>600</td><td>Chicago, IL</td><td>IL</td><td>65</td><td></td></tr>
+<tr data-z="601" data-s="IL"><td>601</td><td>Elgin, IL</td><td>IL</td><td>72</td><td></td></tr>
+<tr data-z="602" data-s="IL"><td>602</td><td>Evanston, IL</td><td>IL</td><td>4</td><td></td></tr>
+<tr data-z="603" data-s="IL"><td>603</td><td>Oak Park, IL</td><td>IL</td><td>4</td><td></td></tr>
+<tr data-z="604" data-s="IL"><td>604</td><td>Joliet, IL</td><td>IL</td><td>79</td><td></td></tr>
+<tr data-z="605" data-s="IL"><td>605</td><td>Aurora, IL</td><td>IL</td><td>56</td><td></td></tr>
+<tr data-z="606" data-s="IL"><td>606</td><td>Chicago, IL</td><td>IL</td><td>56</td><td></td></tr>
+<tr data-z="607" data-s="IL"><td>607</td><td>Niles, IL</td><td>IL</td><td>4</td><td></td></tr>
+<tr data-z="608" data-s="IL"><td>608</td><td>Cicero, IL</td><td>IL</td><td>4</td><td></td></tr>
+<tr data-z="609" data-s="IL"><td>609</td><td>Kankakee, IL</td><td>IL</td><td>56</td><td></td></tr>
+<tr data-z="610" data-s="IL"><td>610</td><td>Belvidere, IL</td><td>IL</td><td>66</td><td></td></tr>
+<tr data-z="611" data-s="IL"><td>611</td><td>Rockford, IL</td><td>IL</td><td>11</td><td></td></tr>
+<tr data-z="612" data-s="IL"><td>612</td><td>Moline, IL</td><td>IL</td><td>44</td><td></td></tr>
+<tr data-z="613" data-s="IL"><td>613</td><td>Ottawa, IL</td><td>IL</td><td>62</td><td></td></tr>
+<tr data-z="614" data-s="IL"><td>614</td><td>Galesburg, IL</td><td>IL</td><td>73</td><td></td></tr>
+<tr data-z="615" data-s="IL"><td>615</td><td>Pekin, IL</td><td>IL</td><td>46</td><td></td></tr>
+<tr data-z="616" data-s="IL"><td>616</td><td>Peoria, IL</td><td>IL</td><td>12</td><td></td></tr>
+<tr data-z="617" data-s="IL"><td>617</td><td>Bloomington, IL</td><td>IL</td><td>53</td><td></td></tr>
+<tr data-z="618" data-s="IL"><td>618</td><td>Champaign, IL</td><td>IL</td><td>58</td><td></td></tr>
+<tr data-z="619" data-s="IL"><td>619</td><td>Charleston, IL</td><td>IL</td><td>30</td><td></td></tr>
+<tr data-z="620" data-s="IL"><td>620</td><td>Granite City, IL</td><td>IL</td><td>75</td><td></td></tr>
+<tr data-z="622" data-s="IL"><td>622</td><td>Belleville, IL</td><td>IL</td><td>74</td><td></td></tr>
+<tr data-z="623" data-s="IL"><td>623</td><td>Quincy, IL</td><td>IL</td><td>52</td><td></td></tr>
+<tr data-z="624" data-s="IL"><td>624</td><td>Effingham, IL</td><td>IL</td><td>60</td><td></td></tr>
+<tr data-z="625" data-s="IL"><td>625</td><td>Decatur, IL</td><td>IL</td><td>51</td><td></td></tr>
+<tr data-z="626" data-s="IL"><td>626</td><td>Jacksonville, IL</td><td>IL</td><td>57</td><td></td></tr>
+<tr data-z="627" data-s="IL"><td>627</td><td>Springfield, IL</td><td>IL</td><td>8</td><td></td></tr>
+<tr data-z="628" data-s="IL"><td>628</td><td>Mount Vernon, IL</td><td>IL</td><td>86</td><td></td></tr>
+<tr data-z="629" data-s="IL"><td>629</td><td>Carbondale, IL</td><td>IL</td><td>78</td><td></td></tr>
+<tr data-z="630" data-s="MO"><td>630</td><td>Florissant, MO</td><td>MO</td><td>57</td><td></td></tr>
+<tr data-z="631" data-s="MO"><td>631</td><td>St. Louis, MO</td><td>MO</td><td>46</td><td></td></tr>
+<tr data-z="633" data-s="MO"><td>633</td><td>O'Fallon, MO</td><td>MO</td><td>45</td><td></td></tr>
+<tr data-z="634" data-s="MO"><td>634</td><td>Hannibal, MO</td><td>MO</td><td>40</td><td></td></tr>
+<tr data-z="635" data-s="MO"><td>635</td><td>Kirksville, MO</td><td>MO</td><td>33</td><td></td></tr>
+<tr data-z="636" data-s="MO"><td>636</td><td>Farmington, MO</td><td>MO</td><td>34</td><td></td></tr>
+<tr data-z="637" data-s="MO"><td>637</td><td>Cape Girardeau, MO</td><td>MO</td><td>37</td><td></td></tr>
+<tr data-z="638" data-s="MO"><td>638</td><td>Sikeston, MO</td><td>MO</td><td>45</td><td></td></tr>
+<tr data-z="639" data-s="MO"><td>639</td><td>Poplar Bluff, MO</td><td>MO</td><td>29</td><td></td></tr>
+<tr data-z="640" data-s="MO"><td>640</td><td>Independence, MO</td><td>MO</td><td>63</td><td></td></tr>
+<tr data-z="641" data-s="MO"><td>641</td><td>Kansas City, MO</td><td>MO</td><td>51</td><td></td></tr>
+<tr data-z="644" data-s="MO"><td>644</td><td>Maryville, MO</td><td>MO</td><td>70</td><td></td></tr>
+<tr data-z="645" data-s="MO"><td>645</td><td>St. Joseph, MO</td><td>MO</td><td>6</td><td></td></tr>
+<tr data-z="646" data-s="MO"><td>646</td><td>Chillicothe, MO</td><td>MO</td><td>54</td><td></td></tr>
+<tr data-z="647" data-s="MO"><td>647</td><td>Harrisonville, MO</td><td>MO</td><td>46</td><td></td></tr>
+<tr data-z="648" data-s="MO"><td>648</td><td>Joplin, MO</td><td>MO</td><td>34</td><td></td></tr>
+<tr data-z="650" data-s="MO"><td>650</td><td>Osage Beach, MO</td><td>MO</td><td>54</td><td></td></tr>
+<tr data-z="651" data-s="MO"><td>651</td><td>Jefferson City, MO</td><td>MO</td><td>2</td><td></td></tr>
+<tr data-z="652" data-s="MO"><td>652</td><td>Columbia, MO</td><td>MO</td><td>46</td><td></td></tr>
+<tr data-z="653" data-s="MO"><td>653</td><td>Sedalia, MO</td><td>MO</td><td>31</td><td></td></tr>
+<tr data-z="654" data-s="MO"><td>654</td><td>Rolla, MO</td><td>MO</td><td>28</td><td></td></tr>
+<tr data-z="655" data-s="MO"><td>655</td><td>Lebanon, MO</td><td>MO</td><td>31</td><td></td></tr>
+<tr data-z="656" data-s="MO"><td>656</td><td>Branson, MO</td><td>MO</td><td>70</td><td></td></tr>
+<tr data-z="657" data-s="MO"><td>657</td><td>Nixa, MO</td><td>MO</td><td>74</td><td></td></tr>
+<tr data-z="658" data-s="MO"><td>658</td><td>Springfield, MO</td><td>MO</td><td>9</td><td></td></tr>
+<tr data-z="660" data-s="KS"><td>660</td><td>Olathe, KS</td><td>KS</td><td>68</td><td></td></tr>
+<tr data-z="661" data-s="KS"><td>661</td><td>Kansas City, KS</td><td>KS</td><td>12</td><td></td></tr>
+<tr data-z="662" data-s="KS"><td>662</td><td>Overland Park, KS</td><td>KS</td><td>25</td><td></td></tr>
+<tr data-z="664" data-s="KS"><td>664</td><td>Junction City, KS</td><td>KS</td><td>35</td><td></td></tr>
+<tr data-z="665" data-s="KS"><td>665</td><td>Manhattan, KS</td><td>KS</td><td>43</td><td></td></tr>
+<tr data-z="666" data-s="KS"><td>666</td><td>Topeka, KS</td><td>KS</td><td>18</td><td></td></tr>
+<tr data-z="667" data-s="KS"><td>667</td><td>Pittsburg, KS</td><td>KS</td><td>51</td><td></td></tr>
+<tr data-z="668" data-s="KS"><td>668</td><td>Emporia, KS</td><td>KS</td><td>35</td><td></td></tr>
+<tr data-z="669" data-s="KS"><td>669</td><td>Concordia, KS</td><td>KS</td><td>34</td><td></td></tr>
+<tr data-z="670" data-s="KS"><td>670</td><td>Derby, KS</td><td>KS</td><td>58</td><td></td></tr>
+<tr data-z="671" data-s="KS"><td>671</td><td>Newton, KS</td><td>KS</td><td>42</td><td></td></tr>
+<tr data-z="672" data-s="KS"><td>672</td><td>Wichita, KS</td><td>KS</td><td>28</td><td></td></tr>
+<tr data-z="673" data-s="KS"><td>673</td><td>Parsons, KS</td><td>KS</td><td>27</td><td></td></tr>
+<tr data-z="674" data-s="KS"><td>674</td><td>Salina, KS</td><td>KS</td><td>57</td><td></td></tr>
+<tr data-z="675" data-s="KS"><td>675</td><td>Hutchinson, KS</td><td>KS</td><td>53</td><td></td></tr>
+<tr data-z="676" data-s="KS"><td>676</td><td>Hays, KS</td><td>KS</td><td>45</td><td></td></tr>
+<tr data-z="677" data-s="KS"><td>677</td><td>Colby, KS</td><td>KS</td><td>28</td><td></td></tr>
+<tr data-z="678" data-s="KS"><td>678</td><td>Garden City, KS</td><td>KS</td><td>39</td><td></td></tr>
+<tr data-z="679" data-s="KS"><td>679</td><td>Liberal, KS</td><td>KS</td><td>6</td><td></td></tr>
+<tr data-z="680" data-s="NE"><td>680</td><td>Fremont, NE</td><td>NE</td><td>55</td><td></td></tr>
+<tr data-z="681" data-s="NE"><td>681</td><td>Omaha, NE</td><td>NE</td><td>38</td><td></td></tr>
+<tr data-z="683" data-s="NE"><td>683</td><td>Beatrice, NE</td><td>NE</td><td>70</td><td></td></tr>
+<tr data-z="684" data-s="NE"><td>684</td><td>York, NE</td><td>NE</td><td>56</td><td></td></tr>
+<tr data-z="685" data-s="NE"><td>685</td><td>Lincoln, NE</td><td>NE</td><td>23</td><td></td></tr>
+<tr data-z="686" data-s="NE"><td>686</td><td>Columbus, NE</td><td>NE</td><td>42</td><td></td></tr>
+<tr data-z="687" data-s="NE"><td>687</td><td>Norfolk, NE</td><td>NE</td><td>73</td><td></td></tr>
+<tr data-z="688" data-s="NE"><td>688</td><td>Grand Island, NE</td><td>NE</td><td>64</td><td></td></tr>
+<tr data-z="689" data-s="NE"><td>689</td><td>Hastings, NE</td><td>NE</td><td>55</td><td></td></tr>
+<tr data-z="690" data-s="NE"><td>690</td><td>McCook, NE</td><td>NE</td><td>26</td><td></td></tr>
+<tr data-z="691" data-s="NE"><td>691</td><td>North Platte, NE</td><td>NE</td><td>44</td><td></td></tr>
+<tr data-z="692" data-s="NE SD"><td>692</td><td>Valentine, NE</td><td>NE, SD</td><td>11</td><td></td></tr>
+<tr data-z="693" data-s="NE"><td>693</td><td>Scottsbluff, NE</td><td>NE</td><td>29</td><td></td></tr>
+<tr data-z="700" data-s="LA"><td>700</td><td>Kenner, LA</td><td>LA</td><td>45</td><td></td></tr>
+<tr data-z="701" data-s="LA"><td>701</td><td>New Orleans, LA</td><td>LA</td><td>22</td><td></td></tr>
+<tr data-z="703" data-s="LA"><td>703</td><td>Houma, LA</td><td>LA</td><td>34</td><td></td></tr>
+<tr data-z="704" data-s="LA"><td>704</td><td>Slidell, LA</td><td>LA</td><td>39</td><td></td></tr>
+<tr data-z="705" data-s="LA"><td>705</td><td>Lafayette, LA</td><td>LA</td><td>61</td><td></td></tr>
+<tr data-z="706" data-s="LA"><td>706</td><td>Lake Charles, LA</td><td>LA</td><td>39</td><td></td></tr>
+<tr data-z="707" data-s="LA"><td>707</td><td>Central, LA</td><td>LA</td><td>58</td><td></td></tr>
+<tr data-z="708" data-s="LA"><td>708</td><td>Baton Rouge, LA</td><td>LA</td><td>21</td><td></td></tr>
+<tr data-z="710" data-s="LA"><td>710</td><td>Minden, LA</td><td>LA</td><td>53</td><td></td></tr>
+<tr data-z="711" data-s="LA"><td>711</td><td>Shreveport, LA</td><td>LA</td><td>15</td><td></td></tr>
+<tr data-z="712" data-s="LA"><td>712</td><td>Monroe, LA</td><td>LA</td><td>51</td><td></td></tr>
+<tr data-z="713" data-s="LA"><td>713</td><td>Alexandria, LA</td><td>LA</td><td>42</td><td></td></tr>
+<tr data-z="714" data-s="LA"><td>714</td><td>Natchitoches, LA</td><td>LA</td><td>59</td><td></td></tr>
+<tr data-z="716" data-s="AR"><td>716</td><td>Pine Bluff, AR</td><td>AR</td><td>35</td><td></td></tr>
+<tr data-z="717" data-s="AR"><td>717</td><td>El Dorado, AR</td><td>AR</td><td>29</td><td></td></tr>
+<tr data-z="718" data-s="AR"><td>718</td><td>Texarkana, AR</td><td>AR</td><td>35</td><td></td></tr>
+<tr data-z="719" data-s="AR OK"><td>719</td><td>Hot Springs, AR</td><td>AR, OK</td><td>37</td><td></td></tr>
+<tr data-z="720" data-s="AR"><td>720</td><td>Conway, AR</td><td>AR</td><td>75</td><td></td></tr>
+<tr data-z="721" data-s="AR"><td>721</td><td>North Little Rock, AR</td><td>AR</td><td>60</td><td></td></tr>
+<tr data-z="722" data-s="AR"><td>722</td><td>Little Rock, AR</td><td>AR</td><td>12</td><td></td></tr>
+<tr data-z="723" data-s="AR"><td>723</td><td>West Memphis, AR</td><td>AR</td><td>58</td><td></td></tr>
+<tr data-z="724" data-s="AR"><td>724</td><td>Jonesboro, AR</td><td>AR</td><td>60</td><td></td></tr>
+<tr data-z="725" data-s="AR"><td>725</td><td>Batesville, AR</td><td>AR</td><td>55</td><td></td></tr>
+<tr data-z="726" data-s="AR"><td>726</td><td>Harrison, AR</td><td>AR</td><td>49</td><td></td></tr>
+<tr data-z="727" data-s="AR"><td>727</td><td>Fayetteville, AR</td><td>AR</td><td>40</td><td></td></tr>
+<tr data-z="728" data-s="AR"><td>728</td><td>Russellville, AR</td><td>AR</td><td>35</td><td></td></tr>
+<tr data-z="729" data-s="AR"><td>729</td><td>Fort Smith, AR</td><td>AR</td><td>35</td><td></td></tr>
+<tr data-z="730" data-s="OK"><td>730</td><td>Oklahoma City, OK</td><td>OK</td><td>85</td><td></td></tr>
+<tr data-z="731" data-s="OK"><td>731</td><td>Oklahoma City, OK</td><td>OK</td><td>43</td><td></td></tr>
+<tr data-z="734" data-s="OK"><td>734</td><td>Ardmore, OK</td><td>OK</td><td>33</td><td></td></tr>
+<tr data-z="735" data-s="OK"><td>735</td><td>Lawton, OK</td><td>OK</td><td>48</td><td></td></tr>
+<tr data-z="736" data-s="OK"><td>736</td><td>Elk City, OK</td><td>OK</td><td>33</td><td></td></tr>
+<tr data-z="737" data-s="OK"><td>737</td><td>Enid, OK</td><td>OK</td><td>49</td><td></td></tr>
+<tr data-z="738" data-s="OK"><td>738</td><td>Woodward, OK</td><td>OK</td><td>19</td><td></td></tr>
+<tr data-z="739" data-s="OK TX"><td>739</td><td>Guymon, OK</td><td>OK, TX</td><td>16</td><td></td></tr>
+<tr data-z="740" data-s="OK"><td>740</td><td>Broken Arrow, OK</td><td>OK</td><td>67</td><td></td></tr>
+<tr data-z="741" data-s="OK"><td>741</td><td>Tulsa, OK</td><td>OK</td><td>29</td><td></td></tr>
+<tr data-z="743" data-s="OK"><td>743</td><td>Miami, OK</td><td>OK</td><td>30</td><td></td></tr>
+<tr data-z="744" data-s="OK"><td>744</td><td>Muskogee, OK</td><td>OK</td><td>43</td><td></td></tr>
+<tr data-z="745" data-s="OK"><td>745</td><td>McAlester, OK</td><td>OK</td><td>39</td><td></td></tr>
+<tr data-z="746" data-s="OK"><td>746</td><td>Ponca City, OK</td><td>OK</td><td>18</td><td></td></tr>
+<tr data-z="747" data-s="OK"><td>747</td><td>Durant, OK</td><td>OK</td><td>34</td><td></td></tr>
+<tr data-z="748" data-s="OK"><td>748</td><td>Oklahoma City, OK</td><td>OK</td><td>47</td><td></td></tr>
+<tr data-z="749" data-s="OK"><td>749</td><td>Poteau, OK</td><td>OK</td><td>32</td><td></td></tr>
+<tr data-z="750" data-s="TX"><td>750</td><td>Plano, TX</td><td>TX</td><td>62</td><td></td></tr>
+<tr data-z="751" data-s="TX"><td>751</td><td>Mesquite, TX</td><td>TX</td><td>52</td><td></td></tr>
+<tr data-z="752" data-s="TX"><td>752</td><td>Dallas, TX</td><td>TX</td><td>50</td><td></td></tr>
+<tr data-z="753" data-s="TX"><td>753</td><td>Dallas, TX</td><td>TX</td><td>1</td><td></td></tr>
+<tr data-z="754" data-s="TX"><td>754</td><td>Greenville, TX</td><td>TX</td><td>74</td><td></td></tr>
+<tr data-z="755" data-s="TX"><td>755</td><td>Texarkana, TX</td><td>TX</td><td>24</td><td></td></tr>
+<tr data-z="756" data-s="TX"><td>756</td><td>Longview, TX</td><td>TX</td><td>45</td><td></td></tr>
+<tr data-z="757" data-s="TX"><td>757</td><td>Tyler, TX</td><td>TX</td><td>40</td><td></td></tr>
+<tr data-z="758" data-s="TX"><td>758</td><td>Palestine, TX</td><td>TX</td><td>28</td><td></td></tr>
+<tr data-z="759" data-s="TX"><td>759</td><td>Lufkin, TX</td><td>TX</td><td>44</td><td></td></tr>
+<tr data-z="760" data-s="TX"><td>760</td><td>Arlington, TX</td><td>TX</td><td>60</td><td></td></tr>
+<tr data-z="761" data-s="TX"><td>761</td><td>Fort Worth, TX</td><td>TX</td><td>36</td><td></td></tr>
+<tr data-z="762" data-s="TX"><td>762</td><td>Denton, TX</td><td>TX</td><td>42</td><td></td></tr>
+<tr data-z="763" data-s="TX"><td>763</td><td>Wichita Falls, TX</td><td>TX</td><td>28</td><td></td></tr>
+<tr data-z="764" data-s="TX"><td>764</td><td>Stephenville, TX</td><td>TX</td><td>48</td><td></td></tr>
+<tr data-z="765" data-s="TX"><td>765</td><td>Killeen, TX</td><td>TX</td><td>47</td><td></td></tr>
+<tr data-z="766" data-s="TX"><td>766</td><td>Hewitt, TX</td><td>TX</td><td>56</td><td></td></tr>
+<tr data-z="767" data-s="TX"><td>767</td><td>Waco, TX</td><td>TX</td><td>10</td><td></td></tr>
+<tr data-z="768" data-s="TX"><td>768</td><td>Brownwood, TX</td><td>TX</td><td>48</td><td></td></tr>
+<tr data-z="769" data-s="TX"><td>769</td><td>San Angelo, TX</td><td>TX</td><td>25</td><td></td></tr>
+<tr data-z="770" data-s="TX"><td>770</td><td>Houston, TX</td><td>TX</td><td>96</td><td></td></tr>
+<tr data-z="772" data-s="TX"><td>772</td><td>Houston, TX</td><td>TX</td><td>1</td><td></td></tr>
+<tr data-z="773" data-s="TX"><td>773</td><td>Houston, TX</td><td>TX</td><td>56</td><td></td></tr>
+<tr data-z="774" data-s="TX"><td>774</td><td>Sugar Land, TX</td><td>TX</td><td>71</td><td></td></tr>
+<tr data-z="775" data-s="TX"><td>775</td><td>Pasadena, TX</td><td>TX</td><td>58</td><td></td></tr>
+<tr data-z="776" data-s="TX"><td>776</td><td>Port Arthur, TX</td><td>TX</td><td>30</td><td></td></tr>
+<tr data-z="777" data-s="TX"><td>777</td><td>Beaumont, TX</td><td>TX</td><td>8</td><td></td></tr>
+<tr data-z="778" data-s="TX"><td>778</td><td>College Station, TX</td><td>TX</td><td>36</td><td></td></tr>
+<tr data-z="779" data-s="TX"><td>779</td><td>Victoria, TX</td><td>TX</td><td>34</td><td></td></tr>
+<tr data-z="780" data-s="TX"><td>780</td><td>Laredo, TX</td><td>TX</td><td>56</td><td></td></tr>
+<tr data-z="781" data-s="TX"><td>781</td><td>New Braunfels, TX</td><td>TX</td><td>42</td><td></td></tr>
+<tr data-z="782" data-s="TX"><td>782</td><td>San Antonio, TX</td><td>TX</td><td>61</td><td></td></tr>
+<tr data-z="783" data-s="TX"><td>783</td><td>Kingsville, TX</td><td>TX</td><td>44</td><td></td></tr>
+<tr data-z="784" data-s="TX"><td>784</td><td>Corpus Christi, TX</td><td>TX</td><td>18</td><td></td></tr>
+<tr data-z="785" data-s="TX"><td>785</td><td>Brownsville, TX</td><td>TX</td><td>61</td><td></td></tr>
+<tr data-z="786" data-s="TX"><td>786</td><td>Round Rock, TX</td><td>TX</td><td>64</td><td></td></tr>
+<tr data-z="787" data-s="TX"><td>787</td><td>Austin, TX</td><td>TX</td><td>44</td><td></td></tr>
+<tr data-z="788" data-s="TX"><td>788</td><td>Del Rio, TX</td><td>TX</td><td>34</td><td></td></tr>
+<tr data-z="789" data-s="TX"><td>789</td><td>Giddings, TX</td><td>TX</td><td>25</td><td></td></tr>
+<tr data-z="790" data-s="TX"><td>790</td><td>Plainview, TX</td><td>TX</td><td>73</td><td></td></tr>
+<tr data-z="791" data-s="TX"><td>791</td><td>Amarillo, TX</td><td>TX</td><td>14</td><td></td></tr>
+<tr data-z="792" data-s="TX"><td>792</td><td>Childress, TX</td><td>TX</td><td>31</td><td></td></tr>
+<tr data-z="793" data-s="TX"><td>793</td><td>Levelland, TX</td><td>TX</td><td>47</td><td></td></tr>
+<tr data-z="794" data-s="TX"><td>794</td><td>Lubbock, TX</td><td>TX</td><td>15</td><td></td></tr>
+<tr data-z="795" data-s="TX"><td>795</td><td>Snyder, TX</td><td>TX</td><td>47</td><td></td></tr>
+<tr data-z="796" data-s="TX"><td>796</td><td>Abilene, TX</td><td>TX</td><td>7</td><td></td></tr>
+<tr data-z="797" data-s="TX"><td>797</td><td>Midland, TX</td><td>TX</td><td>50</td><td></td></tr>
+<tr data-z="798" data-s="TX NM"><td>798</td><td>San Elizario, TX</td><td>TX, NM</td><td>21</td><td></td></tr>
+<tr data-z="799" data-s="TX"><td>799</td><td>El Paso, TX</td><td>TX</td><td>25</td><td></td></tr>
+<tr data-z="800" data-s="CO"><td>800</td><td>Aurora, CO</td><td>CO</td><td>27</td><td></td></tr>
+<tr data-z="801" data-s="CO"><td>801</td><td>Castle Rock, CO</td><td>CO</td><td>35</td><td></td></tr>
+<tr data-z="802" data-s="CO"><td>802</td><td>Denver, CO</td><td>CO</td><td>44</td><td></td></tr>
+<tr data-z="803" data-s="CO"><td>803</td><td>Boulder, CO</td><td>CO</td><td>6</td><td></td></tr>
+<tr data-z="804" data-s="CO"><td>804</td><td>Golden, CO</td><td>CO</td><td>57</td><td></td></tr>
+<tr data-z="805" data-s="CO"><td>805</td><td>Fort Collins, CO</td><td>CO</td><td>32</td><td></td></tr>
+<tr data-z="806" data-s="CO"><td>806</td><td>Greeley, CO</td><td>CO</td><td>27</td><td></td></tr>
+<tr data-z="807" data-s="CO"><td>807</td><td>Sterling, CO</td><td>CO</td><td>33</td><td></td></tr>
+<tr data-z="808" data-s="CO"><td>808</td><td>Fountain, CO</td><td>CO</td><td>39</td><td></td></tr>
+<tr data-z="809" data-s="CO"><td>809</td><td>Colorado Springs, CO</td><td>CO</td><td>31</td><td></td></tr>
+<tr data-z="810" data-s="CO"><td>810</td><td>Pueblo, CO</td><td>CO</td><td>52</td><td></td></tr>
+<tr data-z="811" data-s="CO NM"><td>811</td><td>Alamosa, CO</td><td>CO, NM</td><td>29</td><td></td></tr>
+<tr data-z="812" data-s="CO"><td>812</td><td>Cañon City, CO</td><td>CO</td><td>29</td><td></td></tr>
+<tr data-z="813" data-s="CO UT"><td>813</td><td>Durango, CO</td><td>CO, UT</td><td>15</td><td></td></tr>
+<tr data-z="814" data-s="CO"><td>814</td><td>Montrose, CO</td><td>CO</td><td>23</td><td></td></tr>
+<tr data-z="815" data-s="CO"><td>815</td><td>Grand Junction, CO</td><td>CO</td><td>14</td><td></td></tr>
+<tr data-z="816" data-s="CO"><td>816</td><td>Rifle, CO</td><td>CO</td><td>34</td><td></td></tr>
+<tr data-z="820" data-s="WY CO NE"><td>820</td><td>Cheyenne, WY</td><td>WY, CO, NE</td><td>22</td><td></td></tr>
+<tr data-z="821" data-s="WY"><td>821</td><td>Mammoth, WY</td><td>WY</td><td>1</td><td></td></tr>
+<tr data-z="822" data-s="WY"><td>822</td><td>Torrington, WY</td><td>WY</td><td>20</td><td></td></tr>
+<tr data-z="823" data-s="WY"><td>823</td><td>Rawlins, WY</td><td>WY</td><td>14</td><td></td></tr>
+<tr data-z="824" data-s="WY"><td>824</td><td>Cody, WY</td><td>WY</td><td>22</td><td></td></tr>
+<tr data-z="825" data-s="WY"><td>825</td><td>Riverton, WY</td><td>WY</td><td>9</td><td></td></tr>
+<tr data-z="826" data-s="WY"><td>826</td><td>Casper, WY</td><td>WY</td><td>18</td><td></td></tr>
+<tr data-z="827" data-s="WY SD"><td>827</td><td>Gillette, WY</td><td>WY, SD</td><td>16</td><td></td></tr>
+<tr data-z="828" data-s="WY"><td>828</td><td>Sheridan, WY</td><td>WY</td><td>13</td><td></td></tr>
+<tr data-z="829" data-s="WY UT"><td>829</td><td>Rock Springs, WY</td><td>WY, UT</td><td>19</td><td></td></tr>
+<tr data-z="830" data-s="WY"><td>830</td><td>Jackson, WY</td><td>WY</td><td>6</td><td></td></tr>
+<tr data-z="831" data-s="WY ID"><td>831</td><td>Afton, WY</td><td>WY, ID</td><td>18</td><td></td></tr>
+<tr data-z="832" data-s="ID"><td>832</td><td>Pocatello, ID</td><td>ID</td><td>52</td><td></td></tr>
+<tr data-z="833" data-s="ID UT"><td>833</td><td>Twin Falls, ID</td><td>ID, UT</td><td>37</td><td></td></tr>
+<tr data-z="834" data-s="ID WY"><td>834</td><td>Idaho Falls, ID</td><td>ID, WY</td><td>42</td><td></td></tr>
+<tr data-z="835" data-s="ID"><td>835</td><td>Lewiston, ID</td><td>ID</td><td>27</td><td></td></tr>
+<tr data-z="836" data-s="ID"><td>836</td><td>Meridian, ID</td><td>ID</td><td>50</td><td></td></tr>
+<tr data-z="837" data-s="ID"><td>837</td><td>Boise City, ID</td><td>ID</td><td>12</td><td></td></tr>
+<tr data-z="838" data-s="ID"><td>838</td><td>Coeur d'Alene, ID</td><td>ID</td><td>60</td><td></td></tr>
+<tr data-z="840" data-s="UT"><td>840</td><td>West Jordan, UT</td><td>UT</td><td>86</td><td></td></tr>
+<tr data-z="841" data-s="UT"><td>841</td><td>Salt Lake City, UT</td><td>UT</td><td>27</td><td></td></tr>
+<tr data-z="843" data-s="UT"><td>843</td><td>Logan, UT</td><td>UT</td><td>39</td><td></td></tr>
+<tr data-z="844" data-s="UT"><td>844</td><td>Ogden, UT</td><td>UT</td><td>6</td><td></td></tr>
+<tr data-z="845" data-s="UT"><td>845</td><td>Price, UT</td><td>UT</td><td>26</td><td></td></tr>
+<tr data-z="846" data-s="UT"><td>846</td><td>Provo, UT</td><td>UT</td><td>45</td><td></td></tr>
+<tr data-z="847" data-s="UT"><td>847</td><td>St. George, UT</td><td>UT</td><td>69</td><td></td></tr>
+<tr data-z="850" data-s="AZ"><td>850</td><td>Phoenix, AZ</td><td>AZ</td><td>44</td><td></td></tr>
+<tr data-z="851" data-s="AZ"><td>851</td><td>Queen Creek, AZ</td><td>AZ</td><td>25</td><td></td></tr>
+<tr data-z="852" data-s="AZ"><td>852</td><td>Mesa, AZ</td><td>AZ</td><td>45</td><td></td></tr>
+<tr data-z="853" data-s="AZ"><td>853</td><td>Glendale, AZ</td><td>AZ</td><td>69</td><td></td></tr>
+<tr data-z="855" data-s="AZ"><td>855</td><td>Payson, AZ</td><td>AZ</td><td>21</td><td></td></tr>
+<tr data-z="856" data-s="AZ"><td>856</td><td>Marana, AZ</td><td>AZ</td><td>45</td><td></td></tr>
+<tr data-z="857" data-s="AZ"><td>857</td><td>Tucson, AZ</td><td>AZ</td><td>38</td><td></td></tr>
+<tr data-z="859" data-s="AZ"><td>859</td><td>Show Low, AZ</td><td>AZ</td><td>26</td><td></td></tr>
+<tr data-z="860" data-s="AZ UT"><td>860</td><td>Flagstaff, AZ</td><td>AZ, UT</td><td>36</td><td></td></tr>
+<tr data-z="863" data-s="AZ"><td>863</td><td>Prescott Valley, AZ</td><td>AZ</td><td>25</td><td></td></tr>
+<tr data-z="864" data-s="AZ"><td>864</td><td>Lake Havasu City, AZ</td><td>AZ</td><td>23</td><td></td></tr>
+<tr data-z="865" data-s="AZ NM UT"><td>865</td><td>Wide Ruins, AZ</td><td>AZ, NM, UT</td><td>20</td><td></td></tr>
+<tr data-z="870" data-s="NM"><td>870</td><td>Los Lunas, NM</td><td>NM</td><td>57</td><td></td></tr>
+<tr data-z="871" data-s="NM"><td>871</td><td>Albuquerque, NM</td><td>NM</td><td>22</td><td></td></tr>
+<tr data-z="873" data-s="NM AZ"><td>873</td><td>Gallup, NM</td><td>NM, AZ</td><td>23</td><td></td></tr>
+<tr data-z="874" data-s="NM"><td>874</td><td>Farmington, NM</td><td>NM</td><td>15</td><td></td></tr>
+<tr data-z="875" data-s="NM"><td>875</td><td>Santa Fe, NM</td><td>NM</td><td>61</td><td></td></tr>
+<tr data-z="877" data-s="NM"><td>877</td><td>Las Vegas, NM</td><td>NM</td><td>30</td><td></td></tr>
+<tr data-z="878" data-s="NM"><td>878</td><td>Socorro, NM</td><td>NM</td><td>12</td><td></td></tr>
+<tr data-z="879" data-s="NM"><td>879</td><td>Truth or Consequences, NM</td><td>NM</td><td>12</td><td></td></tr>
+<tr data-z="880" data-s="NM"><td>880</td><td>Las Cruces, NM</td><td>NM</td><td>44</td><td></td></tr>
+<tr data-z="881" data-s="NM"><td>881</td><td>Clovis, NM</td><td>NM</td><td>19</td><td></td></tr>
+<tr data-z="882" data-s="NM"><td>882</td><td>Roswell, NM</td><td>NM</td><td>23</td><td></td></tr>
+<tr data-z="883" data-s="NM"><td>883</td><td>Alamogordo, NM</td><td>NM</td><td>33</td><td></td></tr>
+<tr data-z="884" data-s="NM"><td>884</td><td>Tucumcari, NM</td><td>NM</td><td>20</td><td></td></tr>
+<tr data-z="890" data-s="NV CA"><td>890</td><td>Henderson, NV</td><td>NV, CA</td><td>47</td><td></td></tr>
+<tr data-z="891" data-s="NV"><td>891</td><td>Las Vegas, NV</td><td>NV</td><td>45</td><td></td></tr>
+<tr data-z="893" data-s="NV"><td>893</td><td>Ely, NV</td><td>NV</td><td>9</td><td></td></tr>
+<tr data-z="894" data-s="NV OR"><td>894</td><td>Sparks, NV</td><td>NV, OR</td><td>46</td><td></td></tr>
+<tr data-z="895" data-s="NV"><td>895</td><td>Reno, NV</td><td>NV</td><td>13</td><td></td></tr>
+<tr data-z="897" data-s="NV"><td>897</td><td>Carson City, NV</td><td>NV</td><td>5</td><td></td></tr>
+<tr data-z="898" data-s="NV"><td>898</td><td>Elko, NV</td><td>NV</td><td>16</td><td></td></tr>
+<tr data-z="900" data-s="CA"><td>900</td><td>Los Angeles, CA</td><td>CA</td><td>68</td><td></td></tr>
+<tr data-z="902" data-s="CA"><td>902</td><td>Los Angeles, CA</td><td>CA</td><td>35</td><td></td></tr>
+<tr data-z="903" data-s="CA"><td>903</td><td>Inglewood, CA</td><td>CA</td><td>5</td><td></td></tr>
+<tr data-z="904" data-s="CA"><td>904</td><td>Santa Monica, CA</td><td>CA</td><td>5</td><td></td></tr>
+<tr data-z="905" data-s="CA"><td>905</td><td>Torrance, CA</td><td>CA</td><td>6</td><td></td></tr>
+<tr data-z="906" data-s="CA"><td>906</td><td>Norwalk, CA</td><td>CA</td><td>18</td><td></td></tr>
+<tr data-z="907" data-s="CA"><td>907</td><td>Los Angeles, CA</td><td>CA</td><td>22</td><td></td></tr>
+<tr data-z="908" data-s="CA"><td>908</td><td>Long Beach, CA</td><td>CA</td><td>14</td><td></td></tr>
+<tr data-z="910" data-s="CA"><td>910</td><td>Los Angeles, CA</td><td>CA</td><td>13</td><td></td></tr>
+<tr data-z="911" data-s="CA"><td>911</td><td>Pasadena, CA</td><td>CA</td><td>8</td><td></td></tr>
+<tr data-z="912" data-s="CA"><td>912</td><td>Glendale, CA</td><td>CA</td><td>10</td><td></td></tr>
+<tr data-z="913" data-s="CA"><td>913</td><td>Los Angeles, CA</td><td>CA</td><td>38</td><td></td></tr>
+<tr data-z="914" data-s="CA"><td>914</td><td>Los Angeles, CA</td><td>CA</td><td>8</td><td></td></tr>
+<tr data-z="915" data-s="CA"><td>915</td><td>Burbank, CA</td><td>CA</td><td>5</td><td></td></tr>
+<tr data-z="916" data-s="CA"><td>916</td><td>Los Angeles, CA</td><td>CA</td><td>7</td><td></td></tr>
+<tr data-z="917" data-s="CA"><td>917</td><td>Ontario, CA</td><td>CA</td><td>46</td><td></td></tr>
+<tr data-z="918" data-s="CA"><td>918</td><td>Alhambra, CA</td><td>CA</td><td>2</td><td></td></tr>
+<tr data-z="919" data-s="CA"><td>919</td><td>Chula Vista, CA</td><td>CA</td><td>25</td><td></td></tr>
+<tr data-z="920" data-s="CA"><td>920</td><td>Oceanside, CA</td><td>CA</td><td>46</td><td></td></tr>
+<tr data-z="921" data-s="CA"><td>921</td><td>San Diego, CA</td><td>CA</td><td>43</td><td></td></tr>
+<tr data-z="922" data-s="CA"><td>922</td><td>Indio, CA</td><td>CA</td><td>48</td><td></td></tr>
+<tr data-z="923" data-s="CA"><td>923</td><td>Fontana, CA</td><td>CA</td><td>63</td><td></td></tr>
+<tr data-z="924" data-s="CA"><td>924</td><td>San Bernardino, CA</td><td>CA</td><td>8</td><td></td></tr>
+<tr data-z="925" data-s="CA"><td>925</td><td>Riverside, CA</td><td>CA</td><td>40</td><td></td></tr>
+<tr data-z="926" data-s="CA"><td>926</td><td>Irvine, CA</td><td>CA</td><td>43</td><td></td></tr>
+<tr data-z="927" data-s="CA"><td>927</td><td>Santa Ana, CA</td><td>CA</td><td>9</td><td></td></tr>
+<tr data-z="928" data-s="CA"><td>928</td><td>Anaheim, CA</td><td>CA</td><td>33</td><td></td></tr>
+<tr data-z="930" data-s="CA"><td>930</td><td>Oxnard, CA</td><td>CA</td><td>24</td><td></td></tr>
+<tr data-z="931" data-s="CA"><td>931</td><td>Santa Barbara, CA</td><td>CA</td><td>9</td><td></td></tr>
+<tr data-z="932" data-s="CA"><td>932</td><td>Visalia, CA</td><td>CA</td><td>65</td><td></td></tr>
+<tr data-z="933" data-s="CA"><td>933</td><td>Bakersfield, CA</td><td>CA</td><td>11</td><td></td></tr>
+<tr data-z="934" data-s="CA"><td>934</td><td>Santa Maria, CA</td><td>CA</td><td>38</td><td></td></tr>
+<tr data-z="935" data-s="CA"><td>935</td><td>Lancaster, CA</td><td>CA</td><td>42</td><td></td></tr>
+<tr data-z="936" data-s="CA"><td>936</td><td>Clovis, CA</td><td>CA</td><td>59</td><td></td></tr>
+<tr data-z="937" data-s="CA"><td>937</td><td>Fresno, CA</td><td>CA</td><td>20</td><td></td></tr>
+<tr data-z="939" data-s="CA"><td>939</td><td>Salinas, CA</td><td>CA</td><td>25</td><td></td></tr>
+<tr data-z="940" data-s="CA"><td>940</td><td>Sunnyvale, CA</td><td>CA</td><td>34</td><td></td></tr>
+<tr data-z="941" data-s="CA"><td>941</td><td>San Francisco, CA</td><td>CA</td><td>29</td><td></td></tr>
+<tr data-z="943" data-s="CA"><td>943</td><td>Palo Alto, CA</td><td>CA</td><td>5</td><td></td></tr>
+<tr data-z="944" data-s="CA"><td>944</td><td>San Mateo, CA</td><td>CA</td><td>4</td><td></td></tr>
+<tr data-z="945" data-s="CA"><td>945</td><td>Fremont, CA</td><td>CA</td><td>83</td><td></td></tr>
+<tr data-z="946" data-s="CA"><td>946</td><td>Oakland, CA</td><td>CA</td><td>15</td><td></td></tr>
+<tr data-z="947" data-s="CA"><td>947</td><td>Berkeley, CA</td><td>CA</td><td>10</td><td></td></tr>
+<tr data-z="948" data-s="CA"><td>948</td><td>Richmond, CA</td><td>CA</td><td>5</td><td></td></tr>
+<tr data-z="949" data-s="CA"><td>949</td><td>San Rafael, CA</td><td>CA</td><td>36</td><td></td></tr>
+<tr data-z="950" data-s="CA"><td>950</td><td>San Jose, CA</td><td>CA</td><td>39</td><td></td></tr>
+<tr data-z="951" data-s="CA"><td>951</td><td>San Jose, CA</td><td>CA</td><td>29</td><td></td></tr>
+<tr data-z="952" data-s="CA"><td>952</td><td>Stockton, CA</td><td>CA</td><td>41</td><td></td></tr>
+<tr data-z="953" data-s="CA"><td>953</td><td>Modesto, CA</td><td>CA</td><td>70</td><td></td></tr>
+<tr data-z="954" data-s="CA"><td>954</td><td>Santa Rosa, CA</td><td>CA</td><td>68</td><td></td></tr>
+<tr data-z="955" data-s="CA"><td>955</td><td>Eureka, CA</td><td>CA</td><td>47</td><td></td></tr>
+<tr data-z="956" data-s="CA"><td>956</td><td>Vacaville, CA</td><td>CA</td><td>87</td><td></td></tr>
+<tr data-z="957" data-s="CA"><td>957</td><td>Elk Grove, CA</td><td>CA</td><td>22</td><td></td></tr>
+<tr data-z="958" data-s="CA"><td>958</td><td>Sacramento, CA</td><td>CA</td><td>29</td><td></td></tr>
+<tr data-z="959" data-s="CA"><td>959</td><td>Chico, CA</td><td>CA</td><td>70</td><td></td></tr>
+<tr data-z="960" data-s="CA"><td>960</td><td>Redding, CA</td><td>CA</td><td>74</td><td></td></tr>
+<tr data-z="961" data-s="CA"><td>961</td><td>South Lake Tahoe, CA</td><td>CA</td><td>44</td><td></td></tr>
+<tr data-z="967" data-s="HI"><td>967</td><td>Pearl City, HI</td><td>HI</td><td>77</td><td></td></tr>
+<tr data-z="968" data-s="HI"><td>968</td><td>Honolulu, HI</td><td>HI</td><td>20</td><td></td></tr>
+<tr data-z="970" data-s="OR"><td>970</td><td>Gresham, OR</td><td>OR</td><td>62</td><td></td></tr>
+<tr data-z="971" data-s="OR"><td>971</td><td>Hillsboro, OR</td><td>OR</td><td>41</td><td></td></tr>
+<tr data-z="972" data-s="OR"><td>972</td><td>Portland, OR</td><td>OR</td><td>35</td><td></td></tr>
+<tr data-z="973" data-s="OR"><td>973</td><td>Salem, OR</td><td>OR</td><td>65</td><td></td></tr>
+<tr data-z="974" data-s="OR"><td>974</td><td>Eugene, OR</td><td>OR</td><td>78</td><td></td></tr>
+<tr data-z="975" data-s="OR"><td>975</td><td>Medford, OR</td><td>OR</td><td>24</td><td></td></tr>
+<tr data-z="976" data-s="OR"><td>976</td><td>Klamath Falls, OR</td><td>OR</td><td>22</td><td></td></tr>
+<tr data-z="977" data-s="OR"><td>977</td><td>Bend, OR</td><td>OR</td><td>32</td><td></td></tr>
+<tr data-z="978" data-s="OR"><td>978</td><td>Hermiston, OR</td><td>OR</td><td>53</td><td></td></tr>
+<tr data-z="979" data-s="OR ID"><td>979</td><td>Ontario, OR</td><td>OR, ID</td><td>16</td><td></td></tr>
+<tr data-z="980" data-s="WA"><td>980</td><td>Bellevue, WA</td><td>WA</td><td>55</td><td></td></tr>
+<tr data-z="981" data-s="WA"><td>981</td><td>Seattle, WA</td><td>WA</td><td>39</td><td></td></tr>
+<tr data-z="982" data-s="WA"><td>982</td><td>Everett, WA</td><td>WA</td><td>67</td><td></td></tr>
+<tr data-z="983" data-s="WA"><td>983</td><td>Bremerton, WA</td><td>WA</td><td>68</td><td></td></tr>
+<tr data-z="984" data-s="WA"><td>984</td><td>Tacoma, WA</td><td>WA</td><td>27</td><td></td></tr>
+<tr data-z="985" data-s="WA"><td>985</td><td>Lacey, WA</td><td>WA</td><td>67</td><td></td></tr>
+<tr data-z="986" data-s="WA"><td>986</td><td>Vancouver, WA</td><td>WA</td><td>57</td><td></td></tr>
+<tr data-z="988" data-s="WA"><td>988</td><td>Wenatchee, WA</td><td>WA</td><td>45</td><td></td></tr>
+<tr data-z="989" data-s="WA"><td>989</td><td>Yakima, WA</td><td>WA</td><td>30</td><td></td></tr>
+<tr data-z="990" data-s="WA"><td>990</td><td>Spokane Valley, WA</td><td>WA</td><td>32</td><td></td></tr>
+<tr data-z="991" data-s="WA"><td>991</td><td>Pullman, WA</td><td>WA</td><td>64</td><td></td></tr>
+<tr data-z="992" data-s="WA"><td>992</td><td>Spokane, WA</td><td>WA</td><td>16</td><td></td></tr>
+<tr data-z="993" data-s="WA"><td>993</td><td>Kennewick, WA</td><td>WA</td><td>35</td><td></td></tr>
+<tr data-z="994" data-s="WA"><td>994</td><td>Clarkston, WA</td><td>WA</td><td>3</td><td></td></tr>
+<tr data-z="995" data-s="AK"><td>995</td><td>Anchorage, AK</td><td>AK</td><td>57</td><td></td></tr>
+<tr data-z="996" data-s="AK"><td>996</td><td>Wasilla, AK</td><td>AK</td><td>85</td><td></td></tr>
+<tr data-z="997" data-s="AK"><td>997</td><td>Fairbanks, AK</td><td>AK</td><td>77</td><td></td></tr>
+<tr data-z="998" data-s="AK"><td>998</td><td>Juneau, AK</td><td>AK</td><td>15</td><td></td></tr>
+<tr data-z="999" data-s="AK"><td>999</td><td>Ketchikan, AK</td><td>AK</td><td>11</td><td></td></tr>
 </tbody>
 </table></div>
 <h2>About the data</h2>

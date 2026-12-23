@@ -3,7 +3,7 @@
     const $ = (id) => document.getElementById(id);
     let m, data = null, timer;
     const mapWidth = () => Math.max(320, $("map").clientWidth);
-    function options(px) { return { labels: $("labels").checked, fill: data && data.fill, legend: data ? data.legend : [], view: ZIP3.viewOf(m, $("state").value), px }; }
+    function options(px) { return { labels: $("labels").checked, fill: data && data.fill, legend: data ? data.legend : [], view: ZIP3.viewOf(m, $("state").value), px, title: `Map of 3-digit ZIP code areas, ${$("state").value ? m.st.find((r) => r.i === $("state").value).n : "United States"}${data ? ", colored by your list. The totals are in the table below." : ""}` }; }
     function draw() {
         $("map").innerHTML = ZIP3.svg(m, options(mapWidth())) + '<div id="tip" hidden></div>';
         const s = $("state").value;
@@ -13,9 +13,14 @@
         const text = $("data").value;
         const r = text.trim() ? ZIP3.read(m, text) : null;
         data = r && r.used ? { ...r, ...ZIP3.classes(r.sums) } : null;
-        $("result").textContent = !r ? "" : `${ZIP3.show(r.used)} of ${ZIP3.show(r.rows)} rows are on the map, in ${Object.keys(r.sums).length} areas. ${r.counted ? "Rows are counted, because there is no second column." : `Total: ${ZIP3.show(r.total)}.`}${r.bad.length ? ` Left out: ${r.bad.length}.` : ""}`;
+        $("result").textContent = !r ? "" : `${ZIP3.show(r.used)} of ${ZIP3.show(r.rows)} rows are on the map, in ${Object.keys(r.sums).length} ${Object.keys(r.sums).length === 1 ? "area" : "areas"}. ${r.counted ? "Rows are counted, because there is no second column." : `Total: ${ZIP3.show(r.total)}.`}${r.bad.length ? ` Left out: ${r.bad.length}.` : ""} ${r.note}`.trim();
         $("bad").replaceChildren(...(r ? r.bad.slice(0, 100) : []).map(([n, line, why]) => { const li = document.createElement("li"); li.textContent = `Line ${n}: ${line.slice(0, 60)} (${why})`; return li; }));
         $("save").hidden = !data;
+        // The totals are also in the table, largest first, for keyboards, touch screens and screen readers.
+        const rows = [...$("list").rows].sort((a, b) => (data ? (b.dataset.z in data.sums) - (a.dataset.z in data.sums) || (data.sums[b.dataset.z] || 0) - (data.sums[a.dataset.z] || 0) : 0) || a.dataset.z.localeCompare(b.dataset.z));
+        for (const tr of rows) { tr.cells[4].textContent = data && tr.dataset.z in data.sums ? ZIP3.show(data.sums[tr.dataset.z]) : ""; }
+        $("list").replaceChildren(...rows);
+        $("listing").classList.toggle("sums", Boolean(data));
         draw();
     }
     const go = (href, name) => { const a = document.createElement("a"); a.href = href; a.download = name; document.body.append(a); a.click(); a.remove(); };

@@ -26,6 +26,9 @@ g = json.loads((D / "zip3_ll.json").read_text(encoding="utf-8")); fs = []
 for f in g["features"]:
     r = info.get(f["properties"]["i"])
     if r and f["geometry"]:
+        q = f["geometry"]
+        if q["type"] == "MultiPolygon": # 967 also has the ZIP code of American Samoa, far south of Hawaii
+            q["coordinates"] = [p for p in q["coordinates"] if p[0][0][1] > 0]
         fs.append(dict(type="Feature", id=r["i"], properties=dict(zip3=r["i"], place=r["n"][4:], state=r["s"], states=" ".join(r["ss"])), geometry=f["geometry"]))
 fs.sort(key=lambda f: f["id"]); assert [f["id"] for f in fs] == sorted(info), len(fs)
 (out / "us-3-digit-zip-codes.geojson").write_text(json.dumps(dict(type="FeatureCollection", features=fs), ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")

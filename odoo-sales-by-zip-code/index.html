@@ -26,12 +26,13 @@
 <h2>When there are too many ZIP codes</h2>
 <p>A few hundred customers can give almost as many rows. In the United States, the first three digits stand for a larger area: 021 is the Boston area, 606 is Chicago. To add them up in the downloaded file:</p>
 <ol>
-<li>Put the area in a new column. If the ZIP code is in A2: <code>=LEFT(TEXT(A2,"00000"),3)</code>. The TEXT part puts back the zero that spreadsheets drop from codes such as 02139.</li>
+<li>The file starts with heading rows and a <b>Total</b> row. Delete them, but keep one heading row for your columns. Otherwise the total is added a second time.</li>
+<li>Put the area in a new column. If the first ZIP code is in A2: <code>=LEFT(TEXT(VALUE(LEFT(TRIM(A2)&amp;"-",FIND("-",TRIM(A2)&amp;"-")-1)),"00000"),3)</code>. It removes the spaces Odoo puts in front of the code and the part after the hyphen, and puts back a lost zero. A row that is not a ZIP code shows an error, so you can see it.</li>
 <li>Make a pivot table from the new column and the amount.</li>
 </ol>
 <p>Look through the list for codes with a missing zero or another mistake. Odoo keeps the ZIP code as the text somebody typed, so 02139, 2139 and 02139-4307 are three different rows.</p>
 
-<p>To see such a table on a map without Odoo, export it and paste the ZIP codes and totals into our free <a href="/3-digit-zip-code-map/">3-digit ZIP code map</a>. The numbers stay in your browser.</p>
+<p>To see such a table on a map without Odoo, export it and paste two columns, the ZIP code and one amount, into our free <a href="/3-digit-zip-code-map/">3-digit ZIP code map</a>. The numbers stay in your browser.</p>
 <h2>Invoices by ZIP code</h2>
 <p>Invoice Analysis has no ZIP code in Odoo 18, 19 and 20. Our free module Invoice Analysis by State, City and ZIP adds it: <a href="https://apps.odoo.com/apps/modules/18.0/invoice_state_city_zip">Odoo 18</a>, <a href="https://apps.odoo.com/apps/modules/19.0/invoice_state_city_zip">Odoo 19</a>, <a href="https://apps.odoo.com/apps/modules/20.0/invoice_state_city_zip">Odoo 20</a>. If you prefer to write it yourself, <a href="/odoo-invoices-by-state/">here is the code</a>.</p>
 
