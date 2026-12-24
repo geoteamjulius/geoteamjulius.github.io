@@ -16,7 +16,7 @@ const ORDERS = [];
 const pick = (list) => { let x = rnd() * list.reduce((a, b) => a + b[1], 0); for (const e of list) { if ((x -= e[1]) < 0) { return e[0]; } } return list[0][0]; };
 const trend = {};
 const add = (country, n) => {
-    const list = (WEIGHTS[country] || "").split(" ").filter(Boolean).map((s) => [s.slice(0, 2), +s.slice(2)]);
+    const list = (WEIGHTS[country] || "").split(" ").filter(Boolean).map((s) => (s.includes(":") ? [s.split(":")[0], +s.split(":")[1]] : [s.slice(0, 2), +s.slice(2)]));
     for (let i = 0; i < n; i++) {
         const state = list.length ? pick(list) : "", key = country + state;
         trend[key] ??= 0.3 + rnd() * 0.36; // share of the orders that fall in the earlier year
@@ -31,6 +31,17 @@ for (const [c, n] of [["mx", 60], ["gb", 90], ["fr", 70], ["es", 45], ["it", 50]
 const DISTRICTS = "SW4:14 E14:12 N1:12 SE1:11 W1:10 NW1:9 EC1:7 WC2:5 B2:14 M1:14 LS1:11 G2:10 EH1:9 BS1:9 L1:8 S1:7 NE1:7 CF10:7 NG1:6 LE1:6 CV1:6 BN1:6 RG1:6 GU1:6 CR0:5 OX1:5 CB2:5 MK9:5 SO14:5 PO1:5 BT1:6 NR2:4 EX4:4 PL1:3 YO1:4 HU1:3 DE1:4 ST1:3 SA1:3 AB10:4 DD1:2 BA1:3 GL1:3 CM1:4 SG1:3 KT1:4 TW9:4 HA1:3 BR1:3 RM1:3 SK1:4 WA1:3 PR1:3 BD1:3 WV1:2 CT1:3 ME4:3 TN1:2 RH1:3 IP1:2 PE1:3 LN1:2 CA1:1 IV1:1".split(" ").map((s) => [s.split(":")[0], +s.split(":")[1]]);
 add("gb", 480);
 for (const o of ORDERS) { if (o.country === "gb") { o.zip = pick(DISTRICTS); } }
+/* These maps came later. A generator of their own keeps the numbers of the other maps as they were. */
+const LATER = [
+    ["ie", 420, "D:30 CO:14 G:7 KE:7 LK:6 MH:6 WX:4 WW:4 TA:4 KY:4 DL:4 LH:4 WD:3 MO:3 KK:3 CE:3 WH:2 OY:2 CN:2 LS:2 SO:1 RN:1 CW:1"],
+    ["nz", 400, "AUK:34 WGN:14 CAN:15 WKO:11 BOP:8 OTA:6 MWT:5 HKB:4 TKI:3 NTL:3 STL:2 NSN:2 TAS:1 MBH:1"],
+    ["se", 440, "AB:24 O:18 M:14 E:5 F:4 C:4 D:3 T:3 X:3 U:3 W:3 N:3 Y:3 BD:3 AC:3 S:3 H:2 G:2 K:2 Z:1"],
+    ["fi", 380, "18:32 11:10 19:9 14:8 08:5 15:5 16:4 17:4 03:4 12:4 09:3 10:3 06:3 13:3 04:3 02:2 07:1 05:1"],
+    ["fr", 900, "75:24 59:14 69:14 13:13 92:12 33:10 31:9 44:9 78:7 77:7 94:7 93:7 91:6 95:5 34:7 38:7 62:7 67:7 76:7 35:7 06:7 83:5 29:5 57:5 74:5 42:4 56:4 45:4 30:4 54:4 60:4 85:4 63:3 64:3 14:3 68:3 49:4 37:3 21:3 51:3 01:3 84:3 17:3 22:3 71:2 26:2 27:2 72:2 25:2 73:2 66:2 80:2 88:2 86:2 87:2 50:2 24:2 02:2 11:2 81:2 28:2 40:2 41:1 47:1 10:1 79:1 16:1 18:1 89:1 61:1 03:1 65:1 53:1 82:1"],
+];
+for (let i = ORDERS.length; i--;) { if (LATER.some((l) => l[0] === ORDERS[i].country)) { ORDERS.splice(i, 1); } }
+seed = 20261228;
+for (const [c, n, w] of LATER) { WEIGHTS[c] = w; add(c, n); }
 ORDERS.sort((a, b) => (a.day < b.day ? 1 : -1)).forEach((o, i) => { o.name = "S" + String(ORDERS.length - i).padStart(5, "0"); });
 
 /* Every US order also gets a made-up ZIP code in its state, once the ZIP map is opened. A generator of its own keeps the other numbers as they were. */
