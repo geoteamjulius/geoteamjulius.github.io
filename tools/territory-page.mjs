@@ -49,7 +49,7 @@ ${TOP}
 <li>There are no roads or town names, only districts and your territories.</li>
 <li>Northern Ireland (BT) is drawn as one area, because its districts are not in the open data. Jersey, Guernsey and the Isle of Man are not on the map.</li>
 <li>In crowded cities some district labels do not fit on small paper. They are in the list on the second page.</li>
-<li>With more than 12 territories, colours repeat. Every territory still has its name in the legend.</li>
+<li>With more than 12 territories, colours repeat, but never next to each other. If the names do not fit on the map, it shows a number instead and the legend gives the name.</li>
 <li>The borders are drawn from the open list of postcodes of Ordnance Survey. They are close to the real ones, but not official.</li>
 </ul>
 <h2>Do it yourself for free</h2>
