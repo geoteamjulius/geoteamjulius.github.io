@@ -36,6 +36,8 @@ try {
     }
     if (titles.size !== index.length) bad.push("titles repeat"); const map = read("sitemap.xml"); for (const u of ["/maps/", ...hub]) if (!map.includes(`io${u}<`) && !map.includes(`${u}</loc>`)) bad.push(`sitemap ${u}`);
     for (const l of links) if (!fs.existsSync(at(l)) && !["/region-map/"].includes(l)) bad.push(`dead link ${l}`);
+    const inbound = Object.fromEntries(hub.map((u) => [u, 0])); for (const u of hub) { const h = read(`${u}index.html`), more = [...h.matchAll(/href="(\/maps\/[^"]+\/)"/g)].map((m) => m[1]); if (h.includes("<!--MORE") || more.includes(u) || more.length < 6 || new Set(more).size !== more.length) bad.push(`${u} more maps`); more.forEach((l) => inbound[l]++); }
+    for (const [u, c] of Object.entries(inbound)) if (!c) bad.push(`${u} no other map links here`);
     const shot = async (n, u, w, h) => { await go(u, w, h); fs.writeFileSync(path.join(out, n), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64")); };
     await shot("maps-de.png", key.de, 1200, 1500); await shot("maps-phone.png", key.us, 375, 1200); await shot("maps-hub.png", "/maps/", 1200, 900);
     console.log(`pages ${index.length}, links ${links.size}, problems ${bad.length}\n${bad.join("\n")}`);

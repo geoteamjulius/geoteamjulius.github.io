@@ -54,6 +54,10 @@ ${body}
 </html>
 `;
 
+// Rough center of each country (latitude, longitude), used only to choose which other maps a page links to.
+const PLACE = Object.fromEntries("ar:-35,-65 am:40,45 au:-25,134 at:47,14 be:51,4 br:-10,-52 bg:43,25 ca:58,-105 cl:-33,-71 co:4,-73 cr:10,-84 cz:50,15 dk:56,10 do:19,-70 ec:-1,-78 eg:27,30 ee:59,26 fi:63,26 fr:47,2 ge:42,43 de:51,10 gr:39,22 gt:15,-90 in:22,79 ie:53,-8 it:43,12 jp:36,138 jo:31,36 lt:55,24 my:3,102 mx:23,-102 nl:52,5 nz:-41,174 ng:9,8 no:61,9 pe:-10,-76 ph:13,122 pl:52,19 pt:39,-8 ro:46,25 sa:24,45 sk:49,19 za:-29,25 kr:36,128 es:40,-4 se:61,15 ch:47,8 th:15,101 tr:39,35 ua:49,32 ae:24,54 uy:-33,-56 uz:41,64 vn:16,108 us:39,-98".split(" ").map((p) => p.split(":")).map(([k, v]) => [k, v.split(",").map((x) => (Number(x) * Math.PI) / 180)]));
+const apart = ([a, b], [c, d]) => Math.acos(Math.min(1, Math.sin(a) * Math.sin(c) + Math.cos(a) * Math.cos(c) * Math.cos(b - d)));
+const near = (key) => (key === "world" ? ["us", "ca", "de", "fr", "in", "au", "za"] : Object.keys(PLACE).filter((k) => k !== key).sort((a, b) => apart(PLACE[key], PLACE[a]) - apart(PLACE[key], PLACE[b])).slice(0, 6));
 const index = JSON.parse(read("clickable-map/maps/index.json")), made = [], shots = [], out = path.join(root, "maps");
 for (const { key } of index) {
     const map = JSON.parse(read(`clickable-map/maps/${key}.json`)), world = key === "world", us = key === "us";
@@ -96,8 +100,16 @@ for (const { key } of index) {
 ${rows.map((r) => `<tr><td>${esc(code(r))}</td><td>${esc(r.name)}</td>${withEn ? `<td>${esc(en(r) || r.name)}</td>` : ""}</tr>`).join("\n")}
 </tbody>
 </table></div>
+<h2>More maps</h2>
+<p class="text"><!--MORE ${key}--></p>
 <h2>About the data</h2>
 <p class="text">${NOTE[key] ? `${esc(NOTE[key])} ` : ""}Borders come from ${us ? "the US Census Bureau" : "Natural Earth"} and are simplified, so use the map for illustration and not for measuring.${us ? " Alaska and Hawaii are moved and not drawn to the same scale." : " They are not a statement about disputed areas."} Codes follow ${std}. If you find a mistake, <a href="mailto:${MAIL}">tell us</a>.</p>`, `${url}${file("-labeled.png")}`, facts));
+}
+// Links to other maps need every address, so they are filled in after the loop.
+for (const m of made) {
+    const f = path.join(root, m.url, "index.html"), links = near(m.key).map((k) => made.find((x) => x.key === k)).map((x) => `<a href="${x.url}">${esc(x.country)}</a>`);
+    if (m.key === "us") links.unshift('<a href="/3-digit-zip-code-map/">US 3-digit ZIP codes</a>'); if (!m.world) links.push('<a href="/maps/world-countries/">World</a>');
+    fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(`<!--MORE ${m.key}-->`, links.join(" · ")));
 }
 const order = [...made.filter((m) => m.world || m.key === "us"), ...made.filter((m) => !m.world && m.key !== "us")];
 fs.writeFileSync(path.join(out, "index.html"), page("/maps/", "Free blank and labeled maps of 55 countries: SVG, PNG, CSV", "Maps of states, provinces, regions and counties in 55 countries, and a world map. Blank and labeled SVG and PNG files and lists of ISO codes. Free for any use.", `<h1>Free maps of states, provinces and regions</h1>
