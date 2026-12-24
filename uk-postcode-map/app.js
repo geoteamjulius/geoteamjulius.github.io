@@ -22,17 +22,28 @@
         $("listing").classList.toggle("sums", Boolean(data)); $("listing").classList.toggle("boroughs", Boolean(m.b));
         $("first").textContent = view === "UK" ? "Area" : "District"; $("second").textContent = view === "UK" ? "Main town" : "Places"; $("count").textContent = `${m.f.length} ${view === "UK" ? "postcode areas" : "postcode districts"}: ${name()}`;
     }
+    /* A line of a territory list: a postcode, an area or a range together with a name, and no number at the end: "LS1-LS8<tab>Tom", "Tom<tab>LS1", "BD North team".
+       "Team 1" in its own cell is a name; "LS1 Leeds 45" without cells is a sales figure. */
+    function named(line) {
+        const code = /(?<![A-Za-z0-9])[A-Za-z]{1,2}\d{1,2}[A-Za-z]?(?:\s*\d[A-Za-z]{2})?(?![A-Za-z0-9])/g, has = (c) => c.search(code) >= 0, text = line.trim(), sep = /[\t;,]/.exec(text) && ["\t", ";", ","].find((s) => text.includes(s));
+        const words = (c) => c.replace(code, " ").replace(/\b(and|to)\b/gi, " ").split(/[\s;,/&+–-]+/).filter((w) => /\p{L}/u.test(w) && !AREAS.includes(w)), bare = (c) => AREAS.includes(c.toUpperCase());
+        const cells = sep ? text.split(sep).map((c) => c.trim().replace(/^"|"$/g, "")).filter(Boolean) : [text], last = cells[cells.length - 1] || "", postcodes = (c) => bare(c) || (!words(c).length && (has(c) || /[A-Z]/.test(c)));
+        if (/^[£€$-]*\d[\d.,\s]*%?$/.test(last)) { return false; }
+        if (cells.some(postcodes) && cells.some((c) => !postcodes(c) && /\p{L}/u.test(c))) { return true; }
+        if (cells.length === 2 && cells.every(postcodes) && bare(cells[1]) && !/\d/.test(cells[1])) { return true; } // territories called by two letters: "LS<tab>AB"
+        return (has(text) || AREAS.includes(text.split(/[\s;,]/)[0])) && words(text).some((w) => /\p{L}{2}/u.test(w)) && (!/\s[£€$]?\d[\d.,]*\s*%?$/.test(text) || /(^|\s)(team|rep|territory|region|zone|area|group|patch|route|branch|depot|driver|van) \d{1,3}$/i.test(text));
+    }
     function read() {
         const text = $("data").value, kind = UKMAP.kind(view === "UK" ? "area" : "district", AREAS, view === "LONDON" ? LONDON : view === "INNER" ? INNER : [view]), r = text.trim() ? ZIP3.read(m, text, kind) : null, n = r ? Object.keys(r.sums).length : 0;
         data = r && r.used ? { ...r, ...ZIP3.classes(r.sums) } : null;
         $("result").textContent = !r ? "" : `${ZIP3.show(r.used)} of ${ZIP3.show(r.rows)} rows are on this map, in ${n} ${view === "UK" ? "area" : "district"}${n === 1 ? "" : "s"}. ${r.counted ? "Rows are counted, because there is no second column." : `Total: ${(data ? data.show : ZIP3.show)(r.total)}.`}${r.out ? ` ${ZIP3.show(r.out)} ${r.out === 1 ? "row is" : "rows are"} outside this map.` : ""}${r.bad.length ? ` Left out: ${r.bad.length}.` : ""} ${r.note}`.trim();
         $("bad").replaceChildren(...(r ? r.bad.slice(0, 100) : []).map(([i, line, why]) => cell("li", `Line ${i}: ${line.slice(0, 60)} (${why})`)));
         // Names instead of numbers after the postcodes: that is a list of territories, and another page draws it. The list goes there inside this browser.
-        const words = r ? r.bad.filter((b) => b[2] === "no number").length : 0;
-        if (words > 1 && words * 2 >= r.rows) {
+        const lines = text.split(/\r?\n/).filter((l) => l.trim()), words = lines.filter(named).length;
+        if (words > 1 && words * 2 >= lines.length) {
             const a = document.createElement("a"); a.href = "/postcode-territory-map/#try"; a.textContent = "See it as a map of territories";
-            a.addEventListener("click", () => { try { sessionStorage.setItem("territory-list", /[\t;,]/.test(text) ? text : text.replace(/^[ ]*(\S+(?: +\d[A-Za-z]{2}(?= ))?) +/gm, "$1\t")); } catch (e) { /* the page opens without the list */ } });
-            $("result").append(" Does your second column hold names, such as sales reps? ", a, ".");
+            a.addEventListener("click", () => { try { sessionStorage.setItem("territory-list", text); } catch (e) { /* the page opens without the list */ } });
+            $("result").append(" Does your list hold names, such as sales reps? ", a, ".");
         }
         table(); draw();
     }
