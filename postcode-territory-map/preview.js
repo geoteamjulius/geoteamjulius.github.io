@@ -17,6 +17,8 @@ const TERRITORY = (() => {
     const NUMBERS = /^\d{1,2}[A-Za-z]?(\s*[-–,/&]\s*\d{1,2})*$/, NUMBERED = /^$|^(#|no\.?|nos\.?|nr\.?|num(ber)?s?)$|\b(district|sector|no|number)\b/i, side = (h) => (STRICT.test(h) || SOFT.test(h)) && !/manager|\brep\b|owner/i.test(h);
     const EXCEPT = /(?<![A-Za-z])(excl(uding|udes?|usive)?|except(ing|ions?|s)?|not?|minus|without|w\/o|apart|other than|less|but)(?![A-Za-z])|(?<![A-Za-z])ex(?![A-Za-z])[\s.:(]*[A-Z]{1,2} ?\d|(?<![A-Za-z])(?!ex)[A-Z]{1,2} ?\d[\s\S]*(?<![A-Za-z])ex\s+\d/i;
     const EXCLUDED = "it leaves something out, so list only the districts that belong to the territory", AWAY = ["JE", "GY", "IM"];
+    /* Island districts that the open coastline does not have. */
+    const TINY = ["TR22", "TR23", "TR25", "KA28", "PA41", "PH42"], OPEN = "it has no end, so write the last district too, for example LS10-LS29";
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const area = (d) => /^[A-Z]+/.exec(d)[0], number = (d) => Number(d.slice(area(d).length) || 0), order = (a, b) => (area(a) < area(b) ? -1 : area(a) > area(b) ? 1 : number(a) - number(b));
 
@@ -40,9 +42,11 @@ const TERRITORY = (() => {
     function pieces(raw, by) {
         const text = raw.trim(), bad = (g) => typeof g === "string", bare = (q) => /^[A-Za-z]{1,2}$/.test(q.trim()), out = [];
         if (FILLER.test(text)) { return []; }
-        if (EXCEPT.test(text) || (/(?<![A-Za-z])ex(?![A-Za-z0-9])/.test(text) && /[A-Z]/.test(text))) { return [[text, EXCLUDED]]; }
-        for (const q of text.split(/\s*(?:[,;/&+\n]|\band\b)\s*/i)) {
+        // "TQ 1, EX 4": Exeter as an item of its own, not the word "ex". "LS10+" keeps its plus, so that it is reported.
+        if (EXCEPT.test(text.replace(/(^|[,;:\n]\s*)EX\s+(?=\d)/g, "$1EX")) || (/(?<![A-Za-z])ex(?![A-Za-z0-9])/.test(text) && /[A-Z]/.test(text))) { return [[text, EXCLUDED]]; }
+        for (const q of text.split(/\s*(?:[,;/&\n]|\+(?!\s*(?:[,;\n]|$))|\band\b)\s*/i)) {
             if (!q) { continue; }
+            if (/\d\s*\+$/.test(q)) { out.push([q, OPEN]); continue; }
             const got = codes(q, by), parts = q.trim().split(/\s+(?=[A-Za-z]{1,2}(?:\d|\s|$))/);
             if (bad(got) && parts.length > 1 && parts.every((p) => !bad(codes(p, by)) && bare(p) === bare(parts[0]))) { for (const p of parts) { out.push([p, codes(p, by)]); } } else { out.push([q, got]); }
         }
@@ -228,7 +232,7 @@ const TERRITORY = (() => {
 
     /* A more exact entry wins over a wider one: YO15 for Tom beats YO for Hull. A full postcode or a sector is only a part of its district, so it is the weakest. */
     function assign(records, by) {
-        const owner = new Map(), rank = {}, colour = {}, names = {}, clash = {}, inner = {}, bad = [], sectors = [], fulls = [], subs = new Map(), asked = new Set();
+        const owner = new Map(), entries = new Map(), colour = {}, names = {}, clash = {}, inner = {}, bad = [], sectors = [], fulls = [], subs = new Map(), asked = new Set();
         for (const [n, code, terr, hex] of records) {
             if (!code && !terr && !hex) { continue; }
             const found = pieces(code, by);
@@ -238,20 +242,21 @@ const TERRITORY = (() => {
             if (hex) { if (HEX.test(hex)) { colour["=" + name] = hex; } else { bad.push(`Line ${n}: ${hex} is not a colour like #1557a8, so we chose the colour`); } }
             for (const [q, got] of found) {
                 if (typeof got === "string") { bad.push(`Left out, line ${n}: ${q}: ${got}`); continue; }
-                const sector = /^[A-Z]{1,2} ?\d{1,2}[A-Z]? \d$/i.test(q.trim()), full = /\d[A-Z]{2}$/.test(q.toUpperCase()), w = sector || full ? 1e6 : got.length;
+                const sector = /^[A-Z]{1,2} ?\d{1,2}[A-Z]? \d$/i.test(q.trim()), full = /\d[A-Z]{2}$/.test(q.toUpperCase()), part = sector || full, id = part ? "" : got.join();
                 if (sector) { sectors.push(q); } if (full) { fulls.push(q); } asked.add(name);
                 if (/^[A-Z]{1,2} ?\d{1,2}[A-Z]$/i.test(q.trim()) && got[0] !== "BT") { const of = subs.get(got[0]) || subs.set(got[0], new Map()).get(got[0]), id = q.toUpperCase().replace(/\s/g, ""); if (!of.has(id)) { of.set(id, name); } }
-                for (const d of got) {
-                    const o = owner.get(d);
-                    if (o === undefined) { owner.set(d, name); rank[d] = w; }
-                    else if (o === name) { rank[d] = Math.min(rank[d], w); }
-                    else if (w === rank[d]) { (clash[d] ||= new Set([o])).add(name); }
-                    else if (w < rank[d]) { owner.set(d, name); rank[d] = w; delete clash[d]; inner[d] = o; }
-                    else { inner[d] = name; }
-                }
+                const span = q.toUpperCase().match(/^([A-Z]{1,2}) ?(\d+)\D+(\d+)$/), gone = span && !part ? TINY.filter((t) => t.startsWith(span[1]) && t.slice(2) >= +span[2] && t.slice(2) <= +span[3]) : [];
+                if (gone.length) { bad.push(`${q}: ${gone.join(", ")} ${gone.length === 1 ? "is a small island and is" : "are small islands and are"} not on the map`); }
+                for (const d of got) { const e = entries.get(d) || entries.set(d, new Map()).get(d); if (!e.has(name + "\n" + id)) { e.set(name + "\n" + id, [name, part ? null : new Set(got)]); } }
             }
         }
-        for (const d of Object.keys(inner)) { if (clash[d] || inner[d] === owner.get(d)) { delete inner[d]; } }
+        // An entry wins over a wider one only if the wider one holds all its districts. A full postcode or a sector is a part of a district, so it is the weakest.
+        const inside = (a, b) => a.size < b.size && [...a].every((x) => b.has(x));
+        for (const [d, m] of entries) {
+            const all = [...m.values()], whole = all.filter((e) => e[1]), top = whole.length ? whole.filter((e) => !whole.some((f) => inside(f[1], e[1]))) : all, won = new Set(top.map((e) => e[0]));
+            owner.set(d, top[0][0]);
+            if (won.size > 1) { clash[d] = won; } else { const o = all.find((e) => !won.has(e[0])); if (o) { inner[d] = [o[0], !o[1]]; } }
+        }
         const why = ", because the district is the smallest unit", some = (list, one, many) => { if (list.length) { bad.push((list.length === 1 ? `${list[0]} is a ${one} and is drawn as its whole district` : `${list.length} ${many}, such as ${list[0]}, are drawn as their whole districts`) + why); } };
         some(sectors, "postcode sector", "postcode sectors"); some(fulls, "full postcode", "full postcodes");
         const parts = [...subs].sort((a, b) => order(a[0], b[0])), torn = ([, of]) => new Set(of.values()).size > 1, one = parts.filter((p) => !torn(p)).flatMap(([d, of]) => [...of.keys()].map((q) => [q, d]));
@@ -273,8 +278,8 @@ const TERRITORY = (() => {
     /* One sentence for each pair of territories, not for each district. */
     function exceptions(r, by) {
         const pairs = new Map();
-        for (const d of Object.keys(r.inner).sort(order)) { const t = r.owner.get(d), o = r.inner[d], id = JSON.stringify([t, o]); if (!pairs.has(id)) { pairs.set(id, [t, o, []]); } pairs.get(id)[2].push(d); }
-        return [...pairs.values()].map(([t, o, ds]) => `${ranges(ds, by)} ${ds.length === 1 ? "is" : "are"} drawn as ${t}, because ${ds.length === 1 ? "that entry is" : "those entries are"} more exact than the one for ${o}`);
+        for (const d of Object.keys(r.inner).sort(order)) { const t = r.owner.get(d), [o, part] = r.inner[d], id = JSON.stringify([t, o, part]); if (!pairs.has(id)) { pairs.set(id, [t, o, [], part]); } pairs.get(id)[2].push(d); }
+        return [...pairs.values()].map(([t, o, ds, part]) => `${ranges(ds, by)} ${ds.length === 1 ? "is" : "are"} drawn as ${t}, because ${part ? `the list gives ${o} only a part of ${ds.length === 1 ? "it" : "each"}` : `${ds.length === 1 ? "that entry is" : "those entries are"} more exact than the one for ${o}`}`);
     }
     /* The areas a text may need, before anything is loaded. */
     const wanted = (text, areas) => { const seen = new Set(text.toUpperCase().match(/(?<![A-Z])[A-Z]{1,2}(?![A-Z])/g) || []); return areas.filter((a) => seen.has(a) && a !== "BT"); };

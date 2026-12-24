@@ -64,7 +64,7 @@ ${TOP}
 <li>The smallest unit is the postcode district, such as LS1. A district cannot be split between two territories.</li>
 <li>In central London the letter after the number is left out: EC1A and EC1V are both EC1, so they cannot go to different territories.</li>
 <li>There are no roads or town names, only districts and your territories.</li>
-<li>Northern Ireland (BT) is drawn as one area, because its districts are not in the open data. Jersey, Guernsey and the Isle of Man are not on the map.</li>
+<li>Northern Ireland (BT) is drawn as one area, because its districts are not in the open data. Jersey, Guernsey and the Isle of Man are not on the map. Neither are six districts on small islands: TR22, TR23, TR25, KA28, PA41 and PH42.</li>
 <li>In crowded cities some district labels do not fit on small paper. They are in the list on the second page.</li>
 <li>With more than 12 territories, colours repeat, but never next to each other. If the names do not fit on the map, or parts of a territory with a repeated colour lie apart, it shows numbers instead and the legend gives the names.</li>
 <li>The borders are drawn from the open list of postcodes of Ordnance Survey. They are close to the real ones, but not official.</li>
