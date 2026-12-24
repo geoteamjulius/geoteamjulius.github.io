@@ -118,6 +118,7 @@ ${m.f.map((r) => `<tr><td>${r.i}</td><td>${esc(r.n.slice(r.i.length + 1))}</td><
 </tbody>
 </table></div>
 ${t.more}
+<p class="text">Need your sales reps, franchises or delivery zones on one map? <a href="/postcode-territory-map/">We draw it from your list for £49</a>, and you see a preview before you pay.</p>
 <h2>About the data</h2>
 <p class="text">There is no free official file of postcode borders. We drew these from the ${num(live)} postcodes in Code-Point Open, the open list of Ordnance Survey: every place belongs to the district of the nearest postcode. The lines are therefore close to the real ones, but not official. As a check we left out one postcode in fifty: ${t.check}</p>
 <p class="text">Postcodes that belong to a single company or sorting office, such as ${L ? "E98 or SW95" : "BS99 or LS98"}, are not drawn. Northern Ireland is one area, BT, because its postcodes are not in the open list. Jersey, Guernsey and the Isle of Man are not on the map.</p>

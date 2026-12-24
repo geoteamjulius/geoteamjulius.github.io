@@ -93,6 +93,7 @@ ${m.f.map((r) => `<tr><td>${r.i}</td><td>${esc(places(r))}</td><td></td><td>${nu
 <ul id="bad"></ul>
 <p class="text small">Full postcodes and district codes both work. Lines that are not UK postcodes are listed, never guessed. The list stays in your browser and is not sent anywhere.</p>
 </section>
+<p class="text">Need several areas on one map, split between your sales reps or franchises? <a href="/postcode-territory-map/">We draw it from your list for £49</a>, and you see a preview before you pay.</p>
 <h2>${next.length ? `Areas next to ${a}` : "More postcode maps"}</h2>
 <p class="text">${next.length ? `${esc(town)} (${a}) borders ${and(next.map(link))}. ` : ""}${LONDON.has(a) ? '<a href="/london-postcode-map/">All London districts on one map</a>. ' : ""}<a href="/uk-postcode-map/">All 121 areas on the UK postcode map</a>.</p>
 <h2>About the data</h2>
