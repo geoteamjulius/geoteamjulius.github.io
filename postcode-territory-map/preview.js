@@ -199,5 +199,6 @@ if (typeof document !== "undefined") {
         const box = $("map").getBoundingClientRect(); tip.textContent = t; tip.style.left = Math.max(0, Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 4)) + "px"; tip.style.top = e.clientY - box.top + 14 + "px";
     });
     $("map").addEventListener("pointerleave", () => { if ($("tip")) { $("tip").hidden = true; } });
+    try { const s = sessionStorage.getItem("territory-list"); if (s) { sessionStorage.removeItem("territory-list"); $("data").value = s; } } catch (e) { /* no storage in this browser */ } // the list comes from the free postcode map
     if ($("data").value.trim()) { run(); } // the browser may keep the text after a reload
 }

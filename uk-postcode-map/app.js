@@ -27,6 +27,13 @@
         data = r && r.used ? { ...r, ...ZIP3.classes(r.sums) } : null;
         $("result").textContent = !r ? "" : `${ZIP3.show(r.used)} of ${ZIP3.show(r.rows)} rows are on this map, in ${n} ${view === "UK" ? "area" : "district"}${n === 1 ? "" : "s"}. ${r.counted ? "Rows are counted, because there is no second column." : `Total: ${(data ? data.show : ZIP3.show)(r.total)}.`}${r.out ? ` ${ZIP3.show(r.out)} ${r.out === 1 ? "row is" : "rows are"} outside this map.` : ""}${r.bad.length ? ` Left out: ${r.bad.length}.` : ""} ${r.note}`.trim();
         $("bad").replaceChildren(...(r ? r.bad.slice(0, 100) : []).map(([i, line, why]) => cell("li", `Line ${i}: ${line.slice(0, 60)} (${why})`)));
+        // Names instead of numbers after the postcodes: that is a list of territories, and another page draws it. The list goes there inside this browser.
+        const words = r ? r.bad.filter((b) => b[2] === "no number").length : 0;
+        if (words > 1 && words * 2 >= r.rows) {
+            const a = document.createElement("a"); a.href = "/postcode-territory-map/#try"; a.textContent = "See it as a map of territories";
+            a.addEventListener("click", () => { try { sessionStorage.setItem("territory-list", /[\t;,]/.test(text) ? text : text.replace(/^[ ]*(\S+(?: +\d[A-Za-z]{2}(?= ))?) +/gm, "$1\t")); } catch (e) { /* the page opens without the list */ } });
+            $("result").append(" Does your second column hold names, such as sales reps? ", a, ".");
+        }
         table(); draw();
     }
     async function show(v) {
