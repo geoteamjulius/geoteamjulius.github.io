@@ -49,6 +49,13 @@ add("fr", 900);
 let frSeed = 20261230;
 const frRnd = () => { frSeed = (frSeed * 1103515245 + 12345) % 2147483648; return frSeed / 2147483648; };
 for (const o of ORDERS) { if (o.country === "fr") { const n = Math.floor(frRnd() * 10); o.zip = o.state === "2A" ? "20" + (n % 2) + "00" : o.state === "2B" ? "20" + (n % 2 ? 2 : 6) + "00" : o.state + (o.state === "75" ? "0" + String(1 + Math.floor(frRnd() * 20)).padStart(2, "0") : n + "00"); } }
+/* Belgium, Norway and Estonia came last, with a generator of their own. */
+seed = 20261231;
+for (const [c, n, w] of [
+    ["be", 460, "VAN:26 VOV:19 VBR:16 VWV:16 BRU:14 WHT:11 WLG:11 VLI:10 WBR:6 WNA:5 WLX:3"],
+    ["no", 400, "30:26 03:22 46:15 50:12 11:12 34:8 38:9 42:7 15:6 18:5 54:4"],
+    ["ee", 340, "37:40 78:14 44:8 67:8 59:5 84:4 70:3 82:3 86:3 74:3 49:3 51:3 65:2 57:2 39:1"],
+]) { WEIGHTS[c] = w; add(c, n); }
 ORDERS.sort((a, b) => (a.day < b.day ? 1 : -1)).forEach((o, i) => { o.name = "S" + String(ORDERS.length - i).padStart(5, "0"); });
 
 /* Every US order also gets a made-up ZIP code in its state, once the ZIP map is opened. A generator of its own keeps the other numbers as they were. */
