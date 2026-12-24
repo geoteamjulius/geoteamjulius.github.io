@@ -51,7 +51,7 @@
         $("view").addEventListener("change", () => { const v = $("view").value; history.replaceState(null, "", v === START ? location.pathname : "#" + v); show(v); });
         $("labels").addEventListener("change", draw);
         $("data").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(read, 250); });
-        $("sample").addEventListener("click", async () => { if (!SAMPLE[view] && view !== "INNER") { $("view").value = START; await show(START); } $("data").value = SAMPLE[view] || SAMPLE.LONDON; read(); });
+        $("sample").addEventListener("click", () => { $("data").value = SAMPLE[view] || (view === "INNER" ? SAMPLE.LONDON : "Postcode\tSales\n" + m.f.map((r, n) => `${r.i}\t${900 + ((n * 37) % 23) * 210}`).join("\n")); read(); });
         $("svg").addEventListener("click", svgFile); $("png").addEventListener("click", pngFile);
         let w = width(); window.addEventListener("resize", () => { if (width() !== w) { w = width(); clearTimeout(timer); timer = setTimeout(draw, 200); } });
         $("map").addEventListener("pointermove", (e) => {
