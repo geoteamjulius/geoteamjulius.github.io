@@ -58,7 +58,8 @@ const RM = (() => {
     /** One pasted line = region, link, hover text, color (tab, semicolon or comma separated; "quotes" allowed). @param {string} text */
     function parseRows(text) {
         const lines = text.replace(/^\ufeff/, "").split(/\r?\n/).filter((l) => l.trim());
-        const sep = lines.some((l) => l.includes("\t")) ? "\t" : lines.some((l) => l.includes(";")) ? ";" : ",";
+        // "," or ";": the one that comes first in most lines, so that a semicolon in one hover text changes nothing
+        const semi = lines.filter((l) => /^[^,;"]*(?:"[^"]*"[^,;"]*)*;/.test(l)).length, sep = lines.some((l) => l.includes("\t")) ? "\t" : semi * 2 >= lines.length && semi ? ";" : ",";
         return joinLines(lines, sep).map((line) => {
             const cells = []; let cur = "", q = false;
             for (let i = 0; i < line.length; i++) {
