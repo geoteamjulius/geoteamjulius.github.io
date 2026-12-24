@@ -38,7 +38,7 @@ ${TOP}
 </ul>
 <h2>How it works</h2>
 <ol class="text">
-<li>Email a spreadsheet or CSV file with two columns: postcode and territory. Areas (LS), districts (LS1), ranges (LS1-LS8) and full postcodes all work, also several in one cell. If you list all of YO for one person and YO15 for another, YO15 goes to the second one. A third column can hold your colour, such as #1557a8.</li>
+<li>Email a spreadsheet or CSV file with two columns: postcode and territory. Areas (LS), districts (LS1), ranges (LS1-LS8) and full postcodes all work, also several in one cell. A list with one column of postcodes for each territory is fine too. If you list all of YO for one person and YO15 for another, YO15 goes to the second one. A third column can hold your colour, such as #1557a8.</li>
 <li>Within two working days we send a preview with a watermark and the check of your list.</li>
 <li>If you like it, we send an invoice for bank transfer to our account in Lithuania. If not, you owe nothing.</li>
 <li>After the payment arrives, you get the files without the watermark.</li>
