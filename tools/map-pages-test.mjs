@@ -25,7 +25,7 @@ try {
         if (r.over > 0) fail(`overflows by ${r.over}`); if (names(r.rows.map((x) => x[1])) !== want) fail("list"); if (names(r.paths.map((x) => x[1])) !== want || r.paths.some((x) => !x[2])) fail("map");
         const codes = (a) => names(a.map((c) => c.replace(/^US-/, ""))); if (new Set(r.rows.map((x) => x[0])).size !== data.length || codes(r.rows.map((x) => x[0])) !== codes(r.paths.map((x) => x[0]))) fail("codes");
         const ld = JSON.parse(read(`${u}index.html`).match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])["@graph"], urls = [...ld[0].distribution.map((d) => d.contentUrl), ...ld.slice(1).map((d) => d.contentUrl)];
-        if (ld[0].description.length < 50 || ld[0].description.length > 5000 || /undefined/.test(JSON.stringify(ld)) || urls.length !== 7 || urls.some((l) => !l.startsWith(`https://geoteamjulius.github.io${u}`) || !fs.existsSync(at(new URL(l).pathname)))) fail("structured data");
+        if (ld[0].description.length < 50 || ld[0].description.length > 5000 || /undefined/.test(JSON.stringify(ld)) || urls.length !== 7 || urls.some((l) => !l.startsWith(`https://geoteam.app${u}`) || !fs.existsSync(at(new URL(l).pathname)))) fail("structured data");
         const files = r.links.filter((l) => /\.(svg|png|csv)$/.test(l)); if (files.length !== 5) fail("files"); r.links.filter((l) => !l.includes(":")).forEach((l) => links.add(l.startsWith("/") ? l : u + l));
         for (const f of files) {
             const p = at(u + f), text = f.endsWith("png") ? "" : fs.readFileSync(p, "utf8");

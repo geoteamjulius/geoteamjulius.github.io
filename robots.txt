@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://geoteamjulius.github.io/sitemap.xml
-Sitemap: https://geoteamjulius.github.io/old-record-reader/sitemap.xml
+Sitemap: https://geoteam.app/sitemap.xml
+Sitemap: https://geoteam.app/old-record-reader/sitemap.xml

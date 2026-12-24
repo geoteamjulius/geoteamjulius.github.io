@@ -1,6 +1,6 @@
 // node tools/uk-area-test.mjs [SHOT_DIR]  – checks the 120 pages of /uk-postcode-map/<area>/: data against the CSV list, links, files, and the tools in a real browser.
 import { spawn } from "node:child_process"; import fs from "node:fs"; import http from "node:http"; import os from "node:os"; import path from "node:path";
-const root = path.resolve(import.meta.dirname, ".."), UK = path.join(root, "uk-postcode-map"), SITE = "https://geoteamjulius.github.io"; let bad = 0, n = 0;
+const root = path.resolve(import.meta.dirname, ".."), UK = path.join(root, "uk-postcode-map"), SITE = "https://geoteam.app"; let bad = 0, n = 0;
 const ok = (t, c, x = "") => { n++; if (!c) { bad++; if (bad < 25) console.log("FAILED", t, x); } };
 const csv = fs.readFileSync(path.join(UK, "uk-postcode-districts.csv"), "utf8").replace(/^\ufeff/, "").trim().split(/\r?\n/).slice(1).map((l) => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map((c) => c.replace(/,$/, "").replace(/^"|"$/g, ""))), by = {}; for (const r of csv) (by[r[1]] ||= []).push(r);
 const un = (s) => s.replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<"), sm = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8"), main = fs.readFileSync(path.join(UK, "index.html"), "utf8"), links = {}, titles = new Set(), descs = new Set();

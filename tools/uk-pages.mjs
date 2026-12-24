@@ -1,7 +1,7 @@
 // node tools/uk-pages.mjs  – writes /uk-postcode-map/ and /london-postcode-map/: label places, SVG, PNG and PDF files and both pages. Run after tools/uk-data.py.
 import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { createRequire } from "node:module";
 const root = path.resolve(import.meta.dirname, ".."), UK = path.join(root, "uk-postcode-map"), LON = path.join(root, "london-postcode-map"), req = createRequire(import.meta.url);
-const Z = req("../3-digit-zip-code-map/map.js"), { CREDIT, inner } = req("../uk-postcode-map/uk.js"), esc = Z.esc, SITE = "https://geoteamjulius.github.io";
+const Z = req("../3-digit-zip-code-map/map.js"), { CREDIT, inner } = req("../uk-postcode-map/uk.js"), esc = Z.esc, SITE = "https://geoteam.app";
 
 // The largest label that fits fully inside each area.
 const spans = (rings, y) => { const x = [], o = []; for (const p of rings) for (let i = 0; i < p.length - 1; i++) if ((p[i][1] > y) !== (p[i + 1][1] > y)) x.push(p[i][0] + ((y - p[i][1]) * (p[i + 1][0] - p[i][0])) / (p[i + 1][1] - p[i][1])); x.sort((a, b) => a - b); for (let i = 0; i + 1 < x.length; i += 2) o.push([x[i], x[i + 1]]); return o; };

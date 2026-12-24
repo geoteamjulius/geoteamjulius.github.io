@@ -1,7 +1,7 @@
 // node tools/uk-area-pages.mjs [--no-pictures]  – writes /uk-postcode-map/<area>/ for each of the 120 areas with districts: page, SVG, PNG and PDF. Run after tools/uk-pages.mjs (style, header and list of areas are read from its page).
 import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { createRequire } from "node:module";
 const root = path.resolve(import.meta.dirname, ".."), UK = path.join(root, "uk-postcode-map"), req = createRequire(import.meta.url), read = (f) => fs.readFileSync(f, "utf8");
-const Z = req("../3-digit-zip-code-map/map.js"), { CREDIT } = req("../uk-postcode-map/uk.js"), esc = Z.esc, SITE = "https://geoteamjulius.github.io", num = (n) => n.toLocaleString("en-GB");
+const Z = req("../3-digit-zip-code-map/map.js"), { CREDIT } = req("../uk-postcode-map/uk.js"), esc = Z.esc, SITE = "https://geoteam.app", num = (n) => n.toLocaleString("en-GB");
 const main = read(path.join(UK, "index.html")), STYLE = /<style>([\s\S]+?)<\/style>/.exec(main)[1].replace(/aspect-ratio:[\d/]+/, "aspect-ratio:RATIO"), TOP = /<header[\s\S]+?<\/header>/.exec(main)[0], SELECT = /<select id="view">[\s\S]+?<\/select>/.exec(main)[0].replace(" selected", ""), AREAS = /data-areas="([^"]+)"/.exec(main)[1], check = JSON.parse(read(path.join(root, "tools/uk-check.json")));
 const OGL = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", creator = { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` };
 const uk = JSON.parse(read(path.join(UK, "uk.json"))), LONDON = new Set("E EC N NW SE SW W WC HA UB TW KT SM CR BR DA RM IG EN".split(" "));

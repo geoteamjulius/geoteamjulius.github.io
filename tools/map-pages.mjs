@@ -1,6 +1,6 @@
 // node tools/map-pages.mjs [--png] && py tools/shrink-png.py  – writes /maps/: one page per map of /clickable-map/ with SVG, CSV and (with --png, headless Chrome) PNG files.
 import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path";
-const root = path.resolve(import.meta.dirname, ".."), SITE = "https://geoteamjulius.github.io", MAIL = "support@geoteam.app", read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const root = path.resolve(import.meta.dirname, ".."), SITE = "https://geoteam.app", MAIL = "support@geoteam.app", read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const EMBED = new Function(`${read("clickable-map/core.js")};${read("clickable-map/embed.js")};return EMBED`)();
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

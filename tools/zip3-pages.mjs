@@ -43,7 +43,7 @@ const png = async () => {
 };
 await png();
 
-const SITE = "https://geoteamjulius.github.io", URL_ = "/3-digit-zip-code-map/", at = (f) => `${SITE}${URL_}${f}`, license = "https://creativecommons.org/publicdomain/zero/1.0/", creator = { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` };
+const SITE = "https://geoteam.app", URL_ = "/3-digit-zip-code-map/", at = (f) => `${SITE}${URL_}${f}`, license = "https://creativecommons.org/publicdomain/zero/1.0/", creator = { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` };
 const five = m.f.reduce((a, r) => a + r.k, 0).toLocaleString("en-US"), FILES = [[`${NAME}.svg`, "Blank SVG", "image/svg+xml"], [`${NAME}-labeled.svg`, "Labeled SVG", "image/svg+xml"], [`${NAME}.png`, "Blank PNG", "image/png"], [`${NAME}-labeled.png`, "Labeled PNG", "image/png"], ["us-3-digit-zip-codes.csv", "List as CSV", "text/csv"], ["us-3-digit-zip-codes.geojson", "GeoJSON", "application/geo+json"]];
 const title = "3-digit ZIP code map of the US and free ZIP heat map maker", desc = `Map of the ${n} areas that share the first three digits of a ZIP code. Make a heat map by ZIP code from your own list, zoom to a state, or download SVG, PNG, CSV and GeoJSON. Free, no account.`;
 const ld = { "@context": "https://schema.org", "@graph": [
