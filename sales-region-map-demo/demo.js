@@ -41,6 +41,14 @@ const LATER = [
 for (let i = ORDERS.length; i--;) { if (ORDERS[i].country === "se") { ORDERS.splice(i, 1); } }
 seed = 20261228;
 for (const [c, n, w] of LATER) { WEIGHTS[c] = w; add(c, n); }
+/* France by department, from the first two digits of a made-up postcode. Again with a generator of its own. */
+for (let i = ORDERS.length; i--;) { if (ORDERS[i].country === "fr") { ORDERS.splice(i, 1); } }
+seed = 20261229;
+WEIGHTS.fr = "75:46 92:30 93:14 94:14 69:26 13:22 59:26 33:20 31:18 44:18 78:14 77:12 91:12 95:11 62:11 34:12 67:14 06:12 38:12 76:11 35:13 83:9 57:9 29:9 60:7 42:8 74:9 68:8 54:7 30:7 56:7 45:7 64:7 14:7 49:8 85:7 63:7 51:6 84:6 17:6 01:6 37:6 80:5 22:5 27:5 21:6 71:5 02:4 26:5 73:5 25:5 72:5 66:4 28:4 86:4 40:4 24:3 10:3 88:3 79:4 87:4 50:4 81:3 11:3 16:3 03:3 41:3 89:3 18:3 53:3 47:3 07:3 61:2 39:2 08:2 82:2 65:2 12:3 19:2 70:2 43:2 2A:2 2B:2 58:2 52:1 55:1 36:2 05:1 04:1 46:1 32:1 09:1 90:1 15:1 23:1 48:1";
+add("fr", 900);
+let frSeed = 20261230;
+const frRnd = () => { frSeed = (frSeed * 1103515245 + 12345) % 2147483648; return frSeed / 2147483648; };
+for (const o of ORDERS) { if (o.country === "fr") { const n = Math.floor(frRnd() * 10); o.zip = o.state === "2A" ? "20" + (n % 2) + "00" : o.state === "2B" ? "20" + (n % 2 ? 2 : 6) + "00" : o.state + (o.state === "75" ? "0" + String(1 + Math.floor(frRnd() * 20)).padStart(2, "0") : n + "00"); } }
 ORDERS.sort((a, b) => (a.day < b.day ? 1 : -1)).forEach((o, i) => { o.name = "S" + String(ORDERS.length - i).padStart(5, "0"); });
 
 /* Every US order also gets a made-up ZIP code in its state, once the ZIP map is opened. A generator of its own keeps the other numbers as they were. */
@@ -160,7 +168,7 @@ function openRegion(id) {
     const o = view && view.out[id];
     if (!o) { return; }
     const rows = o.rows, max = 12;
-    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th>${view.m.outline ? `<th>${view.m.key === "gbzip" ? "Postcode" : "ZIP"}</th>` : ""}<th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td>${view.m.outline ? `<td>${r.zip}</td>` : ""}<td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${r.net.toLocaleString("en-US", { style: "currency", currency: "USD" })}</td></tr>`).join("")}</table>`;
+    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th>${view.m.outline ? `<th>${view.m.key === "uszip" ? "ZIP" : "Postcode"}</th>` : ""}<th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td>${view.m.outline ? `<td>${r.zip}</td>` : ""}<td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${r.net.toLocaleString("en-US", { style: "currency", currency: "USD" })}</td></tr>`).join("")}</table>`;
     $("lines").hidden = false;
     $("lines").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
