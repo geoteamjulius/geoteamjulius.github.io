@@ -111,6 +111,12 @@ const TERRITORY = (() => {
         }
         return out.join(", ");
     }
+    /* One sentence for each pair of territories, not for each district. */
+    function exceptions(r, by) {
+        const pairs = new Map();
+        for (const d of Object.keys(r.inner).sort(order)) { const t = r.owner.get(d), o = r.inner[d], id = JSON.stringify([t, o]); if (!pairs.has(id)) { pairs.set(id, [t, o, []]); } pairs.get(id)[2].push(d); }
+        return [...pairs.values()].map(([t, o, ds]) => `${ranges(ds, by)} ${ds.length === 1 ? "is" : "are"} drawn as ${t}, because ${ds.length === 1 ? "that entry is" : "those entries are"} more exact than the one for ${o}`);
+    }
     /* The areas a text may need, before anything is loaded. */
     const wanted = (text, areas) => { const seen = new Set(text.toUpperCase().match(/(?<![A-Z])[A-Z]{1,2}(?![A-Z])/g) || []); return areas.filter((a) => seen.has(a) && a !== "BT"); };
     function check(text, by) {
@@ -120,7 +126,7 @@ const TERRITORY = (() => {
         if (!names.length) { return { why: "No line has both a postcode and a territory.", bad: r.bad }; }
         const used = new Set([...r.owner.keys()].map(area)), free = [...used].flatMap((a) => by[a] || []).filter((d) => !r.owner.has(d));
         const notes = Object.keys(r.clash).sort(order).map((d) => `In two territories: ${d} (${[...r.clash[d]].sort().join(", ")}); drawn as ${r.owner.get(d)}`)
-            .concat(Object.keys(r.inner).sort(order).map((d) => `${d} is drawn as ${r.owner.get(d)}, because that entry is more exact than the one for ${r.inner[d]}`), r.bad);
+            .concat(exceptions(r, by), r.bad);
         if (r.sectors.length) { notes.push(`${r.sectors.length === 1 ? `${r.sectors[0]} is a postcode sector and is drawn as its whole district` : `${r.sectors.length} postcode sectors, such as ${r.sectors[0]}, are drawn as their whole districts`}, because the district is the smallest unit`); }
         if (used.has("BT")) { notes.push("Northern Ireland (BT) is not in this quick preview, but it will be on the finished map"); }
         if (free.length) { notes.push(`Not given to any territory, in the same postcode areas: ${ranges(free, by)}`); }
@@ -164,7 +170,9 @@ const TERRITORY = (() => {
         o.push(`<g fill="#1d2126" opacity=".12" font-weight="bold" text-anchor="middle" font-size="${Math.round(W / 8)}" pointer-events="none">${[0.3, 0.75].map((q) => `<text transform="translate(${W / 2} ${Math.round(H * q)}) rotate(-20)">PREVIEW</text>`).join("")}</g>`);
         return { svg: o.join("") + "</svg>", fill, left };
     }
-    return { codes, pieces, table, layout, assign, ranges, wanted, check, draw, area, esc, CREDIT };
+    /* The list as text for an email. Mail programs turn tabs into spaces, so the columns are parted by semicolons. */
+    const letter = (text) => { const t = text.trim().replace(/\r\n?/g, "\n"); return t.includes("\t") ? table(t).map((r) => r.cells.map((c) => (/[;"\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(";").replace(/;+$/, "")).join("\n") : t; };
+    return { letter, codes, pieces, table, layout, assign, ranges, wanted, check, draw, area, esc, CREDIT };
 })();
 if (typeof module !== "undefined") { module.exports = TERRITORY; }
 if (typeof document !== "undefined") {
@@ -187,7 +195,7 @@ if (typeof document !== "undefined") {
         if (pic) { $("map").innerHTML = pic.svg + '<div id="tip" hidden></div>'; }
         $("legend").replaceChildren(...r.names.map((t) => item(`${t} (${num["=" + t]})`, pic ? pic.fill["=" + t] : "#e6e9ed")));
         $("notes").replaceChildren(...r.notes.slice(0, 100).map((b) => item(b)), ...(r.notes.length > 100 ? [item(`and ${r.notes.length - 100} more`)] : []));
-        const start = "Title of the map:\nPaper size (A4 to A0):\nCompany name and address for the invoice:\n\n", link = (s) => `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent(start + s)}`, full = link("My list:\n" + text.trim().replace(/\r?\n/g, "\n") + "\n");
+        const start = "Title of the map:\nPaper size (A4 to A0):\nCompany name and address for the invoice:\n\n", link = (s) => `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent(start + s)}`, full = link("My list:\n" + T.letter(text) + "\n");
         const fits = full.length < 1900; $("send").href = fits ? full : link("My list is attached (postcode, territory).\n"); // long mailto links are cut by some mail programs
         $("how").textContent = fits ? "Your list is already in the email." : "Your list is too long for an email link, so please attach the file or paste the list."; $("order").hidden = false;
     }
