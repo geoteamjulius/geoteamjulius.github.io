@@ -37,9 +37,8 @@ const LATER = [
     ["nz", 400, "AUK:34 WGN:14 CAN:15 WKO:11 BOP:8 OTA:6 MWT:5 HKB:4 TKI:3 NTL:3 STL:2 NSN:2 TAS:1 MBH:1"],
     ["se", 440, "AB:24 O:18 M:14 E:5 F:4 C:4 D:3 T:3 X:3 U:3 W:3 N:3 Y:3 BD:3 AC:3 S:3 H:2 G:2 K:2 Z:1"],
     ["fi", 380, "18:32 11:10 19:9 14:8 08:5 15:5 16:4 17:4 03:4 12:4 09:3 10:3 06:3 13:3 04:3 02:2 07:1 05:1"],
-    ["fr", 900, "75:24 59:14 69:14 13:13 92:12 33:10 31:9 44:9 78:7 77:7 94:7 93:7 91:6 95:5 34:7 38:7 62:7 67:7 76:7 35:7 06:7 83:5 29:5 57:5 74:5 42:4 56:4 45:4 30:4 54:4 60:4 85:4 63:3 64:3 14:3 68:3 49:4 37:3 21:3 51:3 01:3 84:3 17:3 22:3 71:2 26:2 27:2 72:2 25:2 73:2 66:2 80:2 88:2 86:2 87:2 50:2 24:2 02:2 11:2 81:2 28:2 40:2 41:1 47:1 10:1 79:1 16:1 18:1 89:1 61:1 03:1 65:1 53:1 82:1"],
 ];
-for (let i = ORDERS.length; i--;) { if (LATER.some((l) => l[0] === ORDERS[i].country)) { ORDERS.splice(i, 1); } }
+for (let i = ORDERS.length; i--;) { if (ORDERS[i].country === "se") { ORDERS.splice(i, 1); } }
 seed = 20261228;
 for (const [c, n, w] of LATER) { WEIGHTS[c] = w; add(c, n); }
 ORDERS.sort((a, b) => (a.day < b.day ? 1 : -1)).forEach((o, i) => { o.name = "S" + String(ORDERS.length - i).padStart(5, "0"); });
