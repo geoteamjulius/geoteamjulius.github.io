@@ -4,7 +4,7 @@ const root = path.resolve(import.meta.dirname, ".."), dir = path.join(root, "pos
 const main = fs.readFileSync(path.join(root, "uk-postcode-map/index.html"), "utf8"), STYLE = /<style>([\s\S]+?)<\/style>/.exec(main)[1].split("\n#map{")[0], TOP = /<header[\s\S]+?<\/header>/.exec(main)[0], kb = (f) => Math.round(fs.statSync(path.join(dir, f)).size / 1024);
 const mail = `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent("Title of the map:\nPaper size (A4 to A0):\nCompany name and address for the invoice:\n\nMy list is attached (postcode, territory).\n")}`;
 const title = "UK postcode territory map made from your list, £49", desc = "Send a list of postcodes and territories. You get one map with your sales, franchise or delivery areas in colour, as PDF, SVG and PNG. You see a preview before you pay.";
-const ld = { "@context": "https://schema.org", "@type": "Service", name: "UK postcode territory map", description: desc, url: SITE + url, areaServed: "GB", provider: { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` }, offers: { "@type": "Offer", price: "49", priceCurrency: "GBP" } };
+const ld = { "@context": "https://schema.org", "@type": "Service", name: "UK postcode territory map", description: desc, url: SITE + url, areaServed: "United Kingdom", provider: { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` }, offers: { "@type": "Offer", price: "49", priceCurrency: "GBP" } };
 fs.writeFileSync(path.join(dir, "index.html"), `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -47,7 +47,7 @@ ${TOP}
 <ul class="text">
 <li>The smallest unit is the postcode district, such as LS1. A district cannot be split between two territories.</li>
 <li>There are no roads or town names, only districts and your territories.</li>
-<li>England, Scotland and Wales are covered. Northern Ireland (BT), Jersey, Guernsey and the Isle of Man are not.</li>
+<li>Northern Ireland (BT) is drawn as one area, because its districts are not in the open data. Jersey, Guernsey and the Isle of Man are not on the map.</li>
 <li>In crowded cities some district labels do not fit on small paper. They are in the list on the second page.</li>
 <li>With more than 12 territories, colours repeat. Every territory still has its name in the legend.</li>
 <li>The borders are drawn from the open list of postcodes of Ordnance Survey. They are close to the real ones, but not official.</li>
