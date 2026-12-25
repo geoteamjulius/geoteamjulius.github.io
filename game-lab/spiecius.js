@@ -48,31 +48,31 @@ function menu() {
   show("Spiečius", "", lv > 1 ? [go, sk, ["Pradėti iš naujo", "nuo 1 lygio, taškai lieka", () => begin(1, fresh())]] : [go, sk]);
 }
 const BOSSES = [["Žvaigždė", "#ff4d6d"], ["Motina", "#c77dff"], ["Taranas", "#ff9f1c"]];
-let me, L, wave, left, spawn, E, shots, eb, mines, gems, bolts, t, kills, ui, banner, cam, start, turn, mouse = false, K = {};
+let me, L, wave, left, spawn, E, shots, eb, mines, gems, bolts, t, kills, ui, banner, cam, start, turn, tries = 0, mouse = false, K = {};
 
 const fresh = () => ({ hp: 5, max: 5, v: 150, rate: 1, pow: 1, mag: 80, xp: 0, need: 5, w: { gun: 1 } });
 const copy = (o) => JSON.parse(JSON.stringify(o));
 const load = () => { try { const s = JSON.parse(localStorage[KEY]); return s.L > 0 && s.me.w ? s : null; } catch { return null; } };
 const save = () => { try { localStorage[KEY] = JSON.stringify({ L, me: start }); } catch {} };
 const strip = () => { const { hp, max, v, rate, pow, mag, xp, need, w } = me; return copy({ hp, max, v, rate, pow, mag, xp, need, w }); };
-const strength = () => { const n = (L - 1) * WAVES + wave - 1; return 1 + n * 0.24 + n * n * 0.013; };
+const strength = () => { const n = (L - 1) * WAVES + wave - 1; return 1.3 + n * 0.3 + n * n * 0.016; };
 
 function begin(level, m) {
-  L = level; start = copy(m); me = { ...copy(m), x: 0, y: 0, a: -1.57, inv: 1.5, cd: {} }; me.hp = me.max; turn = me.a;
+  if (level !== L) tries = 0; L = level; start = copy(m); me = { ...copy(m), x: 0, y: 0, a: -1.57, inv: 1.5, cd: {} }; me.hp = me.max; turn = me.a;
   E = []; shots = []; eb = []; mines = []; gems = []; bolts = []; parts = []; texts = []; t = 0; kills = 0; ui = null; cam = [-200, -350]; game.bg = BG[(L - 1) % BG.length]; save(); best("spiecius-lygis", L); nextWave(1);
 }
 function nextWave(n) {
   saveBank();
-  wave = n; const boss = n === WAVES; left = boss ? 10 + L * 2 : 14 + n * 4 + Math.min(40, L * 4); spawn = 1.2;
+  wave = n; const boss = n === WAVES; left = boss ? 14 + L * 4 : 18 + n * 6 + Math.min(70, L * 6); spawn = 1.2;
   banner = { s: boss ? "BOSAS: " + BOSSES[(L - 1) % 3][0] : `Lygis ${L} · banga ${n}/${WAVES}`, c: boss ? "#ff4d6d" : "#ffd166", t: 2 };
-  if (boss) { const k = (L - 1) % 3; put({ r: 40, hp: 34, v: 92, c: BOSSES[k][1], gems: 12 }, { boss: k + 1, cd: 2 }); shake = 8; beep(80, 0.6, "sawtooth"); } else beep(520, 0.15, "triangle");
+  if (boss) { const k = (L - 1) % 3; put({ r: 40, hp: 48, v: 100, c: BOSSES[k][1], gems: 12 }, { boss: k + 1, cd: 2 }); shake = 8; beep(80, 0.6, "sawtooth"); } else beep(520, 0.15, "triangle");
 }
 function put(T, extra, x, y) {
   const a = rnd(0, 6.283), s = strength(), e = { ...T, x: x ?? me.x + Math.cos(a) * 500, y: y ?? me.y + Math.sin(a) * 500, fl: 0, cd: rnd(1, 3), ...extra };
-  e.hp *= s; e.full = e.hp; e.v *= 1 + Math.min(0.4, (L - 1) * 0.05); E.push(e);
+  e.hp *= s; e.full = e.hp; e.v *= 1 + Math.min(0.6, 0.15 + (L - 1) * 0.06); E.push(e);
 }
 function pickType() {
-  const pool = ["norm", "norm", "norm", "fast"]; if (L > 1 || wave > 2) pool.push("fast", "tank"); if (L > 1) pool.push("shoot"); if (L > 2) pool.push("split", "split"); if (L > 3) pool.push("dash", "dash", "tank");
+  const pool = ["norm", "norm", "norm", "fast"]; if (L > 1 || wave > 1) pool.push("fast", "tank"); if (L > 1 || wave > 2) pool.push("shoot"); if (L > 1) pool.push("split", "split"); if (L > 2) pool.push("dash", "dash", "tank", "shoot");
   return pool[Math.floor(Math.random() * pool.length)];
 }
 function hit(e, d) {
@@ -85,8 +85,8 @@ function blast(x, y, r, d) { burst(x, y, "#ffb703", 14, r * 3.5); beep(110, 0.12
 function near(x, y, max, skip) { let b = null, bd = max; for (const e of E) { if (e.dead || skip?.has(e)) continue; const d = Math.hypot(e.x - x, e.y - y) - e.r; if (d < bd) { bd = d; b = e; } } return b; }
 function hurt() {
   if (me.inv > 0) return; me.hp--; me.inv = 1.1; shake = 9; beep(140, 0.25, "sawtooth"); burst(me.x, me.y, "#fff", 14); if (me.hp > 0) return;
-  const lv = L, b = start; shake = 14; saveBank(); burst(me.x, me.y, "#06d6a0", 40, 280);
-  show("Laivas sudužo", `Lygis ${lv}, banga ${wave}/${WAVES}`, [["Bandyti lygį dar kartą", "ir gauti 1 patobulinimą dovanų", () => { begin(lv, b); cards("Dovana: pasirinkite", () => { start = strip(); save(); }); }], ["Lėktuvėliai", "išvaizdos už taškus", shop], ["Pradėti viską iš naujo", "nuo 1 lygio", () => begin(1, fresh())]]);
+  const lv = L, b = start, two = ++tries >= 3, keep = () => { start = strip(); save(); }; shake = 14; saveBank(); burst(me.x, me.y, "#06d6a0", 40, 280);
+  show("Laivas sudužo", `Lygis ${lv}, banga ${wave}/${WAVES}`, [["Bandyti lygį dar kartą", two ? "ir gauti 2 patobulinimus dovanų" : "ir gauti 1 patobulinimą dovanų", () => { begin(lv, b); cards("Dovana: pasirinkite", () => { keep(); if (two) cards("Antra dovana", keep); }); }], ["Lėktuvėliai", "išvaizdos už taškus", shop], ["Pradėti viską iš naujo", "nuo 1 lygio", () => begin(1, fresh())]]);
 }
 function show(title, sub, btns) { ui = { title, sub, btns, t: 0 }; P.down = false; }
 function options() {
@@ -122,7 +122,7 @@ const game = {
     let da = ((turn - me.a + 9.4248) % 6.2832) - 3.1416; if (da < -3.1416) da += 6.2832; me.a += Math.max(-9 * dt, Math.min(9 * dt, da));
     me.x += Math.cos(me.a) * me.v * dt; me.y += Math.sin(me.a) * me.v * dt;
 
-    spawn -= dt; if (left > 0 && spawn < 0 && E.length < 120) { spawn = Math.max(0.16, 0.95 - L * 0.07 - wave * 0.05); left--; put(TYPES[pickType()]); }
+    spawn -= dt; if (left > 0 && spawn < 0 && E.length < 120) { spawn = Math.max(0.13, 0.62 - L * 0.05 - wave * 0.04); left--; put(TYPES[pickType()]); }
     const ds = discs();
     for (let i = 0; i < E.length; i++) {
       const e = E[i]; if (e.dead) continue; let dx = me.x - e.x, dy = me.y - e.y, d = Math.hypot(dx, dy) || 1; e.fl -= dt; e.cd -= dt;
@@ -151,7 +151,7 @@ const game = {
     for (const q of gems) { const dx = me.x - q.x, dy = me.y - q.y, d = Math.hypot(dx, dy) || 1; if (d < me.mag || done) { const v = Math.min(d, (done ? 900 : 360) * dt); q.x += (dx / d) * v; q.y += (dy / d) * v; } if (d < 18) { q.got = true; me.xp++; beep(880, 0.04, "sine", 0.05); } }
     gems = gems.filter((q) => !q.got).slice(-250); cam = [me.x - 200, me.y - 350];
     if (me.xp >= me.need) { me.xp -= me.need; me.need = Math.round(me.need * 1.1 + 2); cards("Patobulinimas"); return; }
-    if (done && !gems.length) { if (wave === WAVES) cleared(); else { me.hp = Math.min(me.max, me.hp + 1); nextWave(wave + 1); } }
+    if (done && !gems.length) { if (wave === WAVES) cleared(); else { if (wave % 2 === 0) me.hp = Math.min(me.max, me.hp + 1); nextWave(wave + 1); } }
   },
   draw() {
     g.save(); g.translate(-cam[0], -cam[1]); g.strokeStyle = "#ffffff12"; g.lineWidth = 1; g.beginPath(); const x0 = Math.floor((cam[0] - 200) / 50) * 50, y0 = Math.floor((cam[1] - 300) / 50) * 50; for (let i = 0; i < 28; i++) { g.moveTo(x0 + i * 50, y0); g.lineTo(x0 + i * 50, y0 + 1350); g.moveTo(x0, y0 + i * 50); g.lineTo(x0 + 1350, y0 + i * 50); } g.stroke();
