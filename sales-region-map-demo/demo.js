@@ -72,11 +72,19 @@ function addZips(m) {
     }
 }
 
+/* On the map of one country the made-up seller is based there: its own currency, and only every 40th order from abroad. */
+const HOME = { gbzip: ["gb", "GBP", 1], fr: ["fr", "EUR", 1], de: ["de", "EUR", 1], be: ["be", "EUR", 1], fi: ["fi", "EUR", 1], ee: ["ee", "EUR", 1], ie: ["ie", "EUR", 1], se: ["se", "SEK", 10], no: ["no", "NOK", 10], nz: ["nz", "NZD", 1] };
+const money = (v, short) => {
+    const [, currency, rate] = HOME[$("map").value] || ["us", "USD", 1], style = { style: "currency", currency, currencyDisplay: "narrowSymbol" };
+    if (currency === "SEK" || currency === "NOK") { style.currencyDisplay = "code"; } // both are "kr"
+    v *= rate;
+    return short && v >= 1000 ? Math.round(v / 1000).toLocaleString("en-US", { ...style, maximumFractionDigits: 0 }) + "k" : v.toLocaleString("en-US", style);
+};
 const MEASURE = { net: 1, gross: 1, orders: 0, qty: 0 };
 const fmt = (v, short) => {
     const m = $("measure").value;
     if (!MEASURE[m]) { return v.toLocaleString("en-US"); }
-    return short && v >= 1000 ? "$" + Math.round(v / 1000).toLocaleString("en-US") + "k" : v.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    return money(v, short);
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -126,9 +134,10 @@ async function draw() {
     let m;
     try { m = await load(key); } catch { $("side").textContent = "The map could not be loaded. Reload the page to try again."; return; }
     if ($("map").value !== key) { return; }
-    const k = $("measure").value, year = $("compare").checked, product = $("product").value, out = {}, left = {};
+    const k = $("measure").value, year = $("compare").checked, product = $("product").value, out = {}, left = {}, home = HOME[key]?.[0];
     let total = 0, shown = 0, past = 0;
-    for (const o of ORDERS) {
+    for (const [i, o] of ORDERS.entries()) {
+        if (home && o.country !== home && i % 40) { continue; }
         if (product && o.product !== product) { continue; }
         const now = o.year === 2026, id = idOf(m, o), hit = id && m.by[id];
         if (now) { total += o[k]; }
@@ -175,7 +184,7 @@ function openRegion(id) {
     const o = view && view.out[id];
     if (!o) { return; }
     const rows = o.rows, max = 12;
-    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th>${view.m.outline ? `<th>${view.m.key === "uszip" ? "ZIP" : "Postcode"}</th>` : ""}<th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td>${view.m.outline ? `<td>${r.zip}</td>` : ""}<td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${r.net.toLocaleString("en-US", { style: "currency", currency: "USD" })}</td></tr>`).join("")}</table>`;
+    $("lines").innerHTML = `<h2>${esc(view.m.by[id].n)}: ${rows.length} order${rows.length === 1 ? "" : "s"} in 2026</h2>${rows.length > max ? `<div class="muted">The latest ${max} are shown.</div>` : ""}<table><tr><th>Order</th><th>Date</th>${view.m.outline ? `<th>${view.m.key === "uszip" ? "ZIP" : "Postcode"}</th>` : ""}<th>Product</th><th class="n">Quantity</th><th class="n">Untaxed Total</th></tr>${rows.slice(0, max).map((r) => `<tr><td>${r.name}</td><td>${r.day}</td>${view.m.outline ? `<td>${r.zip}</td>` : ""}<td>${esc(r.product)}</td><td class="n">${r.qty}</td><td class="n">${money(r.net)}</td></tr>`).join("")}</table>`;
     $("lines").hidden = false;
     $("lines").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
