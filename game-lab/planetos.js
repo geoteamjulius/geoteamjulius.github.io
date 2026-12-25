@@ -35,10 +35,10 @@ const game = {
   draw() {
     g.fillStyle = "#20204a"; g.fillRect(L, TOP - 60, RI - L, FL - TOP + 60);
     const danger = B?.some((b) => b.hi > 0.3); g.strokeStyle = danger ? "#ff4d6d" : "#ffffff44"; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(L, TOP); g.lineTo(RI, TOP); g.stroke(); g.setLineDash([]);
-    label(score, 200, 28, 34); label("Geriausias " + best("planetos", score), 30, 28, 13, "#fff9", "left"); label("Kita", 350, 14, 12, "#fff9"); circle(350, 36, R[nxt] * 0.55, C[nxt]);
+    label(score, 200, 28, 34); label("Best " + best("planetos", score), 30, 28, 13, "#fff9", "left"); label("Next", 350, 14, 12, "#fff9"); circle(350, 36, R[nxt] * 0.55, C[nxt]);
     if (!over) { const x = clampX(cur); g.strokeStyle = "#ffffff22"; g.beginPath(); g.moveTo(x, 95); g.lineTo(x, FL); g.stroke(); if (wait <= 0) planet(x, 95, cur, 0); }
     for (const b of B) planet(b.x, b.y, b.k, b.pop);
-    if (!B.length && !over) { label("Vienodos planetos susijungia", 200, 340, 20, "#fffc"); label("Slinkite ir paleiskite", 200, 370, 16, "#fff8"); }
+    if (!B.length && !over) { label("Matching planets merge", 200, 340, 20, "#fffc"); label("Slide and release", 200, 370, 16, "#fff8"); }
     drawFx(); if (over) endCard(score, best("planetos", score));
   },
 };

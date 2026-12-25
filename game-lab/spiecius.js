@@ -5,16 +5,16 @@ const TEST = /[?&]testas=1/.test(globalThis.location?.search || ""); // unlocks 
 const WAVES = 5, MAXW = 6, KEY = "lab-spiecius2";
 const BG = ["#101820", "#1a1330", "#0d2420", "#2a1518", "#10203a", "#241d10"];
 const WEAPONS = {
-  gun: ["Patranka", "daugiau ir stipresnių šūvių"], rocket: ["Raketos", "pačios susiranda priešą"], disc: ["Diskai", "sukasi aplink ir pjausto"],
-  bolt: ["Žaibas", "šoka per kelis priešus"], mine: ["Minos", "krenta už laivo"],
+  gun: ["Cannon", "more and stronger shots"], rocket: ["Rockets", "find enemies on their own"], disc: ["Discs", "spin around you and cut"],
+  bolt: ["Lightning", "jumps between enemies"], mine: ["Mines", "drop behind the ship"],
 };
 const NEXT = [12, 10, 18, 30, 46, 66]; // price of weapon step 1..6
 const STATS = {
-  pow: ["Galia", "ginklai +15 %", (n) => 16 + 12 * n, 99, (m) => (m.pow += 0.15)], rate: ["Šaudymo greitis", "+10 %", (n) => 18 + 16 * n, 6, (m) => (m.rate *= 0.9)],
-  v: ["Varikliai", "greitesnis", (n) => 10 + 10 * n, 5, (m) => (m.v += 14)], mag: ["Magnetas", "traukia iš toliau", (n) => 8 + 8 * n, 4, (m) => (m.mag *= 1.35)],
-  max: ["Šarvai", "+1 gyvybė", (n) => 22 + 18 * n, 5, (m) => { m.max++; m.hp++; }], fix: ["Remontas", "+2 gyvybės", (n) => (10 + 2 * L) * (1 + n), 99, (m) => (m.hp = Math.min(m.max, m.hp + 2))],
+  pow: ["Power", "weapons +15%", (n) => 16 + 12 * n, 99, (m) => (m.pow += 0.15)], rate: ["Fire rate", "+10%", (n) => 18 + 16 * n, 6, (m) => (m.rate *= 0.9)],
+  v: ["Engines", "fly faster", (n) => 10 + 10 * n, 5, (m) => (m.v += 14)], mag: ["Magnet", "pulls crystals from farther", (n) => 8 + 8 * n, 4, (m) => (m.mag *= 1.35)],
+  max: ["Armor", "+1 heart", (n) => 22 + 18 * n, 5, (m) => { m.max++; m.hp++; }], fix: ["Repair", "+2 hearts", (n) => (10 + 2 * L) * (1 + n), 99, (m) => (m.hp = Math.min(m.max, m.hp + 2))],
 };
-const SUPER = { laser: ["Lazeris", "pjauna viską priekyje"], hole: ["Juodoji skylė", "sutraukia priešus"] };
+const SUPER = { laser: ["Laser", "cuts everything ahead", 1000], hole: ["Black hole", "pulls enemies in", 1500] }; // price in credits; bought once, kept for good
 const ITEMS = [...Object.keys(WEAPONS), ...Object.keys(STATS), ...Object.keys(SUPER), "ad"], AD = 60;
 const TYPES = {
   norm: { r: 12, hp: 1.6, v: 62, c: "#ff5d8f" }, fast: { r: 9, hp: 0.9, v: 112, c: "#ffb703" }, tank: { r: 19, hp: 6, v: 44, c: "#b388eb", gems: 2 },
@@ -22,17 +22,17 @@ const TYPES = {
 };
 // Ship looks: own drawings, half outlines mirrored over the axis (nose points right). Bought with points earned in play.
 const SKINS = [
-  { n: "Strėlė", p: 0, f: "#ffb703", d: [["#06d6a0", [[15, 0], [-10, 10], [-5, 0]]]] },
-  { n: "Senolis", p: 150, f: "#cccccc", d: [["#9d0208", [[-14, 0], [-16, 7], [-11, 7], [-8, 0]]], ["#e63946", [[5, 0], [5, 17], [-2, 17], [-2, 0]]], ["#d00000", [[14, 0], [12, 3], [-14, 2], [-14, 0]]], ["#ffd166", [[17, 0], [17, 6], [15, 6], [15, 0]]]] },
-  { n: "Popierinis", p: 300, f: "#8ecae6", d: [["#ffffff", [[17, 0], [-12, 13], [-8, 0]]], ["#b8c4d0", [[17, 0], [-12, 4], [-8, 0]]]] },
-  { n: "Bitė", p: 500, f: "#ffe066", d: [["#dff6ffcc", [[4, 3], [0, 17], [-9, 15], [-4, 3]]], ["#ffd60a", [[13, 0], [9, 6], [-9, 6], [-14, 0]]], ["#222222", [[5, 0], [5, 6], [1, 6], [1, 0]]], ["#222222", [[-4, 0], [-4, 6], [-8, 6], [-8, 0]]]] },
-  { n: "Naikintuvas", p: 800, f: "#4cc9f0", d: [["#577590", [[4, 0], [-9, 16], [-13, 16], [-10, 0]]], ["#90a8c0", [[19, 0], [6, 4], [-13, 5], [-13, 0]]], ["#003049", [[10, 0], [6, 2.5], [1, 0]]]] },
-  { n: "Raketa", p: 1200, f: "#ff4d00", d: [["#e63946", [[-4, 3], [-14, 13], [-13, 3]]], ["#f1faee", [[9, 0], [8, 6], [-12, 6], [-12, 0]]], ["#e63946", [[19, 0], [8, 6], [8, 0]]], ["#4cc9f0", [[5, 0], [2, 3], [-1, 0]]]] },
-  { n: "Drakonas", p: 2000, f: "#80ff72", d: [["#7b2cbf", [[6, 0], [2, 19], [-3, 11], [-8, 17], [-8, 0]]], ["#c77dff", [[17, 0], [10, 5], [-6, 4], [-18, 0]]], ["#ffea00", [[12, 1], [10, 3.5], [8, 1.5]]]] },
-  { n: "Auksinis", p: 3000, f: "#ff70d0", d: [["#b8860b", [[2, 0], [-8, 18], [-14, 18], [-9, 0]]], ["#ffd700", [[19, 0], [4, 5], [-6, 11], [-12, 0]]], ["#fff6c0", [[14, 0], [3, 2.5], [-4, 0]]]] },
-  { n: "Feniksas", paid: 1, f: "#ffea00", d: [["#ff4800", [[6, 0], [0, 20], [-6, 14], [-10, 19], [-9, 0]]], ["#ff9e00", [[18, 0], [6, 6], [-8, 7], [-19, 0]]], ["#fff3b0", [[13, 0], [5, 2.5], [-3, 0]]]] },
-  { n: "Neonas", paid: 1, f: "#00f5d4", d: [["#f15bb5", [[18, 0], [-13, 16], [-7, 0]]], ["#14213d", [[13, 0], [-8, 11], [-5, 0]]], ["#00f5d4", [[9, 0], [-4, 4], [-2, 0]]]] },
-  { n: "Kometa", paid: 1, f: "#90e0ef", d: [["#0077b6", [[2, 0], [-4, 15], [-18, 18], [-9, 0]]], ["#caf0f8", [[17, 0], [12, 7], [2, 9], [-8, 5], [-12, 0]]], ["#0096c7", [[11, 0], [6, 4], [1, 0]]]] },
+  { n: "Arrow", p: 0, f: "#ffb703", d: [["#06d6a0", [[15, 0], [-10, 10], [-5, 0]]]] },
+  { n: "Old-timer", p: 150, f: "#cccccc", d: [["#9d0208", [[-14, 0], [-16, 7], [-11, 7], [-8, 0]]], ["#e63946", [[5, 0], [5, 17], [-2, 17], [-2, 0]]], ["#d00000", [[14, 0], [12, 3], [-14, 2], [-14, 0]]], ["#ffd166", [[17, 0], [17, 6], [15, 6], [15, 0]]]] },
+  { n: "Paper plane", p: 300, f: "#8ecae6", d: [["#ffffff", [[17, 0], [-12, 13], [-8, 0]]], ["#b8c4d0", [[17, 0], [-12, 4], [-8, 0]]]] },
+  { n: "Bee", p: 500, f: "#ffe066", d: [["#dff6ffcc", [[4, 3], [0, 17], [-9, 15], [-4, 3]]], ["#ffd60a", [[13, 0], [9, 6], [-9, 6], [-14, 0]]], ["#222222", [[5, 0], [5, 6], [1, 6], [1, 0]]], ["#222222", [[-4, 0], [-4, 6], [-8, 6], [-8, 0]]]] },
+  { n: "Fighter", p: 800, f: "#4cc9f0", d: [["#577590", [[4, 0], [-9, 16], [-13, 16], [-10, 0]]], ["#90a8c0", [[19, 0], [6, 4], [-13, 5], [-13, 0]]], ["#003049", [[10, 0], [6, 2.5], [1, 0]]]] },
+  { n: "Rocket", p: 1200, f: "#ff4d00", d: [["#e63946", [[-4, 3], [-14, 13], [-13, 3]]], ["#f1faee", [[9, 0], [8, 6], [-12, 6], [-12, 0]]], ["#e63946", [[19, 0], [8, 6], [8, 0]]], ["#4cc9f0", [[5, 0], [2, 3], [-1, 0]]]] },
+  { n: "Dragon", p: 2000, f: "#80ff72", d: [["#7b2cbf", [[6, 0], [2, 19], [-3, 11], [-8, 17], [-8, 0]]], ["#c77dff", [[17, 0], [10, 5], [-6, 4], [-18, 0]]], ["#ffea00", [[12, 1], [10, 3.5], [8, 1.5]]]] },
+  { n: "Golden", p: 3000, f: "#ff70d0", d: [["#b8860b", [[2, 0], [-8, 18], [-14, 18], [-9, 0]]], ["#ffd700", [[19, 0], [4, 5], [-6, 11], [-12, 0]]], ["#fff6c0", [[14, 0], [3, 2.5], [-4, 0]]]] },
+  { n: "Phoenix", paid: 1, f: "#ffea00", d: [["#ff4800", [[6, 0], [0, 20], [-6, 14], [-10, 19], [-9, 0]]], ["#ff9e00", [[18, 0], [6, 6], [-8, 7], [-19, 0]]], ["#fff3b0", [[13, 0], [5, 2.5], [-3, 0]]]] },
+  { n: "Neon", paid: 1, f: "#00f5d4", d: [["#f15bb5", [[18, 0], [-13, 16], [-7, 0]]], ["#14213d", [[13, 0], [-8, 11], [-5, 0]]], ["#00f5d4", [[9, 0], [-4, 4], [-2, 0]]]] },
+  { n: "Comet", paid: 1, f: "#90e0ef", d: [["#0077b6", [[2, 0], [-4, 15], [-18, 18], [-9, 0]]], ["#caf0f8", [[17, 0], [12, 7], [2, 9], [-8, 5], [-12, 0]]], ["#0096c7", [[11, 0], [6, 4], [1, 0]]]] },
 ];
 const SHOP = "lab-spiecius-parduotuve";
 const bank = (() => { try { const b = JSON.parse(localStorage[SHOP]); if (Array.isArray(b.own) && SKINS[b.cur]) return b; } catch {} return { pts: 0, own: [0], cur: 0 }; })();
@@ -44,20 +44,20 @@ function ship(k, x, y, a, z, fire) {
   g.restore();
 }
 const cell = (i) => [30 + (i % 2) * 175, 212 + Math.floor(i / 2) * 66];
-function shop() { ui = { title: "Lėktuvėliai", sub: "", btns: [], t: 0, shop: true, back: ui }; P.down = false; }
+function shop() { ui = { title: "Ships", sub: "", btns: [], t: 0, shop: true, back: ui }; P.down = false; }
 function tapShop() {
   if (P.y > 612 && P.y < 666) { ui = ui.back; ui.t = 0; return; }
   const i = SKINS.findIndex((_, k) => { const [x, y] = cell(k); return P.x > x && P.x < x + 165 && P.y > y && P.y < y + 60; }); if (i < 0) return;
-  if (SKINS[i].paid && !TEST) { ui.sub = "Tik už pinigus – dar neparduodama"; return; }
-  if (SKINS[i].paid) { bank.cur = i; ui.sub = "Bandoma: " + SKINS[i].n; return; }
-  if (!bank.own.includes(i)) { if (bank.pts < SKINS[i].p) { ui.sub = `Trūksta ${SKINS[i].p - bank.pts} taškų`; beep(140, 0.15, "sawtooth"); return; } bank.pts -= SKINS[i].p; bank.own.push(i); ui.sub = "Nupirkta: " + SKINS[i].n; [0, 1, 2].forEach((k) => setTimeout(() => beep(520 * 1.25 ** k, 0.12, "triangle"), k * 80)); } else { ui.sub = "Pasirinkta: " + SKINS[i].n; beep(700, 0.1, "triangle"); }
+  if (SKINS[i].paid && !TEST) { ui.sub = "Premium – not on sale yet"; return; }
+  if (SKINS[i].paid) { bank.cur = i; ui.sub = "Trying: " + SKINS[i].n; return; }
+  if (!bank.own.includes(i)) { if (bank.pts < SKINS[i].p) { ui.sub = `${SKINS[i].p - bank.pts} more points needed`; beep(140, 0.15, "sawtooth"); return; } bank.pts -= SKINS[i].p; bank.own.push(i); ui.sub = "Bought: " + SKINS[i].n; [0, 1, 2].forEach((k) => setTimeout(() => beep(520 * 1.25 ** k, 0.12, "triangle"), k * 80)); } else { ui.sub = "Selected: " + SKINS[i].n; beep(700, 0.1, "triangle"); }
   bank.cur = i; saveBank();
 }
 function menu() {
-  const go = [L > 1 ? "Tęsti: lygis " + L : "Skristi", L > 1 ? "kuo geriau žaidžiate, tuo stipresni priešai" : "kuo geriau žaidžiate, tuo stipresni priešai", again];
-  show("Spiečius", "", L > 1 ? [go, WORK, LOOKS, RESET] : [go, LOOKS]);
+  const go = [L > 1 ? "Continue: level " + L : "Play", "the better you play, the tougher they get", again];
+  show("Swarm Pilot", "", L > 1 ? [go, WORK, LOOKS, RESET] : [go, LOOKS]);
 }
-const BOSSES = [["Žvaigždė", "#ff4d6d"], ["Motina", "#c77dff"], ["Taranas", "#ff9f1c"]];
+const BOSSES = [["Star", "#ff4d6d"], ["Mother", "#c77dff"], ["Ram", "#ff9f1c"]];
 let me, L, wave, left, total, hits, spawn, E, shots, eb, mines, gems, bolts, t, kills, ui, banner, cam, start, turn, mouse = false, K = {};
 
 const fresh = () => ({ hp: 5, max: 5, v: 150, rate: 1, pow: 1, mag: 80, cr: 0, h: 1, s: {}, w: { gun: 1 } });
@@ -71,13 +71,13 @@ const heat = (d) => (me.h = Math.max(0.7, Math.min(5, me.h * d)));
 const strength = () => { const n = (L - 1) * WAVES + wave - 1; return (1.3 + n * 0.3 + n * n * 0.034) * me.h; };
 
 function begin(level, m) {
-  L = level; start = copy(m); me = { ...copy(m), laser: me?.laser, hole: me?.hole, x: 0, y: 0, a: -1.57, inv: 1.5, cd: {} }; me.hp = me.max; me.s.fix = 0; turn = me.a;
+  L = level; start = copy(m); me = { ...copy(m), laser: me?.laser || bank.sup?.laser, hole: me?.hole || bank.sup?.hole, x: 0, y: 0, a: -1.57, inv: 1.5, cd: {} }; me.hp = me.max; me.s.fix = 0; turn = me.a;
   E = []; shots = []; eb = []; mines = []; gems = []; bolts = []; parts = []; texts = []; t = 0; kills = 0; ui = null; cam = [-200, -350]; game.bg = BG[(L - 1) % BG.length]; save(); best("spiecius-lygis", L); nextWave(1);
 }
 function nextWave(n) {
   saveBank(); if (n > 1) keep();
   wave = n; const boss = n === WAVES; hits = 0; left = Math.round((boss ? 14 + L * 4 : 18 + n * 6 + Math.min(70, L * 6)) * Math.min(1.5, 0.7 + me.h * 0.3)); spawn = 1.2; total = left + (boss ? 1 : 0);
-  banner = { s: boss ? "BOSAS: " + BOSSES[(L - 1) % 3][0] : `Lygis ${L} · banga ${n}/${WAVES}`, c: boss ? "#ff4d6d" : "#ffd166", t: 2 };
+  banner = { s: boss ? "BOSS: " + BOSSES[(L - 1) % 3][0] : `Level ${L} · wave ${n}/${WAVES}`, c: boss ? "#ff4d6d" : "#ffd166", t: 2 };
   if (boss) { const k = (L - 1) % 3; put({ r: 40, hp: 48, v: 100, c: BOSSES[k][1], gems: 12 }, { boss: k + 1, cd: 2 }); shake = 8; beep(80, 0.6, "sawtooth"); } else beep(520, 0.15, "triangle");
 }
 function put(T, extra, x, y) {
@@ -99,27 +99,27 @@ function near(x, y, max, skip) { let b = null, bd = max; for (const e of E) { if
 function hurt() {
   if (me.inv > 0) return; me.hp--; hits++; me.inv = 1.1; shake = 9; beep(140, 0.25, "sawtooth"); burst(me.x, me.y, "#fff", 14); if (me.hp > 0) return;
   heat(0.82); shake = 14; saveBank(); keep(); burst(me.x, me.y, "#06d6a0", 40, 280);
-  show("Laivas sudužo", `Lygis ${L}, banga ${wave}/${WAVES}. Ginklai ir kreditai lieka`, [["Bandyti lygį dar kartą", "nuo 1 bangos", again], WORK, LOOKS, RESET]);
+  show("Ship destroyed", `Level ${L}, wave ${wave}/${WAVES}. You keep weapons and credits`, [["Try the level again", "from wave 1", again], WORK, LOOKS, RESET]);
 }
 function show(title, sub, btns) { ui = { title, sub, btns, t: 0 }; P.down = false; }
 const again = () => begin(L, strip());
-const WORK = ["Dirbtuvė", "patobulinimai už kreditus", workshop], LOOKS = ["Lėktuvėliai", "išvaizdos už taškus", shop], RESET = ["Pradėti iš naujo", "nuo 1 lygio, taškai ir išvaizdos lieka", () => begin(1, fresh())];
-function cleared() { me.hp = me.max; L++; keep(); show(`Lygis ${L - 1} įveiktas!`, "Toliau priešai stipresni", [["Skristi į " + L + " lygį", "", again], WORK, LOOKS]); [0, 1, 2, 3].forEach((i) => setTimeout(() => beep(440 * 1.25 ** i, 0.14, "triangle"), i * 90)); }
+const WORK = ["Workshop", "upgrades for credits", workshop], LOOKS = ["Ships", "new looks for points", shop], RESET = ["Start over", "from level 1, keep ships and superweapons", () => begin(1, fresh())];
+function cleared() { me.hp = me.max; L++; keep(); show(`Level ${L - 1} cleared!`, "Enemies get tougher from here", [["Go to level " + L, "", again], WORK, LOOKS]); [0, 1, 2, 3].forEach((i) => setTimeout(() => beep(440 * 1.25 ** i, 0.14, "triangle"), i * 90)); }
 
 // Workshop: opens at any moment, the game waits meanwhile.
-const level = (k) => (WEAPONS[k] ? me.w[k] : me.s[k]) || 0, full = (k) => level(k) >= (WEAPONS[k] ? MAXW : STATS[k][3]) || (k === "fix" && me.hp >= me.max);
-const price = (k) => (WEAPONS[k] ? NEXT[level(k)] : STATS[k][2](level(k))), canBuy = (k) => !full(k) && me.cr >= price(k);
-function workshop() { ui = { title: "Dirbtuvė", sub: "", btns: [], t: 0, work: true, back: ui }; P.down = false; }
+const level = (k) => (WEAPONS[k] ? me.w[k] : me.s[k]) || 0, full = (k) => SUPER[k] ? !!me[k] : level(k) >= (WEAPONS[k] ? MAXW : STATS[k][3]) || (k === "fix" && me.hp >= me.max);
+const price = (k) => (SUPER[k] ? SUPER[k][2] : WEAPONS[k] ? NEXT[level(k)] : STATS[k][2](level(k))), canBuy = (k) => !full(k) && me.cr >= price(k);
+function workshop() { ui = { title: "Workshop", sub: "", btns: [], t: 0, work: true, back: ui }; P.down = false; }
 function buy(k) {
-  if (full(k)) return false; if (!canBuy(k)) { if (ui) ui.sub = `Trūksta ${price(k) - me.cr} kreditų`; beep(140, 0.15, "sawtooth"); return false; }
-  me.cr -= price(k); if (WEAPONS[k]) me.w[k] = level(k) + 1; else { me.s[k] = level(k) + 1; STATS[k][4](me); } keep(); beep(700, 0.12, "triangle"); if (ui) ui.sub = ""; return true;
+  if (full(k)) return false; if (!canBuy(k)) { if (ui) ui.sub = `${price(k) - me.cr} more credits needed`; beep(140, 0.15, "sawtooth"); return false; }
+  me.cr -= price(k); if (SUPER[k]) { me[k] = true; bank.sup = { ...bank.sup, [k]: true }; saveBank(); } else if (WEAPONS[k]) me.w[k] = level(k) + 1; else { me.s[k] = level(k) + 1; STATS[k][4](me); } keep(); beep(700, 0.12, "triangle"); if (ui) ui.sub = ""; return true;
 }
 const spot = (i) => [22 + (i % 2) * 181, 208 + Math.floor(i / 2) * 60];
 function tapWork() {
   if (P.y > 630 && P.y < 684) { ui = ui.back; if (ui) ui.t = 0; return; }
   const k = ITEMS.find((_, i) => { const [x, y] = spot(i); return P.x > x && P.x < x + 175 && P.y > y && P.y < y + 55; });
-  if (SUPER[k]) { if (TEST) { me[k] = !me[k]; ui.sub = SUPER[k][0] + (me[k] ? " įjungtas bandymui" : " išjungtas"); } else ui.sub = "Tik už pinigus – dar neparduodama"; return; }
-  if (k === "ad") { if (me.ad) return; me.ad = true; me.cr += AD; ui.sub = `+${AD} kreditų (bandyme – be reklamos)`; keep(); beep(880, 0.15, "triangle"); return; } if (k) buy(k);
+  if (SUPER[k] && TEST) { me[k] = !me[k]; ui.sub = SUPER[k][0] + (me[k] ? " on for testing" : " off"); return; }
+  if (k === "ad") { if (me.ad) return; me.ad = true; me.cr += AD; ui.sub = `+${AD} credits (test version, no ad)`; keep(); beep(880, 0.15, "triangle"); return; } if (k) buy(k);
 }
 const onButton = () => P.x > 262 && P.x < 392 && P.y > 632 && P.y < 692;
 function choose(i) { const b = ui?.btns[i]; if (!b || ui.t < 0.35) return; if (b[2] === shop || b[2] === workshop) { b[2](); return; } ui = null; beep(700, 0.15, "triangle"); b[2](); }
@@ -196,33 +196,33 @@ const game = {
     if (me.hp > 0 && (me.inv <= 0 || Math.floor(me.inv * 12) % 2)) ship(bank.cur, me.x, me.y, me.a, 1, !ui);
     drawFx(); g.restore(); g.fillStyle = "#070b0f"; g.fillRect(-4000, -4000, 3850, 9000); g.fillRect(550, -4000, 4000, 9000);
     if (P.down && !mouse && !ui) { g.globalAlpha = 0.25; circle(P.sx, P.sy, 40, "#fff"); circle(P.x, P.y, 16, "#fff"); g.globalAlpha = 1; }
-    const bar = (y, q, c) => { g.fillStyle = "#ffffff22"; g.fillRect(20, y, 360, 8); g.fillStyle = c; g.fillRect(20, y, 360 * Math.max(0, Math.min(1, q)), 8); }; bar(12, 1 - (left + E.length) / total, "#4cc9f0"); label("Pavojus ×" + me.h.toFixed(1).replace(".", ","), 380, 64, 12, me.h > 1.5 ? "#ff9f1c" : "#fff9", "right");
-    label("♥".repeat(Math.max(0, me.hp)), 20, 40, me.max > 7 ? 15 : 19, "#ff5d8f", "left"); label(`Lygis ${L} · ${wave}/${WAVES}`, 380, 40, 18, "#fff", "right");
+    const bar = (y, q, c) => { g.fillStyle = "#ffffff22"; g.fillRect(20, y, 360, 8); g.fillStyle = c; g.fillRect(20, y, 360 * Math.max(0, Math.min(1, q)), 8); }; bar(12, 1 - (left + E.length) / total, "#4cc9f0"); label("Danger ×" + me.h.toFixed(1), 380, 64, 12, me.h > 1.5 ? "#ff9f1c" : "#fff9", "right");
+    label("♥".repeat(Math.max(0, me.hp)), 20, 40, me.max > 7 ? 15 : 19, "#ff5d8f", "left"); label(`Level ${L} · ${wave}/${WAVES}`, 380, 40, 18, "#fff", "right");
     label("◆ " + me.cr, 225, 40, 17, "#4cc9f0"); label(Object.keys(me.w).map((k) => WEAPONS[k][0][0] + me.w[k]).join(" · "), 20, 64, 10, "#fff9", "left");
     const boss = E.find((e) => e.boss); if (boss) bar(80, boss.hp / boss.full, "#ff4d6d");
     if (banner.t > 0 && !ui) { g.globalAlpha = Math.min(1, banner.t); label(banner.s, 200, 200, 28, banner.c); g.globalAlpha = 1; }
-    if (L === 1 && wave === 1 && t < 7 && !ui) { label("Laivas skrenda pats – jūs rodote kryptį", 200, 560, 16, "#fffc"); label("Braukite pirštu, pele arba rodyklėmis", 200, 585, 16, "#fffc"); }
+    if (L === 1 && wave === 1 && t < 7 && !ui) { label("The ship flies by itself – you steer", 200, 560, 16, "#fffc"); label("Swipe, move the mouse or use arrow keys", 200, 585, 16, "#fffc"); }
     if (!ui) {
-      const can = ITEMS.some((k) => (WEAPONS[k] || STATS[k]) && k !== "fix" && canBuy(k)); g.globalAlpha = can ? 1 : 0.45; g.fillStyle = can ? "#1b6b52" : "#1d3557"; g.beginPath(); g.roundRect(268, 638, 118, 48, 12); g.fill();
-      if (can) { g.strokeStyle = Math.floor(t * 3) % 2 ? "#ffd166" : "#fff"; g.lineWidth = 2; g.stroke(); } label("Dirbtuvė", 327, 654, 16); label("◆ " + me.cr, 327, 674, 13, "#9be7ff"); g.globalAlpha = 1;
+      const can = ITEMS.some((k) => k !== "ad" && k !== "fix" && canBuy(k)); g.globalAlpha = can ? 1 : 0.45; g.fillStyle = can ? "#1b6b52" : "#1d3557"; g.beginPath(); g.roundRect(268, 638, 118, 48, 12); g.fill();
+      if (can) { g.strokeStyle = Math.floor(t * 3) % 2 ? "#ffd166" : "#fff"; g.lineWidth = 2; g.stroke(); } label("Workshop", 327, 654, 16); label("◆ " + me.cr, 327, 674, 13, "#9be7ff"); g.globalAlpha = 1;
     }
-    if (ui) { g.fillStyle = "#000b"; g.fillRect(-4000, -4000, 9000, 9000); label(ui.title, 200, 175, 28, "#ffd166"); label(ui.sub || (ui.work ? "Turite kreditų: ◆ " + me.cr : "Turite taškų: ★ " + bank.pts), 200, ui.shop || ui.work ? 197 : 212, 16, "#fffc");
+    if (ui) { g.fillStyle = "#000b"; g.fillRect(-4000, -4000, 9000, 9000); label(ui.title, 200, 175, 28, "#ffd166"); label(ui.sub || (ui.work ? "Your credits: ◆ " + me.cr : "Your points: ★ " + bank.pts), 200, ui.shop || ui.work ? 197 : 212, 16, "#fffc");
       if (ui.work) {
         ITEMS.forEach((k, i) => {
           const [x, y] = spot(i);
           if (!WEAPONS[k] && !STATS[k]) {
-            const ad = k === "ad", off = ad && me.ad; g.globalAlpha = off ? 0.5 : 1; g.fillStyle = ad ? "#7a4b00" : me[k] ? "#5a189a" : "#3c1053"; g.beginPath(); g.roundRect(x, y, 175, 55, 10); g.fill();
-            label(ad ? `+${AD} kreditų` : SUPER[k][0], x + 10, y + 14, 15, "#fff", "left"); label(ad ? "už reklamos peržiūrą" : SUPER[k][1], x + 10, y + 30, 11, "#e0c3fc", "left"); label(ad ? (off ? "kitą kartą – kitame bandyme" : "bandyme be reklamos") : TEST ? (me[k] ? "įjungta" : "bandyti") : "tik už €", x + 10, y + 45, 12, "#ffd166", "left"); g.globalAlpha = 1; return;
+            const ad = k === "ad", off = ad && me.ad; g.globalAlpha = off ? 0.5 : 1; g.fillStyle = ad ? "#7a4b00" : me[k] ? "#5a189a" : canBuy(k) ? "#1b6b52" : "#3c1053"; g.beginPath(); g.roundRect(x, y, 175, 55, 10); g.fill();
+            label(ad ? `+${AD} credits` : SUPER[k][0], x + 10, y + 14, 15, "#fff", "left"); label(ad ? "for watching an ad" : SUPER[k][1], x + 10, y + 30, 11, "#e0c3fc", "left"); label(ad ? (off ? "again on your next try" : "test version: no ad") : TEST ? (me[k] ? "on" : "try it") : me[k] ? "yours for good" : "◆ " + price(k), x + 10, y + 45, 12, "#ffd166", "left"); g.globalAlpha = 1; return;
           }
           const W0 = WEAPONS[k], f = full(k), n = level(k); g.fillStyle = canBuy(k) ? "#1b6b52" : "#1d3557"; g.globalAlpha = f ? 0.5 : 1; g.beginPath(); g.roundRect(x, y, 175, 55, 10); g.fill();
-          label((W0 || STATS[k])[0], x + 10, y + 14, 15, "#fff", "left"); label(W0 ? (n ? "pakopa " + n + "/" + MAXW : "naujas ginklas") : STATS[k][1], x + 10, y + 30, 11, "#9be7ff", "left");
-          label(f ? (k === "fix" ? "sveikas" : "daugiausia") : "◆ " + price(k), x + 10, y + 45, 13, canBuy(k) ? "#ffd166" : "#fff9", "left"); g.globalAlpha = 1;
+          label((W0 || STATS[k])[0], x + 10, y + 14, 15, "#fff", "left"); label(W0 ? (n ? "level " + n + "/" + MAXW : "new weapon") : STATS[k][1], x + 10, y + 30, 11, "#9be7ff", "left");
+          label(f ? (k === "fix" ? "full health" : "maxed out") : "◆ " + price(k), x + 10, y + 45, 13, canBuy(k) ? "#ffd166" : "#fff9", "left"); g.globalAlpha = 1;
         });
-        g.fillStyle = "#33415c"; g.beginPath(); g.roundRect(100, 632, 200, 50, 12); g.fill(); label(ui.back ? "Atgal" : "Skristi toliau", 200, 657, 18);
+        g.fillStyle = "#33415c"; g.beginPath(); g.roundRect(100, 632, 200, 50, 12); g.fill(); label(ui.back ? "Back" : "Keep flying", 200, 657, 18);
       }
       if (ui.shop) {
-        SKINS.forEach((q, i) => { const [x, y] = cell(i), own = bank.own.includes(i), cur = bank.cur === i; g.fillStyle = cur ? "#1b6b52" : "#1d3557"; g.beginPath(); g.roundRect(x, y, 165, 60, 12); g.fill(); ship(i, x + 34, y + 30, -1.57, 1.25, cur); label(q.n, x + 113, y + 20, 14); label(cur ? "Skrendate" : q.paid ? (TEST ? "Bandyti" : "Tik už €") : own ? "Pasirinkti" : "★ " + q.p, x + 113, y + 42, 13, q.paid ? "#c77dff" : own ? "#9be7ff" : bank.pts >= q.p ? "#ffd166" : "#fff7"); });
-        g.fillStyle = "#33415c"; g.beginPath(); g.roundRect(100, 614, 200, 48, 12); g.fill(); label("Atgal", 200, 638, 18);
+        SKINS.forEach((q, i) => { const [x, y] = cell(i), own = bank.own.includes(i), cur = bank.cur === i; g.fillStyle = cur ? "#1b6b52" : "#1d3557"; g.beginPath(); g.roundRect(x, y, 165, 60, 12); g.fill(); ship(i, x + 34, y + 30, -1.57, 1.25, cur); label(q.n, x + 113, y + 20, 14); label(cur ? "Flying" : q.paid ? (TEST ? "Try" : "Premium") : own ? "Select" : "★ " + q.p, x + 113, y + 42, 13, q.paid ? "#c77dff" : own ? "#9be7ff" : bank.pts >= q.p ? "#ffd166" : "#fff7"); });
+        g.fillStyle = "#33415c"; g.beginPath(); g.roundRect(100, 614, 200, 48, 12); g.fill(); label("Back", 200, 638, 18);
       }
       ui.btns.forEach((u, i) => { g.fillStyle = "#1d3557"; g.beginPath(); g.roundRect(40, 252 + i * 95, 320, 86, 14); g.fill(); label(u[0], 200, 282 + i * 95, 21); label(u[1], 200, 312 + i * 95, 14, "#9be7ff"); }); }
   },

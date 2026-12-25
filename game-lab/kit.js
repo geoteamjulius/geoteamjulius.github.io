@@ -27,7 +27,7 @@ function fx(dt) {
   for (const p of texts) { p.y -= 40 * dt; p.t -= dt; } texts = texts.filter((p) => p.t > 0);
 }
 function drawFx() { for (const p of parts) { g.globalAlpha = Math.min(1, p.t * 2); circle(p.x, p.y, 3, p.c); } for (const p of texts) { g.globalAlpha = Math.min(1, p.t * 2); label(p.s, p.x, p.y, 18, p.c); } g.globalAlpha = 1; }
-function endCard(score, b) { g.fillStyle = "#000b"; g.fillRect(-4000, -4000, 9000, 9000); label("Pabaiga", 200, 270, 40); label("Rezultatas: " + score, 200, 330, 26); label("Geriausias: " + b, 200, 370, 18, "#ffd166"); label("Bakstelėkite – dar kartą", 200, 440, 20, "#9be7ff"); }
+function endCard(score, b) { g.fillStyle = "#000b"; g.fillRect(-4000, -4000, 9000, 9000); label("Game over", 200, 270, 40); label("Score: " + score, 200, 330, 26); label("Best: " + b, 200, 370, 18, "#ffd166"); label("Tap to play again", 200, 440, 20, "#9be7ff"); }
 let last = 0;
 function frame(t) {
   const dt = Math.min(0.033, (t - last) / 1000 || 0); last = t; game.update(dt); fx(dt);

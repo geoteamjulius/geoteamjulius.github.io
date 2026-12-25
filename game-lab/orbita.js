@@ -24,7 +24,7 @@ const game = {
         if (p === me.from) continue; const dx = me.x - p.x, dy = me.y - p.y, d = Math.hypot(dx, dy); if (d > p.o) continue;
         const sp = Math.hypot(me.vx, me.vy), miss = Math.abs(dx * me.vy - dy * me.vx) / sp, skip = pl.indexOf(p) - pl.indexOf(me.from), neat = miss > p.r * 0.95;
         me.a = Math.atan2(dy, dx); me.d = dx * me.vy - dy * me.vx > 0 ? 1 : -1; me.on = p; combo = neat ? combo + 1 : 0;
-        if (skip > 0) { const pts = skip * (1 + Math.min(combo, 5)); score += pts; say(p.x, p.y - p.o - 8, neat ? "Švaru! +" + pts : "+" + pts, neat ? "#ffd166" : "#fff"); while (pl.indexOf(p) > 1) pl.shift(); while (pl.length < 7) add(); }
+        if (skip > 0) { const pts = skip * (1 + Math.min(combo, 5)); score += pts; say(p.x, p.y - p.o - 8, neat ? "Clean! +" + pts : "+" + pts, neat ? "#ffd166" : "#fff"); while (pl.indexOf(p) > 1) pl.shift(); while (pl.length < 7) add(); }
         burst(me.x, me.y, p.c, neat ? 18 : 8); beep(330 * 1.1 ** Math.min(combo * 2 + 1, 12), 0.12, "triangle"); break;
       }
       if (!me.on && (me.x < -30 || me.x > 430 || me.y - cam < -160 || me.y - cam > 740)) return die();
@@ -41,8 +41,8 @@ const game = {
       const j = p === me.on && p.t < 1.5 ? rnd(-2, 2) : 0; circle(p.x + j, p.y, p.r, p.c); circle(p.x - p.r * 0.3 + j, p.y - p.r * 0.3, p.r * 0.3, "#ffffff44");
     }
     me.trail.forEach((q, i) => { g.globalAlpha = i / 20; circle(q[0], q[1], (6 * i) / 16, "#fff"); }); g.globalAlpha = 1; if (!over) circle(me.x, me.y, 8, "#fff"); drawFx(); g.restore();
-    label(score, 200, 50, 48); label("Geriausias " + best("orbita", score), 200, 86, 14, "#fff9");
-    if (!score && !over) label("Bakstelėkite, kai taškas skries į kitą planetą", 200, 660, 16, "#fffc"); if (over) endCard(score, best("orbita", score));
+    label(score, 200, 50, 48); label("Best " + best("orbita", score), 200, 86, 14, "#fff9");
+    if (!score && !over) label("Tap when the dot is heading for the next planet", 200, 660, 16, "#fffc"); if (over) endCard(score, best("orbita", score));
   },
 };
 function die() { over = true; endT = 0; me.on = null; shake = 12; burst(me.x, me.y, "#fff", 30, 260); beep(120, 0.4, "sawtooth"); best("orbita", score); }
