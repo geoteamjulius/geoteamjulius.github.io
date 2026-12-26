@@ -93,7 +93,7 @@ ${TOP}
 <ul class="files">
 ${FILES.map(([f, name], i) => `<li><a${i < 2 ? ' class="main"' : ""} href="${f}" download>${name} (${kb(f)})</a></li>`).join("\n")}
 </ul>
-<p class="text">In the SVG files every area is a separate shape, with an id such as <code>zip-021</code>. The labeled PNG is ${(m.w * 5).toLocaleString("en-US")} pixels wide. The smallest numbers, around New York, Boston and Washington, can only be read in the labeled SVG or when you choose a state above. ${none.length} city areas are too small for a number (${none.join(", ")}), but are in the list below. The GeoJSON has real coordinates for QGIS, Leaflet and other mapping tools.</p>
+<p class="text">In the SVG files every area is a separate shape, with an id such as <code>zip-021</code>. The labeled PNG is ${(m.w * 5).toLocaleString("en-US")} pixels wide. The smallest numbers, around New York, Boston and Washington, can only be read in the labeled SVG or when you choose a state above. ${none.length} city areas are too small for a number (${none.join(", ")}), but are in the list below. The GeoJSON has real coordinates for QGIS, Leaflet and other mapping tools. All files are also <a href="https://github.com/geoteamjulius/us-zip3-geojson">on GitHub</a>.</p>
 <h2>All ${n} areas</h2>
 <p class="text">The main place is the one with the most people living in the area. Choose a state above the map to shorten the list.</p>
 <div class="tall" tabindex="0" role="region" aria-label="List of areas"><table id="listing">
