@@ -11,6 +11,7 @@ fs.writeFileSync(path.join(dir, "index.html"), `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${SITE}${url}">
