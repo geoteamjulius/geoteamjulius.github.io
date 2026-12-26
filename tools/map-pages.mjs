@@ -1,5 +1,5 @@
 // node tools/map-pages.mjs [--png] && py tools/shrink-png.py  – writes /maps/: one page per map of /clickable-map/ with SVG, CSV and (with --png, headless Chrome) PNG files.
-import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path";
+import { execFileSync, spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 const root = path.resolve(import.meta.dirname, ".."), SITE = "https://geoteam.app", MAIL = "support@geoteam.app", read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const EMBED = new Function(`${read("clickable-map/core.js")};${read("clickable-map/embed.js")};return EMBED`)();
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -28,7 +28,14 @@ const NOTE = {
     fi: "Åland (FI-01) is not on the map.", ec: "The Galápagos Islands (EC-W) are not on the map.", co: "San Andrés, Providencia and Santa Catalina (CO-SAP) are not on the map.", vn: "The map shows the 34 provinces and cities after the merger of July 2025.",
     world: "Antarctica and a few territories, such as French Guiana, Gibraltar and Svalbard, have no entry of their own. XK for Kosovo is a user-assigned code, not an official ISO one.",
 };
-// Maps that the demo of the Odoo module can show; the module itself has all of them.
+// Which maps the Odoo module offers in each Odoo version (its list MAPS, not its files: some countries have a file but no states in Odoo), and which ones its demo can show.
+const offers = (branch) => new Set([...execFileSync("git", ["-C", path.join(root, "../odoo-sales-map"), "show", `${branch}:sales_region_map/static/src/region_geo.js`], { encoding: "utf8" }).match(/export const MAPS = \[.*?\]\];/s)[0].matchAll(/\["(\w+)", /g)].map((m) => m[1]));
+const ODOO = [["18", offers("18.0")], ["19", offers("19.0")], ["20", offers("main")]];
+ODOO[0][1].delete("vn"); // Odoo 18 has a different map there, with the 63 older provinces
+const odoo = (key) => {
+    const v = ODOO.filter(([, maps]) => maps.has(key)).map(([n]) => n); if (!v.length) return "";
+    return `<p class="text">Do you use Odoo${v.length < 3 ? ` ${v.join(" or ")}` : ""}? Our paid module <a href="/sales-region-map-demo/${DEMO.has(key) ? `#${key}` : ""}">Sales Region Map</a> colors this map from your orders and invoices. ${DEMO.has(key) ? "The demo works without an account." : "The demo shows other countries and works without an account."}</p>\n`;
+};
 const DEMO = new Set([...read("sales-region-map-demo/index.html").match(/<select id="map".*?<\/select>/s)[0].matchAll(/value="(\w+)"/g)].map((m) => m[1]));
 const plural = (n) => (n.endsWith("y") ? `${n.slice(0, -1)}ies` : `${n}s`), slugOf = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const strip = (s) => s.replace(/ data-(region-map|fill|linked|new-tab|codes)="[^"]*"/g, "").replace(/ class="region-map"/, "").replace(/ data-region="/g, ' id="');
@@ -95,8 +102,7 @@ for (const { key } of index) {
 </ul>
 <p class="text">In the SVG files every ${esc(world ? "country" : map.noun)} is a separate shape${us ? " with its postal code as the id" : ` with its code as the id (for example <code>${esc(map.regions[0].id)}</code>)`}, so you can recolor it in Illustrator, Inkscape, Figma or with CSS.${missing ? ` ${missing} ${missing === 1 ? "area is" : "areas are"} too small for a label on the map, but ${missing === 1 ? "is" : "are"} in the list below.` : ""}</p>
 <p class="text">Want each ${esc(world ? "country" : map.noun)} to open a page on your website? <a href="/clickable-map/?map=${key}">Make this map clickable</a>. It is free too.</p>
-<p class="text">Do you use Odoo? Our paid module <a href="/sales-region-map-demo/${DEMO.has(key) ? `#${key}` : ""}">Sales Region Map</a> colors this map from your orders and invoices. ${DEMO.has(key) ? "The demo works without an account." : "The demo shows other countries and works without an account."}</p>
-<h2>${esc(world ? "Countries and codes" : `${nouns[0].toUpperCase()}${nouns.slice(1)} and codes`)}</h2>
+${odoo(key)}<h2>${esc(world ? "Countries and codes" : `${nouns[0].toUpperCase()}${nouns.slice(1)} and codes`)}</h2>
 <div class="wide"><table>
 <thead><tr><th scope="col">${std} code</th><th scope="col">Name</th>${withEn ? '<th scope="col">English name</th>' : ""}</tr></thead>
 <tbody>
@@ -126,7 +132,7 @@ ${order.map((m) => `<li><a href="${m.url}">${esc(m.world ? "World" : m.country)}
 <li><a href="https://github.com/geoteamjulius/region-maps-svg">All maps on GitHub</a>: SVG, JSON and CSV for developers, also from a CDN. Free.</li>
 <li><a href="/3-digit-zip-code-map/">3-digit ZIP code map of the US</a>: zoom to a state and color it from a list of ZIP codes. Free.</li>
 <li><a href="/region-map/">Region Map Maker</a>: color a map from numbers in Google Sheets.</li>
-<li><a href="/sales-region-map-demo/">Sales Region Map</a>: a paid Odoo module that colors these maps from orders and invoices. Try the demo without an account.</li>
+<li><a href="/sales-region-map-demo/">Sales Region Map</a>: a paid Odoo module that colors most of these maps from orders and invoices. Try the demo without an account.</li>
 <li><a href="/odoo-sales-by-state/">Sales by state in Odoo</a>.</li>
 </ul>`, "/maps/world-countries/world-countries-map-labeled.png"));
 const kept = read("sitemap.xml").split("\n").filter((l) => !l.includes("/maps/")), end = kept.findIndex((l) => l.includes("</urlset>"));
