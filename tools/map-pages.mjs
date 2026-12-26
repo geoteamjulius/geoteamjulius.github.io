@@ -28,6 +28,8 @@ const NOTE = {
     fi: "Åland (FI-01) is not on the map.", ec: "The Galápagos Islands (EC-W) are not on the map.", co: "San Andrés, Providencia and Santa Catalina (CO-SAP) are not on the map.", vn: "The map shows the 34 provinces and cities after the merger of July 2025.",
     world: "Antarctica and a few territories, such as French Guiana, Gibraltar and Svalbard, have no entry of their own. XK for Kosovo is a user-assigned code, not an official ISO one.",
 };
+// Maps that the demo of the Odoo module can show; the module itself has all of them.
+const DEMO = new Set([...read("sales-region-map-demo/index.html").match(/<select id="map".*?<\/select>/s)[0].matchAll(/value="(\w+)"/g)].map((m) => m[1]));
 const plural = (n) => (n.endsWith("y") ? `${n.slice(0, -1)}ies` : `${n}s`), slugOf = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const strip = (s) => s.replace(/ data-(region-map|fill|linked|new-tab|codes)="[^"]*"/g, "").replace(/ class="region-map"/, "").replace(/ data-region="/g, ' id="');
 const CSS = `*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:960px;margin:0 auto;padding:24px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}h2{font-size:23px;line-height:1.3;margin:36px 0 8px}p,ul{margin:0 0 14px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}figure{margin:20px 0}figure svg{display:block;width:100%;height:auto;max-height:80vh}figure path:hover{fill:#8fc1f3}.files{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;list-style:none}.files a{display:block;padding:8px 14px;border:1px solid #1557a8;border-radius:6px;text-decoration:none}.files a.main{background:#1557a8;color:#fff}.wide{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,420px)}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #d5d9de;vertical-align:top}th{font-size:14px;color:#59636e}.maps{columns:3 220px;padding:0;list-style:none}.maps li{margin-bottom:6px;break-inside:avoid}@media(max-width:600px){h1{font-size:28px}}`;
@@ -93,6 +95,7 @@ for (const { key } of index) {
 </ul>
 <p class="text">In the SVG files every ${esc(world ? "country" : map.noun)} is a separate shape${us ? " with its postal code as the id" : ` with its code as the id (for example <code>${esc(map.regions[0].id)}</code>)`}, so you can recolor it in Illustrator, Inkscape, Figma or with CSS.${missing ? ` ${missing} ${missing === 1 ? "area is" : "areas are"} too small for a label on the map, but ${missing === 1 ? "is" : "are"} in the list below.` : ""}</p>
 <p class="text">Want each ${esc(world ? "country" : map.noun)} to open a page on your website? <a href="/clickable-map/?map=${key}">Make this map clickable</a>. It is free too.</p>
+<p class="text">Do you use Odoo? Our paid module <a href="/sales-region-map-demo/${DEMO.has(key) ? `#${key}` : ""}">Sales Region Map</a> colors this map from your orders and invoices. ${DEMO.has(key) ? "The demo works without an account." : "The demo shows other countries and works without an account."}</p>
 <h2>${esc(world ? "Countries and codes" : `${nouns[0].toUpperCase()}${nouns.slice(1)} and codes`)}</h2>
 <div class="wide"><table>
 <thead><tr><th scope="col">${std} code</th><th scope="col">Name</th>${withEn ? '<th scope="col">English name</th>' : ""}</tr></thead>
@@ -123,6 +126,7 @@ ${order.map((m) => `<li><a href="${m.url}">${esc(m.world ? "World" : m.country)}
 <li><a href="https://github.com/geoteamjulius/region-maps-svg">All maps on GitHub</a>: SVG, JSON and CSV for developers, also from a CDN. Free.</li>
 <li><a href="/3-digit-zip-code-map/">3-digit ZIP code map of the US</a>: zoom to a state and color it from a list of ZIP codes. Free.</li>
 <li><a href="/region-map/">Region Map Maker</a>: color a map from numbers in Google Sheets.</li>
+<li><a href="/sales-region-map-demo/">Sales Region Map</a>: a paid Odoo module that colors these maps from orders and invoices. Try the demo without an account.</li>
 <li><a href="/odoo-sales-by-state/">Sales by state in Odoo</a>.</li>
 </ul>`, "/maps/world-countries/world-countries-map-labeled.png"));
 const kept = read("sitemap.xml").split("\n").filter((l) => !l.includes("/maps/")), end = kept.findIndex((l) => l.includes("</urlset>"));
