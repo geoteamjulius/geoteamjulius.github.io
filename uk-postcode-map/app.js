@@ -7,8 +7,14 @@
     const url = (v) => (v === "UK" ? HOME + "uk.json" : v === "LONDON" || v === "INNER" ? "/london-postcode-map/london.json" : `${HOME}d/${v}.json`);
     const load = (v) => (files[v] ||= fetch(url(v)).then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then((j) => { const d = ZIP3.decode(j); return v === "INNER" ? UKMAP.inner(d) : d; }).catch((e) => { delete files[v]; throw e; }));
     const name = () => $("view").selectedOptions[0].text, width = () => Math.max(320, $("map").clientWidth);
-    const options = (px) => ({ labels: $("labels").checked, fill: data && data.fill, legend: data ? data.legend : [], view: m.view, px, credit: UKMAP.CREDIT, title: `Postcode map: ${name()}${data ? ", coloured by your list. The totals are in the table below." : ""}` });
-    function draw() { $("map").innerHTML = ZIP3.svg(m, options(width())) + '<div id="tip" hidden></div>'; }
+    const options = (px) => ({ labels: $("labels").checked, fill: data && data.fill, legend: data ? data.legend : [], view: m.view, px, min: 9, credit: UKMAP.CREDIT, title: `Postcode map: ${name()}${data ? ", coloured by your list. The totals are in the table below." : ""}` });
+    function draw() { $("map").innerHTML = ZIP3.svg(m, options(width())) + '<div id="tip" hidden></div>'; hint(); }
+    /* On a phone some labels have no room. Say so, and how to read them. */
+    function hint() {
+        const shown = new Set([...document.querySelectorAll("#map text")].map((t) => t.textContent)), n = $("labels").checked ? m.f.filter((r) => !shown.has(r.i)).length : 0; let p = $("hint");
+        if (!p) { p = cell("p", ""); p.id = "hint"; p.className = "text small"; $("map").after(p); }
+        p.hidden = !n; p.textContent = n ? `${n} ${n === 1 ? "code does" : "codes do"} not fit on this screen. ${view === "UK" ? "They are all in the table below." : "Tap or point at a district to see its code, or open the PDF."}` : "";
+    }
     const cell = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
     /* The totals are also in the table, largest first, for keyboards, touch screens and screen readers. */
     function table() {
@@ -72,13 +78,14 @@
         $("sample").addEventListener("click", () => { $("data").value = SAMPLE[view] || (view === "INNER" ? SAMPLE.LONDON : "Postcode\tSales\n" + m.f.map((r, n) => `${r.i}\t${900 + ((n * 37) % 23) * 210}`).join("\n")); read(); });
         $("svg").addEventListener("click", svgFile); $("png").addEventListener("click", pngFile);
         let w = width(); window.addEventListener("resize", () => { if (width() !== w) { w = width(); clearTimeout(timer); timer = setTimeout(draw, 200); } });
-        $("map").addEventListener("pointermove", (e) => {
+        const tell = (e) => {
             const id = e.target.getAttribute && e.target.getAttribute("data-z"), tip = $("tip"); if (!tip) { return; }
             if (!id) { tip.hidden = true; return; }
             const box = $("map").getBoundingClientRect(); tip.textContent = m.by[id].n + (data ? `: ${id in data.sums ? data.show(data.sums[id]) : "no data"}` : ""); tip.hidden = false;
             tip.style.left = Math.max(0, Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 4)) + "px"; tip.style.top = e.clientY - box.top + 14 + "px";
-        });
-        $("map").addEventListener("pointerleave", () => { if ($("tip")) { $("tip").hidden = true; } });
+        };
+        $("map").addEventListener("pointermove", tell); $("map").addEventListener("pointerdown", tell);
+        $("map").addEventListener("pointerleave", (e) => { if ($("tip") && e.pointerType !== "touch") { $("tip").hidden = true; } });
         // From the map of the country to the districts of one area.
         $("map").addEventListener("click", (e) => { const id = e.target.getAttribute && e.target.getAttribute("data-z"); if (view === "UK" && id && [...$("view").options].some((o) => o.value === id)) { $("view").value = id; $("view").dispatchEvent(new Event("change")); } });
     }).catch(() => { $("result").textContent = ""; });

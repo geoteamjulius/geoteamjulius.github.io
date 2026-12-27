@@ -79,6 +79,7 @@ ${FILES.map(([e, t], i) => `<li><a${i ? "" : ' class="main"'} href="${file}${e}"
 </ul>
 <p><a href="${file}.pdf"><img src="${file}.png" width="${pic[0]}" height="${pic[1]}" loading="lazy" style="display:block;width:100%;max-width:720px;height:auto;border:1px solid #d5d9de" alt="${a} postcode map with towns and neighbouring areas"></a></p>
 <p class="text">The PDF and the PNG show the towns and the neighbouring areas; the SVG has only the districts, ready to colour. Free for any use, also commercial. The data licence asks for one thing: keep the line with the sources (“Contains OS data ©…”) with the map or in your credits. In the SVG every district is a separate shape with an id such as <code>postcode-${top.i}</code>.</p>
+<p class="text">Need several areas on one map, split between your sales reps or franchises? <a href="/postcode-territory-map/#try">Paste your list and see it as a map</a>. The finished map for print costs £49.</p>
 <h2 id="count">${n} postcode district${one1 ? "" : "s"}: ${a} ${esc(town)}</h2>
 <p class="text">Up to three places per district, from OS Open Names: towns first, then the places with the largest area and the most postcodes. It is not a full list.</p>
 <div class="tall" tabindex="0" role="region" aria-label="List of postcodes"><table id="listing">
@@ -96,7 +97,6 @@ ${m.f.map((r) => `<tr><td>${r.i}</td><td>${esc(places(r))}</td><td></td><td>${nu
 <ul id="bad"></ul>
 <p class="text small">Full postcodes and district codes both work. Lines that are not UK postcodes are listed, never guessed. The list stays in your browser and is not sent anywhere.</p>
 </section>
-<p class="text">Need several areas on one map, split between your sales reps or franchises? <a href="/postcode-territory-map/#try">Paste your list and see it as a map</a>. The finished map for print costs £49.</p>
 <h2>${next.length ? `Areas next to ${a}` : "More postcode maps"}</h2>
 <p class="text">${next.length ? `${esc(town)} (${a}) borders ${and(next.map(link))}. ` : ""}${LONDON.has(a) ? '<a href="/london-postcode-map/">All London districts on one map</a>. ' : ""}<a href="/uk-postcode-map/">All 121 areas on the UK postcode map</a>.</p>
 <h2>About the data</h2>

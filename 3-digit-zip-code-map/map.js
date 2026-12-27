@@ -97,12 +97,26 @@ const ZIP3 = (() => {
         return { fill, show: out, legend: ids.length ? [...col.map((c, i) => [c, !b.length ? out(v[0]) : !i ? "Under " + out(b[0]) : i === b.length ? out(b[i - 1]) + " or more" : out(b[i - 1]) + " to " + out(b[i])]), [NONE, "No data"]] : [] };
     }
 
+    /* Labels of at least `min` pixels: a small one grows over the borders of its area, moves a little when it would touch another one, and is left out when there is no room. */
+    function place(list, min, k, cap, v) {
+        const done = [], out = {}, wide = (t) => [...t].reduce((n, c) => n + (/\d/.test(c) ? 0.56 : c === "W" || c === "M" ? 0.92 : c === "I" ? 0.3 : 0.7), 0.15), free = (b) => b[0] >= v[0] && b[2] <= v[0] + v[2] && b[1] >= v[1] && b[3] <= v[1] + v[3] && !done.some((d) => b[0] < d[2] && b[2] > d[0] && b[1] < d[3] && b[3] > d[1]);
+        const steps = [0, 1, 2, 3, 4].flatMap((y) => [0, 1, 2, 3, 4].flatMap((x) => [[x, y], [-x, y], [x, -y], [-x, -y]])).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+        for (const r of list.filter((r) => r.c).sort((a, b) => b.c[2] - a.c[2])) {
+            const own = Math.min(r.c[2], cap), sizes = own * k >= min ? [own] : [min / k, (min * 0.89) / k, (min * 0.78) / k].filter((f) => f > own).concat(own * k >= 6 ? own : []);
+            search: for (const f of sizes) {
+                const w = wide(r.i) * f, h = 0.98 * f;
+                for (const [i, j] of steps) { const x = r.c[0] + (i * w) / 9, y = r.c[1] + (j * h) / 9, b = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; if (free(b)) { done.push(b); out[r.i] = [x, y, f, f > own]; break search; } }
+            }
+        }
+        return out;
+    }
     /* view: [x, y, w, h] in map units; px: width on screen, which limits the text size. */
-    function svg(m, { labels = false, fill = null, legend = [], view = null, px = m.w, plain = "#d0d8e1", ids = false, prefix = "zip", credit = "", title = "" } = {}) {
+    function svg(m, { labels = false, fill = null, legend = [], view = null, px = m.w, plain = "#d0d8e1", ids = false, prefix = "zip", credit = "", title = "", min = 0 } = {}) {
         const v = view || [0, 0, m.w, m.h], k = px / v[2], u = 1 / k, cap = 13 * u, need = 44 + 6.8 * Math.max(0, ...legend.map((l) => l[1].length)), cols = Math.max(1, Math.min(legend.length, Math.floor((px - 10) / need))), step = Math.min(170, Math.max(need, (px - 20) / cols)) * u, foot = legend.length ? (12 + 22 * Math.ceil(legend.length / cols)) * u : 0, by = !credit ? [] : px < 760 ? credit.split(/(?<=, )(?=Royal|National)/) : [credit], line = by.length ? (4 + 10 * by.length) * u : 0;
         const inside = (r) => r.box[2] > v[0] && r.box[0] < v[0] + v[2] && r.box[3] > v[1] && r.box[1] < v[1] + v[3], list = m.f.filter(inside), of = (r) => (fill ? fill[r.i] || NONE : plain);
         const paths = list.map((r) => `<path ${ids ? `id="${prefix}-${r.i}"` : `data-z="${r.i}"`} d="${r.d}" fill="${of(r)}">${ids ? `<title>${esc(r.n)}</title>` : ""}</path>`).join("");
-        const text = labels ? list.filter((r) => r.c).map((r) => { const f = Math.min(r.c[2], cap); return `<text x="${r.c[0]}" y="${(r.c[1] + f * 0.36).toFixed(2)}" font-size="${+f.toFixed(2)}"${dark(of(r)) ? ' fill="#fff"' : ""}>${r.i}</text>`; }).join("") : "";
+        const at = labels && min ? place(list, min, k, cap, v) : null;
+        const text = labels ? list.filter((r) => (at ? at[r.i] : r.c)).map((r) => { const [x, y, f, big] = at ? at[r.i] : [r.c[0], r.c[1], Math.min(r.c[2], cap), false]; return `<text x="${at ? +x.toFixed(2) : x}" y="${(y + f * 0.36).toFixed(2)}" font-size="${+f.toFixed(2)}"${dark(of(r)) ? ' fill="#fff"' : ""}${big ? ` stroke="${of(r)}" stroke-width="${(2.5 * u).toFixed(2)}" stroke-linejoin="round" paint-order="stroke"` : ""}>${r.i}</text>`; }).join("") : "";
         const leg = legend.map(([c, t], i) => `<rect x="${v[0] + 10 * u + (i % cols) * step}" y="${v[1] + v[3] + (10 + 22 * Math.floor(i / cols)) * u}" width="${14 * u}" height="${14 * u}" fill="${c}" stroke="#bdbdbd" stroke-width="${u}"/><text x="${v[0] + 30 * u + (i % cols) * step}" y="${v[1] + v[3] + (21.5 + 22 * Math.floor(i / cols)) * u}" font-size="${12 * u}">${esc(t)}</text>`).join("");
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v[0]} ${v[1]} ${v[2]} ${+(v[3] + foot + line).toFixed(3)}" role="img" aria-label="${esc(title || "Map of US 3-digit ZIP code areas")}" font-family="Arial, Helvetica, sans-serif">${m.frames ? "" : `<g fill="${fill ? NONE : plain}"><path d="${m.st.map((r) => r.d).join("")}"/></g>`}<g stroke="#fff" stroke-width="${(0.5 * u).toFixed(3)}" stroke-linejoin="round">${paths}</g><path d="${m.st.map((r) => r.d).join("")}" fill="none" stroke="#4a5560" stroke-width="${u.toFixed(3)}" stroke-linejoin="round" pointer-events="none"/>${text ? `<g fill="#1d2126" text-anchor="middle" pointer-events="none">${text}</g>` : ""}${leg ? `<rect x="${v[0]}" y="${v[1] + v[3]}" width="${v[2]}" height="${foot * 1.5}" fill="#fff"/><g fill="#1d2126">${leg}</g>` : ""}${by.map((t, i) => `<text x="${v[0] + v[2] - 4 * u}" y="${v[1] + v[3] + foot + (9 + 10 * i) * u}" font-size="${8 * u}" fill="#59636e" text-anchor="end">${esc(t.trim())}</text>`).join("")}</svg>`;
     }
