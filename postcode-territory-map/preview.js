@@ -304,7 +304,7 @@ const TERRITORY = (() => {
     function draw(r, maps, room = [960, 1000]) { // room: the width and height on the screen, for names of a readable size
         const on = Object.entries(maps).filter(([a]) => [...r.owner.keys()].some((d) => area(d) === a)); if (!on.length) { return null; }
         const spots = [], grid = (m, x, y) => [(x - m.fit[1]) / m.fit[0], (m.fit[2] - y) / m.fit[0]];
-        for (const [, m] of on) { for (const f of m.f) { const a = grid(m, f.box[0], f.box[3]), b = grid(m, f.box[2], f.box[1]), c = f.c ? grid(m, f.c[0], f.c[1]) : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; spots.push({ d: f.i, box: [...a, ...b], c, t: r.owner.get(f.i) }); } }
+        for (const [, m] of on) { for (const f of m.f) { const a = grid(m, f.box[0], f.box[3]), b = grid(m, f.box[2], f.box[1]), c = f.c ? grid(m, f.c[0], f.c[1]) : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; spots.push({ d: f.i, box: [...a, ...b], c, t: r.owner.get(f.i), k: f.c ? [...c, f.c[2] / m.fit[0]] : null }); } }
         const mine = spots.filter((s) => s.t), side = (i, f) => mine.reduce((v, s) => f(v, s.box[i]), mine[0].box[i]), pad = Math.max(side(2, Math.max) - side(0, Math.min), side(3, Math.max) - side(1, Math.min)) * 0.03;
         const x0 = side(0, Math.min) - pad, y0 = side(1, Math.min) - pad, x1 = side(2, Math.max) + pad, y1 = side(3, Math.max) + pad, k = Math.min(960 / (x1 - x0), 1000 / (y1 - y0)), W = Math.round((x1 - x0) * k), H = Math.round((y1 - y0) * k);
         const fill = {}, near = {};
@@ -335,7 +335,8 @@ const TERRITORY = (() => {
         }
         o.push("</g>");
         o.push(`<g fill="#1d2126" opacity=".12" font-weight="bold" text-anchor="middle" font-size="${Math.round(W / 8)}" pointer-events="none">${[0.3, 0.75].map((q) => `<text transform="translate(${W / 2} ${Math.round(H * q)}) rotate(-20)">PREVIEW</text>`).join("")}</g>`);
-        return { svg: o.join("") + "</svg>", fill, left };
+        const marks = spots.filter((s) => s.k).map((s) => ({ d: s.d, x: (s.k[0] - x0) * k, y: (y1 - s.k[1]) * k, f: s.k[2] * k, mine: Boolean(s.t) })); // where the code of each district can stand, and how large
+        return { svg: o.join("") + "</svg>", fill, left, marks };
     }
     /* The list for an email or a file: only the columns that were read, so names of customers and phone numbers stay in the browser. Mail programs turn tabs into spaces, so the columns are parted by semicolons.
        Lines of one territory are joined when the joined list still gives the same map. */
@@ -381,6 +382,19 @@ if (typeof document !== "undefined") {
         }));
         $("brush").hidden = false;
     }
+    /* The codes of the districts, where they can be read at the size on the screen, and buttons to look closer. While the visitor clicks, the view stays. */
+    let view = null, still = false, whole = "";
+    function codes() {
+        const s = $("map").querySelector("svg"); if (!s || !last) { return; } const v = s.getAttribute("viewBox").split(" ").map(Number), px = Math.min($("map").clientWidth / v[2], (innerHeight * 0.85) / v[3]); s.querySelector("#codes")?.remove(); if (!(px > 0)) { return; }
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.id = "codes"; g.setAttribute("text-anchor", "middle"); g.setAttribute("fill", "#1d2126"); g.setAttribute("pointer-events", "none");
+        for (const q of last.marks) { const size = Math.min(12, q.f * px); if (size < 8 || q.x < v[0] || q.y < v[1] || q.x > v[0] + v[2] || q.y > v[1] + v[3]) { continue; } const e = document.createElementNS("http://www.w3.org/2000/svg", "text"); e.setAttribute("x", q.x.toFixed(2)); e.setAttribute("y", (q.y + (size / px) * 0.35).toFixed(2)); e.setAttribute("font-size", (size / px).toFixed(2)); e.textContent = q.d; g.append(e); }
+        s.insertBefore(g, s.querySelector("text")?.parentNode || null);
+    }
+    function move(z, dx, dy) {
+        const s = $("map").querySelector("svg"); if (!s || !last) { return; } const v = s.getAttribute("viewBox").split(" ").map(Number); let cx = v[0] + v[2] * (0.5 + dx), cy = v[1] + v[3] * (0.5 + dy);
+        if (z < 1 && !view) { const p = last.marks.filter((q) => q.mine), mid = (i) => p.map((q) => q[i]).sort((a, b) => a - b)[Math.floor(p.length / 2)]; if (p.length) { cx = mid("x"); cy = mid("y"); } } // the first step goes to where the districts are most crowded
+        view = [cx - (v[2] * z) / 2, cy - (v[3] * z) / 2, v[2] * z, v[3] * z]; s.setAttribute("viewBox", view.map((q) => q.toFixed(2)).join(" ")); codes();
+    }
     function give(ds) {
         const owner = new Map(now.r.owner), names = [...now.r.names, ...fresh], one = ds.length === 1 && hand !== null && owner.get(ds[0]) === hand; // a second click takes the district away again
         for (const d of ds) { if (hand === null || one) { owner.delete(d); } else { owner.set(d, hand); } }
@@ -388,7 +402,7 @@ if (typeof document !== "undefined") {
         if (!text) { $("say").textContent = "The map needs at least one district with a territory."; return; }
         if (got.why) { $("say").textContent = `The name “${hand}” cannot be used: it looks like a postcode or a heading.`; return; }
         if (hand !== null && !got.names.includes(hand) && !fresh.includes(hand)) { fresh.push(hand); } // a territory that lost its last district stays on the buttons
-        $("say").textContent = ""; $("example").textContent = ""; $("data").value = text; run();
+        $("say").textContent = ""; $("example").textContent = ""; $("data").value = text; still = ds.length < 1 || ds.every((d) => now.r.owner.has(d)); run();
     }
     async function start(a) {
         const old = $("data").value.trim(); if (!a) { return; }
@@ -421,10 +435,11 @@ if (typeof document !== "undefined") {
         $("legend").replaceChildren(...r.names.map((t) => { const li = item(`${t} (${own["=" + t].length}) `, pic ? pic.fill["=" + t] : "#e6e9ed"), s = document.createElement("span"); s.textContent = T.ranges(own["=" + t], by); li.append(s); return li; }));
         $("read").textContent = `${r.how}.`;
         $("notes").replaceChildren(...r.notes.slice(0, 100).map((b) => item(b)), ...(r.notes.length > 100 ? [item(`and ${r.notes.length - 100} more`)] : []));
-        now = { r, by }; last = pic; brush(pic);
+        now = { r, by }; last = pic; brush(pic); const at = pic ? pic.svg.slice(0, 120).match(/viewBox="[^"]+"/)[0] + pic.marks[0]?.x : ""; if (!still || at !== whole) { view = null; } still = false; whole = at; // a different extent moves everything if (view && $("map").querySelector("svg")) { $("map").querySelector("svg").setAttribute("viewBox", view.map((q) => q.toFixed(2)).join(" ")); } codes();
         list = r.letter; seen = text; const full = link("My list:\n" + list + "\n"), fits = Boolean(list) && full.length < 1900; // long mailto links are cut by some mail programs
         order(fits ? "in" : "attach", fits ? full : link(ATTACH)); tell({ r, by, text });
     }
+    for (const b of $("move").querySelectorAll("button")) { b.addEventListener("click", () => move(...b.dataset.go.split(" ").map(Number))); }
     $("area").addEventListener("change", () => start($("area").value));
     $("more").addEventListener("submit", (e) => {
         e.preventDefault(); const t = $("name").value.replace(/\s+/g, " ").trim(), low = t.toLowerCase(); if (!t || !now) { return; }
