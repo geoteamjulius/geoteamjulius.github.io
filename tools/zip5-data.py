@@ -45,7 +45,7 @@ for f in sorted(W.glob("??.json")):
     for g in next(iter(t["objects"].values()))["geometries"]:
         if not g.get("arcs"): continue
         polys = [g["arcs"]] if g["type"] == "Polygon" else g["arcs"]; z = g["properties"]["z"]; big = max((shapely.make_valid(Polygon(ring(q[0]), [ring(h) for h in q[1:]])) for q in polys), key=lambda s: s.area); big = max(shapely.get_parts(big), key=lambda s: s.area)
-        c = shapely.maximum_inscribed_circle(big, tolerance=100); a = c.coords[0]; fs.append(dict(i=z, n=place(z), k=1, c=[round((a[0] - x0) * k, 2), round((y1 - a[1]) * k, 2), round(c.length / math.hypot(len(z) * 0.3, 0.5) * k, 2)], p=polys, y=county[z].most_common(1)[0][0]))
+        c = shapely.maximum_inscribed_circle(big, tolerance=100); a = c.coords[0]; fs.append(dict(i=z, n=place(z), k=1, c=[round((a[0] - x0) * k, 2), round((y1 - a[1]) * k, 2), max(0.01, round(c.length / math.hypot(len(z) * 0.3, 0.5) * k, 2))], p=polys, y=county[z].most_common(1)[0][0]))
     fs.sort(key=lambda r: r["i"]); flat = [[round(v) for d in a for v in d] for a in t["arcs"]]
     # metrai = (x - ox) / kk; perkeltoms valstijoms kk ir ox apima mastelį ir poslinkį
     kk = k / m; ox = (0 - x0) * k if m == 1 and not mx else None

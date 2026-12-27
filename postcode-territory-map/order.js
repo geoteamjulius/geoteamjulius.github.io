@@ -15,7 +15,7 @@
     if (id !== null) {
         if (/^cs_(live|test)_[A-Za-z0-9]{10,}$/.test(id)) { paid = { at: Date.now(), id }; put(PAID, paid); back = true; }
         url.searchParams.delete("paid"); history.replaceState(null, "", url.pathname + url.search + "#final");
-        const was = get(KEEP); if (was && !$("data").value.trim()) { $("data").value = was.text; $("final-title").value = was.title; $("final-size").value = was.size; $("final-towns").checked = was.towns !== false; $("data").dispatchEvent(new Event("input")); }
+        const was = get(KEEP); if (was && !$("data").value.trim()) { $("data").value = was.text; $("final-title").value = was.title; $("final-size").value = was.size; $("final-towns").checked = was.towns !== false; S.back?.(was); $("data").dispatchEvent(new Event("input")); }
         else if (paid && !$("data").value.trim()) { $("lost").hidden = false; $("try").scrollIntoView(); } // another browser, or storage is off
     }
     look();
@@ -55,7 +55,7 @@
 
     $("pay").addEventListener("click", (e) => {
         if (!plan || !now || $("data").value !== now.text) { e.preventDefault(); say("Please wait until the map is drawn."); return; }
-        put(KEEP, { at: Date.now(), text: $("data").value, title: $("final-title").value, size: $("final-size").value, towns: $("final-towns").checked });
+        put(KEEP, { at: Date.now(), text: $("data").value, title: $("final-title").value, size: $("final-size").value, towns: $("final-towns").checked, ...S.keepMore?.() });
     });
     const save = (blob, ext) => { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = (plan.title.normalize("NFKD").replace(/[^\w -]+/g, "").trim().replace(/\s+/g, "-").slice(0, 60) || "territory-map") + "." + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); };
     const jobs = {

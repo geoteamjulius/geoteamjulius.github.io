@@ -7,7 +7,7 @@ const s = T.scene(F, m, places, r.owner, by), P = F.plan(r, s.ground, { title: "
 fs.writeFileSync(file + ".svg", F.svg(P)); fs.writeFileSync(file + ".pdf", Buffer.from(await (await F.pdf(P)).arrayBuffer()));
 const uk = fs.readFileSync(path.join(root, "postcode-territory-map/index.html"), "utf8"), STYLE = /<style>([\s\S]+?)<\/style>/.exec(uk)[1], TOP = /<header[\s\S]+?<\/header>/.exec(uk)[0], esc = T.esc, kb = Math.round(fs.statSync(file + ".pdf").size / 1024);
 const ver = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(root, f), "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8), SCRIPTS = ["3-digit-zip-code-map/map.js", "zip-code-territory-map/zip.js", "postcode-territory-map/finish.js", "postcode-territory-map/order.js"].map((f) => `<script src="/${f}?v=${ver(f)}"></script>`).join("\n");
-const title = "ZIP code territory map maker: 3-digit ZIP areas, $19", desc = "Make a sales territory map from 3-digit ZIP codes. Click areas or paste a list of ZIP codes and reps, see the map for free, and download PDF, SVG and PNG for $19 once.";
+const title = "ZIP code territory map maker: 5-digit or 3-digit, $19", desc = "Make a sales territory map from ZIP codes, 5-digit or 3-digit. Click the map or paste a list of ZIP codes and reps, see the map for free, and download PDF, SVG and PNG for $19 once.";
 const ld = { "@context": "https://schema.org", "@type": "WebApplication", name: "ZIP code territory map maker", description: desc, url: SITE + url, applicationCategory: "BusinessApplication", operatingSystem: "Any", provider: { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` }, offers: { "@type": "Offer", price: "19", priceCurrency: "USD" } };
 const seller = /Geoteam, MB, company code[^<]*?Lithuania/.exec(uk)[0];
 fs.writeFileSync(path.join(dir, "index.html"), `<!DOCTYPE html>
@@ -22,18 +22,19 @@ fs.writeFileSync(path.join(dir, "index.html"), `<!DOCTYPE html>
 <meta property="og:title" content="${title}">
 <meta property="og:image" content="${SITE}${url}zip-code-territory-map-sample.png">
 <link rel="icon" href="/img/logo-96.png">
-<style>${STYLE}#map[hidden]{display:none}#map svg{max-height:75vh}#state{font:inherit;padding:6px 8px;border:1px solid #8b949e;border-radius:6px;background:#fff;max-width:100%}
+<style>${STYLE}#map[hidden]{display:none}#map svg{max-height:75vh}#state,#level{font:inherit;padding:6px 8px;border:1px solid #8b949e;border-radius:6px;background:#fff;max-width:100%}
 </style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
 ${TOP}
 <h1>ZIP code territory map maker</h1>
-<p class="text">Divide the US between your sales reps, dealers or service teams by 3-digit ZIP code. Click areas on the map or paste a list, and get one map ready to print. Look at it for free. The finished files cost $19 once, and you download them as soon as you have paid.</p>
+<p class="text">Divide a city, a state or the whole US between your sales reps, dealers or service teams, by 5-digit or 3-digit ZIP code. Click the map or paste a list, and get one map ready to print. Look at it for free. The finished files cost $19 once, and you download them as soon as you have paid.</p>
 <ul class="files"><li><a class="main" href="#try">Make your map now</a></li><li><a href="zip-code-territory-map-sample.pdf">See the sample PDF (${kb} KB)</a></li></ul>
 <figure><img src="zip-code-territory-map-sample.png" width="1800" height="${Math.round((1800 * P.H) / P.W)}" alt="Sample map: 3-digit ZIP areas of Texas, Oklahoma, Arkansas and Louisiana in seven colored sales territories, with city names and a legend"></figure>
 <p class="text small">A sample with invented territories.</p>
 <h2 id="try">Make your map</h2>
+<p class="text"><label>Detail: <select id="level"><option value="3">3-digit ZIP areas, for many states</option><option value="5">5-digit ZIP codes, for a city or a few states</option></select></label></p>
 <p class="text"><label>Start with a state: <select id="state"><option value="">Choose a state</option><option value="ALL">The whole US</option>${m.st.slice().sort((a, b) => a.n.localeCompare(b.n)).map((q) => `<option value="${q.i}">${esc(q.n)}</option>`).join("")}</select></label></p>
 <p class="text"><label for="data">Or paste two columns from your spreadsheet, ZIP code and territory. The list stays in your browser.</label></p>
 <textarea id="data" rows="6" spellcheck="false" autocomplete="off" placeholder="TX, South team&#10;300-319, Georgia team&#10;90210, Anna"></textarea>
@@ -62,7 +63,7 @@ ${TOP}
 <ul class="text">
 <li>A PDF from Letter to 36 x 48 inches. The lines stay sharp when printed large.</li>
 <li>The same map as SVG, where every ZIP area is a separate shape you can edit, and as PNG for slides.</li>
-<li>A page in the PDF with the ZIP areas of each territory and how many 5-digit ZIP codes they hold.</li>
+<li>A page in the PDF with the ZIP codes of each territory.</li>
 <li>A check of your list: ZIP codes given to two territories, codes that are not on the map, and areas left without a territory.</li>
 <li>12 months of changes in the same browser.</li>
 </ul>
@@ -70,7 +71,8 @@ ${TOP}
 <p class="text">3-digit codes (303), ranges (300-319), 5-digit ZIP codes (30301) and states (GA or Georgia) all work, also several in one cell if you put them in quotes. A more exact entry wins: if Texas goes to one rep and 770 to another, 770 goes to the second one. A third column can hold your color, such as #1557a8.</p>
 <h2>What the map does not show</h2>
 <ul class="text">
-<li>The smallest unit is the first three digits of the ZIP code. If one such area has ZIP codes of two reps, it goes to the one with more of them, and we tell you so.</li>
+<li>With 3 digits, an area with ZIP codes of two reps goes to the one with more of them, and we tell you so. Choose 5 digits to split it.</li>
+<li>With 5 digits, one map can hold up to 16 states. ZIP codes for PO boxes or a single company have no area, so they are left out, and we list them.</li>
 <li>There are no roads. City names are there where they fit, and you can turn them off.</li>
 <li>White places inside a state have no ZIP code area in the Census data, for example deserts, parks and lakes.</li>
 <li>Alaska and Hawaii are moved next to the other states and not drawn to the same scale. Puerto Rico and other territories are not on the map.</li>
