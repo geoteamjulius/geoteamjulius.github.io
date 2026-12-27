@@ -4,7 +4,7 @@ const root = path.resolve(import.meta.dirname, ".."), dir = path.join(root, "pos
 const main = fs.readFileSync(path.join(root, "uk-postcode-map/index.html"), "utf8"), STYLE = /<style>([\s\S]+?)<\/style>/.exec(main)[1].split("\n#map{")[0], TOP = /<header[\s\S]+?<\/header>/.exec(main)[0], kb = (f) => Math.round(fs.statSync(path.join(dir, f)).size / 1024);
 const mail = `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent("Title of the map:\r\nPaper size (A4 to A0):\r\n\r\nMy list is attached (postcode, territory).\r\n")}`;
 const AREAS = fs.readdirSync(path.join(root, "uk-postcode-map/d")).map((f) => f.slice(0, -5)).sort().join(" ") + " BT";
-const title = "UK postcode territory map from your own list, £19", desc = "Paste a list of postcodes and territories and see your sales, franchise or delivery areas on one map. The finished map as PDF, SVG and PNG costs £19, and you download it at once.", PAY = "https://buy.stripe.com/6oUfZhgfmaL53UkbUR6wE04";
+const title = "UK postcode mapping: your territories from a list, £19", desc = "Paste a list of postcodes and territories and see your sales, franchise or delivery areas on one map. The finished map as PDF, SVG and PNG costs £19, and you download it at once.", PAY = "https://buy.stripe.com/6oUfZhgfmaL53UkbUR6wE04";
 const ld = { "@context": "https://schema.org", "@type": "WebApplication", name: "UK postcode territory map", description: desc, url: SITE + url, applicationCategory: "BusinessApplication", operatingSystem: "Any", provider: { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` }, offers: { "@type": "Offer", price: "19", priceCurrency: "GBP" } };
 fs.writeFileSync(path.join(dir, "index.html"), `<!DOCTYPE html>
 <html lang="en-GB">
@@ -28,7 +28,7 @@ textarea,button{font:inherit;color:inherit;border:1px solid #8b949e;border-radiu
 </head>
 <body>
 ${TOP}
-<h1>Your UK territories on one postcode map</h1>
+<h1>UK postcode mapping: your territories on one map</h1>
 <p class="text">Paste a list of postcodes and territories: sales reps, franchises, delivery zones or service areas. This page draws them as one map, ready to print or put in a document. Look at it for free. The finished files cost £19 once, and you download them as soon as you have paid.</p>
 <ul class="files"><li><a class="main" href="#try">See your own map now</a></li><li><a href="yorkshire-territory-map.pdf">See the sample PDF (${kb("yorkshire-territory-map.pdf")} KB)</a></li></ul>
 <figure><img src="yorkshire-territory-map.png" width="1800" height="1273" alt="Sample map: Yorkshire postcode districts in seven coloured territories, each with its name, and a legend"></figure>
@@ -36,6 +36,7 @@ ${TOP}
 <h2 id="try" data-areas="${AREAS}">See your own map now</h2>
 <p class="text"><label for="data">Paste two columns from your spreadsheet, postcode and territory, or type them with a comma between. The list stays in your browser.</label></p>
 <textarea id="data" rows="7" spellcheck="false" autocomplete="off" placeholder="LS, North team&#10;BD1-BD12, North team&#10;S1, South team"></textarea>
+<p class="text small" id="example" role="status"></p>
 <p><button type="button" id="sample">Try it with the sample list</button></p>
 <p class="text" id="lost" role="status" hidden>Thank you for your payment. Your list is not in this browser, so please paste it again. The files will be ready for you right away.</p>
 <p class="text" id="result" role="status"></p>

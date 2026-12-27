@@ -14,7 +14,7 @@ for (const [a, rows] of Object.entries(by)) {
     for (const e of [".svg", ".png", ".pdf"]) ok(`${a}${e}`, fs.existsSync(path.join(dir, f + e)) && fs.statSync(path.join(dir, f + e)).size > 3000);
     const png = fs.readFileSync(path.join(dir, f + ".png")), size = [png.readUInt32BE(16), png.readUInt32BE(20)]; ok(`${a} picture size`, h.includes(`width="${size[0]}" height="${size[1]}"`) && size[0] === 1920 && size[0] / size[1] > 1.1, size.join());
     const s = fs.readFileSync(path.join(dir, f + ".svg"), "utf8"); ok(`${a} shapes`, rows.every((r) => s.includes(`id="postcode-${r[0]}"`)) && s.includes("Contains OS data"));
-    links[a] = [...h.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1]); for (const l of new Set(links[a])) if (!/^\/(region-map|old-record-reader)\//.test(l)) ok(`${a} link`, fs.existsSync(path.join(root, l, l.endsWith("/") ? "index.html" : "")), l);
+    links[a] = [...h.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]); ok(`${a} example split`, h.includes(`href="/postcode-territory-map/?area=${a}#try"`)); for (const l of new Set(links[a])) if (!/^\/(region-map|old-record-reader)\//.test(l)) ok(`${a} link`, fs.existsSync(path.join(root, l, l.endsWith("/") ? "index.html" : "")), l);
 }
 ok("areas", Object.keys(by).length === 120); for (const a in links) for (const l of links[a]) { const b = /^\/uk-postcode-map\/([a-z]+)\/$/.exec(l); if (b) ok("neighbours both ways", links[b[1].toUpperCase()].includes(`/uk-postcode-map/${a.toLowerCase()}/`), a + b[1]); }
 
