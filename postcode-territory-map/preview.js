@@ -365,12 +365,14 @@ if (typeof document !== "undefined") {
     const item = (text, colour) => { const li = document.createElement("li"); if (colour) { const i = document.createElement("i"); i.style.background = colour; li.append(i); } li.append(text); return li; };
     /* RFC 6068: line breaks in a mail link are %0D%0A. */
     const link = (s) => `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent(("Title of the map:\nPaper size (A4 to A0):\n\n" + s).replace(/\n/g, "\r\n"))}`, ATTACH = "My list is attached (postcode, territory).\n";
-    let timer, want = 0, list = ""; // list: the columns that were read, for the email, the clipboard and the file
+    let timer, want = 0, list = "", seen = ""; // list: the columns that were read, for the form, the email, the clipboard and the file; seen: the text they were read from
     const clear = () => { $("map").replaceChildren(); $("legend").replaceChildren(); $("notes").replaceChildren(); $("read").textContent = ""; $("copied").textContent = ""; $("order").hidden = true; list = ""; };
     /* mode: "in" – the list is in the email, "attach" – it is too long for a link, "ask" – we could not read it. */
     function order(mode, href) {
+        const form = Boolean(list) && list.length <= 50000; $("ask").hidden = !form; $("mail").hidden = form; $("sent").textContent = ""; // longer lists are attached to an email
         $("send").href = href; $("send").textContent = mode === "in" ? "Email this list to us" : mode === "attach" ? "Write to us and attach your list" : "Email us the list as it is"; $("quick").hidden = mode === "ask"; $("tools").hidden = !list;
         $("how").textContent = mode === "in" ? "Your list is already in the email, with only the columns used here." : mode === "attach" ? "Your list is too long for an email link. Copy it and paste it into the email, or save it and attach the file. It has only the columns used here." : "We can read most layouts. Please attach the file, without names or phone numbers of your customers.";
+        if (form) { $("how").textContent = "You can also send the list from your own mail program: copy or save it here."; }
         $("order").hidden = false;
     }
     async function run() {
@@ -388,10 +390,22 @@ if (typeof document !== "undefined") {
         $("legend").replaceChildren(...r.names.map((t) => { const li = item(`${t} (${own["=" + t].length}) `, pic ? pic.fill["=" + t] : "#e6e9ed"), s = document.createElement("span"); s.textContent = T.ranges(own["=" + t], by); li.append(s); return li; }));
         $("read").textContent = `${r.how}.`;
         $("notes").replaceChildren(...r.notes.slice(0, 100).map((b) => item(b)), ...(r.notes.length > 100 ? [item(`and ${r.notes.length - 100} more`)] : []));
-        list = r.letter; const full = link("My list:\n" + list + "\n"), fits = Boolean(list) && full.length < 1900; // long mailto links are cut by some mail programs
+        list = r.letter; seen = text; const full = link("My list:\n" + list + "\n"), fits = Boolean(list) && full.length < 1900; // long mailto links are cut by some mail programs
         order(fits ? "in" : "attach", fits ? full : link(ATTACH));
     }
     $("data").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 300); });
+    $("ask").addEventListener("submit", async (e) => {
+        e.preventDefault(); const f = e.target, set = f.querySelector("fieldset"), say = (s) => { $("sent").textContent = s; }, email = f.email.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please enter a valid email address."); f.email.focus(); return; }
+        if (!list || $("data").value !== seen) { say("The list has just changed. Please look at the new map and send it again."); return; }
+        const d = new FormData(f); d.append("access_key", f.dataset.key); d.append("subject", "Territory map request"); d.append("from_name", "Territory map form"); d.append("rows", list.split("\n").length); d.append("list", list);
+        set.disabled = true; say("Sending…");
+        try {
+            const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: d }); if (!r.ok || !(await r.json()).success) { throw new Error(r.status); }
+            f.reset(); say(`Thank you, we have your list. The preview will come to ${email} within two working days. Please check your spam folder too.`);
+        } catch (err) { say("Something went wrong and your list was not sent. Please try again, or save the list and email it to support@geoteam.app."); }
+        set.disabled = false;
+    });
     $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(list); $("copied").textContent = "Copied."; } catch (e) { $("copied").textContent = "Your browser did not allow copying. Please save the list instead."; } });
     $("save").addEventListener("click", () => { const u = URL.createObjectURL(new Blob(["\ufeff" + T.csv(list)], { type: "text/csv" })), a = document.createElement("a"); a.href = u; a.download = "territory-list.csv"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); });
     $("sample").addEventListener("click", async () => { try { const r = await fetch("yorkshire-territory-list.csv"); if (!r.ok) { throw new Error(r.status); } $("data").value = (await r.text()).replace(/^\ufeff/, ""); run(); } catch (e) { $("result").textContent = "The sample could not be loaded."; } });
