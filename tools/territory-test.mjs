@@ -19,7 +19,7 @@ try {
     await send("Page.navigate", { url: base }); for (let i = 0; i < 40; i++) { await sleep(250); if (await run("return typeof TERRITORY === 'object' && document.readyState === 'complete'") === true) break; }
     await run(`window.posts = []; window.reply = 200; const real = window.fetch; window.fetch = async (u, o) => { if (!String(u).includes('web3forms')) return real(u, o); posts.push(Object.fromEntries(o.body)); return new Response(JSON.stringify({ success: reply === 200 }), { status: reply }); };
       window.$ = (i) => document.getElementById(i); window.nap = (t) => new Promise((r) => setTimeout(r, t));
-      window.put = async (t) => { $('data').value = t; $('data').dispatchEvent(new Event('input')); await nap(400); for (let i = 0; i < 60 && /Loading/.test($('result').textContent); i++) await nap(100); };
+      window.put = async (t) => { $('us').open = true; $('data').value = t; $('data').dispatchEvent(new Event('input')); await nap(400); for (let i = 0; i < 60 && /Loading/.test($('result').textContent); i++) await nap(100); };
       window.press = async () => { $('ask').querySelector('button').click(); await nap(150); return $('sent').textContent; };
       window.see = () => ['order', 'ask', 'mail', 'tools'].map((i) => $(i).getClientRects().length > 0);`);
     ok("empty page", await run("return see()"), [false, false, false, false]);
@@ -33,6 +33,32 @@ try {
     ok("sent", await run("posts.length = 0; $('ask').elements.title.value = 'My map'; const t = await press(); const p = posts[0]; return [t.slice(0, 29), posts.length, p.subject, p.email, p.title, p.size, p.list, p.rows]"), ["Thank you, we have your list.", 1, "Territory map request", "a@b.co", "My map", "A3", "Postcode;Territory\nLS1, LS2;Anna\nBD1;Tom", "3"]);
     ok("unreadable list", await run("await put('hello\\nworld'); return see()"), [true, false, true, false]);
     ok("too long for the form", await run("await put(Array.from({ length: 1200 }, (_, i) => 'LS' + (i % 29 + 1) + ' ' + (i % 9 + 1) + 'AB,' + 'x'.repeat(60) + i).join('\\n')); return see()"), [true, false, true, true]);
+    /* The finished map and the files. Payment is not tested here: the page only sees the address that Stripe sends the buyer back to. */
+    await run(`window.blobs = {}; const mk = URL.createObjectURL.bind(URL); URL.createObjectURL = (b) => { const u = mk(b); blobs[u] = b; return u; };
+      window.saved = []; const real = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download) { saved.push([this.download, blobs[this.href]]); } else { real.call(this); } };
+      window.ready = async () => { for (let i = 0; i < 150; i++) { await nap(100); if (/^A\\d, /.test($('final-status').textContent)) return true; } return $('final-status').textContent; };
+      window.shown = (i) => $(i).getClientRects().length > 0;`);
+    ok("finished map drawn", await run("await put('LS1-LS20,Anna\\nBD,Tom'); $('us').open = false; return [await ready(), $('final-map').naturalWidth > 1000, shown('buy'), shown('get'), shown('thanks')]"), [true, true, true, false, false]);
+    ok("no sideways scroll with the finished map", await run("return document.documentElement.scrollWidth <= innerWidth"), true);
+    await run("$('final').scrollIntoView()"); await shot("territory-final.png");
+    ok("nothing is saved before payment", await run("$('get').querySelector('button').click(); await nap(300); return saved.length"), 0);
+    ok("pay opens Stripe and keeps the list", await run("$('final-title').value = 'My \\u0141\\u00f3d\\u017a map'; let go = null; $('pay').addEventListener('click', (e) => { go = [e.defaultPrevented, $('pay').href.startsWith('https://buy.stripe.com/')]; e.preventDefault(); }, { once: true }); $('pay').click(); return [go, JSON.parse(localStorage.getItem('territory-order')).text]"), [[false, true], "LS1-LS20,Anna\nBD,Tom"]);
+    ok("pay waits for a changed list", await run("$('data').value += '\\nHX,Zoe'; let go = null; $('pay').addEventListener('click', (e) => { go = e.defaultPrevented; e.preventDefault(); }, { once: true }); $('pay').click(); return go"), true);
+    const open = async (q) => { await send("Page.navigate", { url: "about:blank" }); await sleep(200); await send("Page.navigate", { url: base + q }); for (let i = 0; i < 40; i++) { await sleep(250); if (await run("return typeof FINISH === 'object' && document.readyState === 'complete'") === true) break; }
+      await run(`window.$ = (i) => document.getElementById(i); window.nap = (t) => new Promise((r) => setTimeout(r, t)); window.blobs = {}; const mk = URL.createObjectURL.bind(URL); URL.createObjectURL = (b) => { const u = mk(b); blobs[u] = b; return u; };
+      window.saved = []; HTMLAnchorElement.prototype.click = function () { saved.push([this.download, blobs[this.href]]); }; window.shown = (i) => $(i).getClientRects().length > 0;
+      window.ready = async () => { for (let i = 0; i < 150; i++) { await nap(100); if (/^A\\d, /.test($('final-status').textContent) && !$('get').querySelector('button').disabled) return true; } return $('final-status').textContent; };
+      window.file = async (n) => { saved.length = 0; $('get').querySelector('[data-file=' + n + ']').click(); for (let i = 0; i < 200 && !saved.length; i++) await nap(100); const [name, b] = saved[0], u = new Uint8Array(await b.arrayBuffer()); return { name, size: u.length, head: new TextDecoder('latin1').decode(u.slice(0, 8)), text: new TextDecoder('latin1').decode(u) }; };`); };
+    await open("?paid=hello"); ok("a wrong address opens nothing", await run("return [JSON.parse(localStorage.getItem('territory-paid')), location.search, $('data').value.length > 0, await ready() && shown('buy')]"), [null, "", true, true]);
+    await open("?paid=cs_test_a1B2c3D4e5F6g7H8"); ok("back from the payment", await run("return [$('data').value, $('final-title').value, await ready(), shown('buy'), shown('get'), shown('thanks'), location.search]"), ["LS1-LS20,Anna\nBD,Tom", "My \u0141\u00f3d\u017a map", true, false, true, true, ""]);
+    await run("$('final').scrollIntoView()"); await shot("territory-paid.png");
+    ok("PDF with other letters", await run("const f = await file('pdf'); window.keep = f; return [f.head, /DCTDecode/.test(f.text), (f.text.match(/Type\\/Page\\//g) || []).length]"), ["%PDF-1.5", true, 2]);
+    ok("PDF with lines", await run("$('final-title').value = 'North & South'; $('final-title').dispatchEvent(new Event('input')); await nap(700); await ready(); const f = await file('pdf'); return [f.name, f.head, /DCTDecode/.test(f.text), f.size > 20000]"), ["North-South.pdf", "%PDF-1.5", false, true]);
+    ok("SVG without the mark", await run("const f = await file('svg'); const d = new DOMParser().parseFromString(f.text, 'image/svg+xml'); return [/PREVIEW/.test(f.text), d.querySelector('parsererror') === null, d.querySelectorAll('#districts path[id^=postcode-LS]').length, d.querySelectorAll('#territory-names text').length]"), [false, true, 29, 2]);
+    ok("PNG", await run("const f = await file('png'); return [f.head.slice(1, 4), f.size > 100000]"), ["PNG", true]);
+    await run("localStorage.clear()"); await open("?paid=cs_test_a1B2c3D4e5F6g7H8"); ok("paid in another browser", await run("const a = shown('lost'); $('data').value = 'LS,Anna'; $('data').dispatchEvent(new Event('input')); await nap(400); return [a, await ready(), shown('lost'), shown('get')]"), [true, true, false, true]);
+    await run("localStorage.setItem('territory-paid', JSON.stringify({ at: Date.now() - 31 * 864e5, id: 'x' }))"); await open(""); ok("31 days later", await run("return [localStorage.getItem('territory-paid'), $('buy').hidden]"), [null, false]);
+    await run("window.put = async (t) => { $('data').value = t; $('data').dispatchEvent(new Event('input')); await nap(3000); }");
     await size(1280, 900); await run("await put('LS1,Anna\\nBD1,Tom'); $('map').scrollIntoView()"); await shot("territory-wide.png"); await run("scrollTo(0,0)"); await shot("territory-top.png");
     ok("console errors", errs, []); console.log(`${n} checks, ${bad} failed`); if (bad) process.exitCode = 1;
 } finally { ws?.close(); ch.kill(); srv.close(); await sleep(800); try { fs.rmSync(prof, { recursive: true, force: true }); } catch { /* Chrome still closing */ } }

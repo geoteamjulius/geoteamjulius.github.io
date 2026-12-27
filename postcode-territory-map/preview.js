@@ -362,15 +362,16 @@ if (typeof module !== "undefined") { module.exports = TERRITORY; }
 if (typeof document !== "undefined") {
     const $ = (id) => document.getElementById(id), AREAS = $("try").dataset.areas.split(" "), files = {}, T = TERRITORY;
     const load = (a) => (files[a] ||= fetch(`/uk-postcode-map/d/${a}.json`).then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(ZIP3.decode).catch((e) => { delete files[a]; throw e; }));
+    window.TERRITORY_FILE = load; const tell = (detail) => document.dispatchEvent(new CustomEvent("territories", { detail })); // order.js draws the finished map
     const item = (text, colour) => { const li = document.createElement("li"); if (colour) { const i = document.createElement("i"); i.style.background = colour; li.append(i); } li.append(text); return li; };
     /* RFC 6068: line breaks in a mail link are %0D%0A. */
     const link = (s) => `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent(("Title of the map:\nPaper size (A4 to A0):\n\n" + s).replace(/\n/g, "\r\n"))}`, ATTACH = "My list is attached (postcode, territory).\n";
     let timer, want = 0, list = "", seen = ""; // list: the columns that were read, for the form, the email, the clipboard and the file; seen: the text they were read from
-    const clear = () => { $("map").replaceChildren(); $("legend").replaceChildren(); $("notes").replaceChildren(); $("read").textContent = ""; $("copied").textContent = ""; $("order").hidden = true; list = ""; };
+    const clear = () => { $("map").replaceChildren(); $("legend").replaceChildren(); $("notes").replaceChildren(); $("read").textContent = ""; $("copied").textContent = ""; $("order").hidden = true; list = ""; tell(null); };
     /* mode: "in" – the list is in the email, "attach" – it is too long for a link, "ask" – we could not read it. */
     function order(mode, href) {
         const form = Boolean(list) && list.length <= 50000; $("ask").hidden = !form; $("mail").hidden = form; $("sent").textContent = ""; // longer lists are attached to an email
-        $("send").href = href; $("send").textContent = mode === "in" ? "Email this list to us" : mode === "attach" ? "Write to us and attach your list" : "Email us the list as it is"; $("quick").hidden = mode === "ask"; $("tools").hidden = !list;
+        $("send").href = href; $("send").textContent = mode === "in" ? "Email this list to us" : mode === "attach" ? "Write to us and attach your list" : "Email us the list as it is"; $("us").open = !list; $("tools").hidden = !list;
         $("how").textContent = mode === "in" ? "Your list is already in the email, with only the columns used here." : mode === "attach" ? "Your list is too long for an email link. Copy it and paste it into the email, or save it and attach the file. It has only the columns used here." : "We can read most layouts. Please attach the file, without names or phone numbers of your customers.";
         if (form) { $("how").textContent = "You can also send the list from your own mail program: copy or save it here."; }
         $("order").hidden = false;
@@ -391,7 +392,7 @@ if (typeof document !== "undefined") {
         $("read").textContent = `${r.how}.`;
         $("notes").replaceChildren(...r.notes.slice(0, 100).map((b) => item(b)), ...(r.notes.length > 100 ? [item(`and ${r.notes.length - 100} more`)] : []));
         list = r.letter; seen = text; const full = link("My list:\n" + list + "\n"), fits = Boolean(list) && full.length < 1900; // long mailto links are cut by some mail programs
-        order(fits ? "in" : "attach", fits ? full : link(ATTACH));
+        order(fits ? "in" : "attach", fits ? full : link(ATTACH)); tell({ r, by, text });
     }
     $("data").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 300); });
     $("ask").addEventListener("submit", async (e) => {
