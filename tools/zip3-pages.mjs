@@ -76,6 +76,7 @@ ${TOP}
 <h1>3-digit ZIP code map of the United States</h1>
 <p class="text">The first three digits of a ZIP code name a larger area: 770 is Houston, 021 is Boston. This map shows ${n} of these areas. Zoom to one state, color the map from your own list, or download it. Everything is free for any use, also commercial (<a href="${license}">CC0</a>).</p>
 <p class="text">Dividing these areas between sales reps or dealers? <a href="/zip-code-territory-map/">Make a ZIP code territory map</a> by clicking or from a list. The finished PDF, SVG and PNG cost $19.</p>
+<p class="text">Need all five digits? See the free <a href="/zip-code-map/">ZIP code maps of US cities and states</a>.</p>
 <div id="tools" hidden>
 <label for="state">Show <select id="state"><option value="">All states</option>${states.map((r) => `<option value="${r.i}">${esc(r.n)}</option>`).join("")}</select></label>
 <label><input type="checkbox" id="labels" checked> ZIP numbers</label>

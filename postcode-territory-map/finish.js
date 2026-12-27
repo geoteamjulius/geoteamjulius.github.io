@@ -131,8 +131,8 @@ const FINISH = (() => {
         const pad = Math.max(b[2] - b[0], b[3] - b[1]) * 0.03; b[0] -= pad; b[1] -= pad; b[2] += pad; b[3] += pad;
         let best = null;
         for (const [W, H] of [SIZES[opt.size], SIZES[opt.size].slice().reverse()]) { // the direction in which the map is larger
-            const s = Math.sqrt((W * H) / (297 * 420)), m = 10 * s, head = 15 * s, col = W > H ? Math.min(Math.max(62, longest + 5) * s, (W - 2 * m) * 0.36) : 0, per = Math.max(1, Math.floor((W - 2 * m) / (Math.max(62, longest) * s)));
-            const rows = col ? names.length : Math.ceil(names.length / per), foot = 7 * s + (col ? 0 : rows * 6.5 * s + 4 * s), w = W - 2 * m - col, h = H - 2 * m - head - foot; let k = h > 0 ? Math.min(w / (b[2] - b[0]), h / (b[3] - b[1])) : -1;
+            const s = Math.sqrt((W * H) / (297 * 420)), m = 10 * s, head = 15 * s, col = opt.legend !== false && W > H ? Math.min(Math.max(62, longest + 5) * s, (W - 2 * m) * 0.36) : 0, per = Math.max(1, Math.floor((W - 2 * m) / (Math.max(62, longest) * s)));
+            const rows = opt.legend === false ? 0 : col ? names.length : Math.ceil(names.length / per), foot = 7 * s + (col ? 0 : rows * 6.5 * s + 4 * s), w = W - 2 * m - col, h = H - 2 * m - head - foot; let k = h > 0 ? Math.min(w / (b[2] - b[0]), h / (b[3] - b[1])) : -1;
             if (col && rows * 6.5 * s > h) { k = -1; } if (!best || k > best.k) { best = { k, W, H, s, m, head, col, per, w, h }; }
         }
         if (best.k <= 0) { throw new Error("legend"); } // too many territories for this paper
@@ -169,11 +169,12 @@ const FINISH = (() => {
             return { texts, boxes, bad };
         }
         const ready = names.filter((t) => whole.get(t).length); let got = label(ready.map((t) => [t, whole.get(t)[0], t]), false);
-        const numbered = got.bad || ready.length < names.length || [...twins].some((t) => whole.get(t).slice(1).some((q) => room(q) > 1.6 * s)), notes = [];
+        const numbered = !opt.short && (got.bad || ready.length < names.length || [...twins].some((t) => whole.get(t).slice(1).some((q) => room(q) > 1.6 * s))), notes = [];
         if (numbered) {
             const list = names.flatMap((t, i) => whole.get(t).filter((q, j) => !j || room(q) > 1.6 * s).map((q) => [t, q, String(i + 1)])); got = label(list, true);
             const tiny = names.filter((t, i) => !got.boxes.some((v, j) => list[j][2] === String(i + 1) && v[3] >= 1.5)); if (tiny.length) { notes.push(`The numbers of these territories are very small at ${opt.size}, a larger page shows them better: ${tiny.join(", ")}`); }
         }
+        if (opt.short) { got = label(names.flatMap((t) => whole.get(t).filter((q, j) => !j || room(q) > 1.6 * s).map((q) => [t, q, t])), true); } // names so short that they are written small instead of being numbered
         const same = names.flatMap((t, i) => names.slice(i + 1).filter((u) => near.get(t)?.has(u) && r.colour["=" + t] && r.colour["=" + u] && differ(fill.get(t), fill.get(u)) < 10).map((u) => `${t} and ${u} are neighbours, and their colours in the list are almost the same`));
         notes.push(...same, ...names.filter((t) => r.colour["=" + t] && Math.min(differ(fill.get(t), "#ffffff"), differ(fill.get(t), NONE)) < 10).map((t) => `The colour of ${t} is almost the same as the paper or the ${say.many} without a territory`));
         /* Towns help to see where a border runs. The cities are placed before the district labels, the smaller towns after them, only where there is room. */
@@ -201,7 +202,7 @@ const FINISH = (() => {
         if (signs.length) { G("towns", { clip: [m, m + head, w, h] }); items.push(...signs); }
         if (hidden) { notes.push(`${hidden} ${say.one} label${hidden === 1 ? " does" : "s do"} not fit at ${opt.size} and ${hidden === 1 ? "is" : "are"} only in the list`); }
         G("territory-names"); items.push(...got.texts); G("legend"); const slot = col ? col - 5 * s : (W - 2 * m) / per;
-        for (const [i, t] of names.entries()) {
+        for (const [i, t] of opt.legend === false ? [] : names.entries()) {
             const f = 3.6 * s * Math.min(1, (slot - 7 * s) / entry(i, t, 3.6 * s)), x = col ? W - m - col + 5 * s : m + (i % per) * slot, y = col ? m + head + i * 6.5 * s : m + head + h + 4 * s + Math.floor(i / per) * 6.5 * s; let at = x + 6.5 * s; const base = y + 3.6 * s;
             items.push({ p: [[[x, y], [x + 4.5 * s, y], [x + 4.5 * s, y + 4.5 * s], [x, y + 4.5 * s]]], fill: fill.get(t), stroke: LINE, w: 0.2 * s });
             if (numbered) { items.push({ t: String(i + 1), x: at, y: base, f, b: true, fill: INK }); at += wide(`${i + 1} `, f, true); }
@@ -275,6 +276,6 @@ const FINISH = (() => {
         const start = size, count = 6 + pages.length * 3; put(`xref\n0 ${count}\n0000000000 65535 f \n${Array.from({ length: count - 1 }, (_, i) => String(at[i + 1]).padStart(10, "0") + " 00000 n \n").join("")}trailer\n<</Size ${count}/Root 1 0 R/Info 5 0 R>>\nstartxref\n${start}\n%%EOF\n`);
         return new Blob(chunks, { type: "application/pdf" });
     }
-    return { SIZES, land, plan, listed, svg, pdf, writes, wide };
+    return { SIZES, finder, land, plan, listed, svg, pdf, writes, wide };
 })();
 if (typeof module !== "undefined") { module.exports = FINISH; }
