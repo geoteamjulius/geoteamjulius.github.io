@@ -1,5 +1,5 @@
 """Councils of each postcode district, for the 120 area pages. Usage: python tools/uk-councils.py codepo_gb.zip     (openpyxl; run after tools/uk-data.py)
-OS Code-Point Open gives the council of every postcode. A district gets the councils that hold at least 5% of its postcode points, largest first, at most four.
+OS Code-Point Open gives the council of every postcode. A district gets the councils that hold at least 5% of its postcode points, largest first.
 Postcodes at one and the same point count once: hundreds of large-user codes sit at a sorting office, which can be in another council (EC3 had Islington).
 Writes "b" into uk-postcode-map/d/<area>.json and london-postcode-map/london.json (the pages show it as a column), a last column into uk-postcode-districts.csv, and tools/uk-councils.json: the councils of each area with their share in percent."""
 import collections, csv, io, json, pathlib, re, sys, zipfile
@@ -25,7 +25,7 @@ for n in z.namelist():
             seen.add((d, r[2], r[3]))
             if r[8]: of[d][name[r[8]]] += 1  # an unknown code stops the script
             else: none[d] += 1
-lon = UK.parent / "london-postcode-map/london.json"; j = json.loads(lon.read_text(encoding="utf-8")); top = lambda d: [a for a, k in of[d].most_common(4) if k >= 0.05 * sum(of[d].values())]
+lon = UK.parent / "london-postcode-map/london.json"; j = json.loads(lon.read_text(encoding="utf-8")); top = lambda d: [a for a, k in of[d].most_common() if k >= 0.05 * sum(of[d].values())]
 j["b"] = {r["i"]: top(r["i"]) for r in j["f"]}; lon.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
 rows, areas = {}, {}; empty = [d for d, b in j["b"].items() if not b]
 for f in sorted((UK / "d").glob("*.json")):
