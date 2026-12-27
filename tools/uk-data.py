@@ -54,8 +54,9 @@ shapely.prepare(gb)
 D = {a: (u if gb.contains_properly(u) else shapely.intersection(u, gb)) for a, u in D.items()}; D = {a: u for a, u in D.items() if not u.is_empty}
 say(len(D), "districts drawn")
 
-# Places in each district: larger kinds first, then the larger area on the ground.
-KIND = {"City": 5, "Town": 4, "Suburban Area": 3, "Village": 2.5, "Other Settlement": 2, "Hamlet": 1}
+# Places in each district: cities and towns by their area on the ground, then all other places by area times the district's postcodes nearest to them.
+# The kinds below a town say little about size: with suburbs before villages TN12 had "Knowles Hill, Isle of Wight" and not Staplehurst and Marden.
+KIND = {"City": 2, "Town": 1}; found = {}
 place, borough = collections.defaultdict(dict), collections.defaultdict(collections.Counter); zn = zipfile.ZipFile(NAMES)
 for n in zn.namelist():
     if n.startswith("Data/") and n.endswith(".csv"):
@@ -63,7 +64,10 @@ for n in zn.namelist():
             if r[6] == "populatedPlace" and r[16]:
                 d = re.match(r"[A-Z]+\d+", r[16]).group(0); name = r[4] if r[5] == "eng" and r[4] else r[2]
                 size = (int(r[14]) - int(r[12])) * (int(r[15]) - int(r[13])) if r[12] else 0
-                place[d][name] = max(place[d].get(name, (0, 0)), (KIND.get(r[7], 1), size)); borough[d][r[21] or r[24]] += 1
+                found[r[0]] = (d, name, KIND.get(r[7], 0), size, float(r[8]), float(r[9])); borough[d][r[21] or r[24]] += 1
+found = list(found.values()); at_place = cKDTree([f[4:] for f in found]).query(xy, workers=4)[1]; of = np.array([f[0] for f in found])
+own = np.bincount(at_place[of[at_place] == dis], minlength=len(found))
+for (d, name, kind, size, *_), n in zip(found, own.tolist()): place[d][name] = max(place[d].get(name, (0, 0)), (kind, size if kind else size * (n + 1)))
 MORE = {k: v.split(", ") for k, v in {"E20": "Queen Elizabeth Olympic Park", "EC3": "Monument, Tower Hill, Aldgate", "EC4": "St Paul's, Blackfriars, Fleet Street", "TW4": "Hounslow Heath", "UB4": "Hayes", "UB11": "Stockley Park", "DA6": "Bexleyheath", "DA18": "Erith Marshes",
         "B3": "Birmingham city centre", "B4": "Birmingham city centre", "B40": "National Exhibition Centre", "HU2": "Hull city centre", "IP32": "Bury St Edmunds", "L1": "Liverpool city centre", "L2": "Liverpool city centre", "LS3": "Leeds", "M3": "Manchester city centre", "M4": "Ancoats", "M90": "Manchester Airport", "NE35": "Boldon Colliery", "PH30": "Corrour", "SR1": "Sunderland city centre"}.items()}
 def towns(d, n=3): return [a.replace("City of Westminster", "Westminster") for a, _ in sorted(place[d].items(), key=lambda t: (-t[1][0], -t[1][1])) if a != "London"][:n] or MORE.get(d, [])

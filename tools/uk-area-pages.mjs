@@ -80,7 +80,7 @@ ${FILES.map(([e, t], i) => `<li><a${i ? "" : ' class="main"'} href="${file}${e}"
 <p><a href="${file}.pdf"><img src="${file}.png" width="${pic[0]}" height="${pic[1]}" loading="lazy" style="display:block;width:100%;max-width:720px;height:auto;border:1px solid #d5d9de" alt="${a} postcode map with towns and neighbouring areas"></a></p>
 <p class="text">The PDF and the PNG show the towns and the neighbouring areas; the SVG has only the districts, ready to colour. Free for any use, also commercial. The data licence asks for one thing: keep the line with the sources (“Contains OS data ©…”) with the map or in your credits. In the SVG every district is a separate shape with an id such as <code>postcode-${top.i}</code>.</p>
 <h2 id="count">${n} postcode district${one1 ? "" : "s"}: ${a} ${esc(town)}</h2>
-<p class="text">Up to three places per district, from OS Open Names: towns first, then suburbs, then villages. It is not a full list.</p>
+<p class="text">Up to three places per district, from OS Open Names: towns first, then the places with the largest area and the most postcodes. It is not a full list.</p>
 <div class="tall" tabindex="0" role="region" aria-label="List of postcodes"><table id="listing">
 <thead><tr><th scope="col" id="first">District</th><th scope="col" id="second">Places</th><th scope="col">Borough or council</th><th scope="col">Postcodes in use</th><th scope="col">Your total</th></tr></thead>
 <tbody id="list">
