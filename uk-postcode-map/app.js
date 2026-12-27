@@ -60,9 +60,9 @@
         m = map; view = v; $("map").style.aspectRatio = m.view ? `${m.view[2]}/${m.view[3]}` : `${m.w}/${m.h}`; read();
     }
     const go = (href, file) => { const a = document.createElement("a"); a.href = href; a.download = file; document.body.append(a); a.click(); a.remove(); }, file = () => `postcode-map-${view.toLowerCase()}`;
-    function svgFile() { const u = URL.createObjectURL(new Blob([ZIP3.svg(m, options(1200))], { type: "image/svg+xml" })); go(u, file() + ".svg"); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+    function svgFile() { const u = URL.createObjectURL(new Blob([ZIP3.svg(m, { ...options(1200), min: 0 })], { type: "image/svg+xml" })); go(u, file() + ".svg"); setTimeout(() => URL.revokeObjectURL(u), 5000); }
     function pngFile() {
-        const text = ZIP3.svg(m, options(1200)), box = /viewBox="([^"]+)"/.exec(text)[1].split(" ").map(Number), w = 2400, h = Math.round((w * box[3]) / box[2]), img = new Image();
+        const text = ZIP3.svg(m, { ...options(1200), min: 0 }), box = /viewBox="([^"]+)"/.exec(text)[1].split(" ").map(Number), w = 2400, h = Math.round((w * box[3]) / box[2]), img = new Image();
         img.onload = () => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h); go(c.toDataURL("image/png"), file() + ".png"); };
         img.onerror = () => { $("result").textContent = "This browser could not make the PNG. The SVG button still works."; };
         img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(text.replace("<svg ", `<svg width="${w}" height="${h}" `));

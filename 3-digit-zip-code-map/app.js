@@ -3,9 +3,9 @@
     const $ = (id) => document.getElementById(id);
     let m, data = null, timer;
     const mapWidth = () => Math.max(320, $("map").clientWidth);
-    function options(px) { return { labels: $("labels").checked, fill: data && data.fill, legend: data ? data.legend : [], view: ZIP3.viewOf(m, $("state").value), px, title: `Map of 3-digit ZIP code areas, ${$("state").value ? m.st.find((r) => r.i === $("state").value).n : "United States"}${data ? ", colored by your list. The totals are in the table below." : ""}` }; }
+    function options(px) { return { labels: $("labels").checked, fill: data && data.fill, legend: data ? data.legend : [], view: ZIP3.viewOf(m, $("state").value), px, min: 9, title: `Map of 3-digit ZIP code areas, ${$("state").value ? m.st.find((r) => r.i === $("state").value).n : "United States"}${data ? ", colored by your list. The totals are in the table below." : ""}` }; }
     function draw() {
-        $("map").innerHTML = ZIP3.svg(m, options(mapWidth())) + '<div id="tip" hidden></div>';
+        $("map").innerHTML = ZIP3.svg(m, options(mapWidth())) + '<div id="tip" hidden></div>'; hint();
         const s = $("state").value;
         for (const tr of $("list").rows) { tr.hidden = Boolean(s) && tr.dataset.s.split(" ").indexOf(s) < 0; }
     }
@@ -24,7 +24,14 @@
         draw();
     }
     const go = (href, name) => { const a = document.createElement("a"); a.href = href; a.download = name; document.body.append(a); a.click(); a.remove(); };
-    function file() { return ZIP3.svg(m, options(1200)); }
+    /* On a small screen some numbers have no room. Say so, and how to read them. */
+    function hint() {
+        const v = ZIP3.viewOf(m, $("state").value) || [0, 0, m.w, m.h], shown = new Set([...document.querySelectorAll("#map text")].map((t) => t.textContent)), here = (c) => c && c[0] > v[0] && c[0] < v[0] + v[2] && c[1] > v[1] && c[1] < v[1] + v[3];
+        const n = $("labels").checked ? m.f.filter((r) => here(r.c) && !shown.has(r.i)).length : 0; let p = $("hint");
+        if (!p) { p = document.createElement("p"); p.id = "hint"; p.className = "text small"; $("map").after(p); }
+        p.hidden = !n; p.textContent = n ? `${n} ${n === 1 ? "number does" : "numbers do"} not fit on this screen. ${$("state").value ? "T" : "Choose a state above to zoom in, or t"}ap or point at an area to see its number.` : "";
+    }
+    function file() { return ZIP3.svg(m, { ...options(1200), min: 0 }); }
     function name() { return `zip3-map${$("state").value ? "-" + $("state").value.toLowerCase() : ""}`; }
     function svgFile() { const u = URL.createObjectURL(new Blob([file()], { type: "image/svg+xml" })); go(u, name() + ".svg"); setTimeout(() => URL.revokeObjectURL(u), 5000); }
     function pngFile() {
@@ -45,12 +52,13 @@
         $("sample").addEventListener("click", () => { $("data").value = "ZIP code\tSales\n10001\t5400\n02139\t2100\n60601\t3900\n77002\t4700\n90012\t6100\n94103\t5200\n98101\t2800\n33101\t3300\n30303\t2600\n80202\t1900\n85004\t2300\n19103\t2500\n75201\t4100\n48226\t1200\n55401\t1500\n37203\t1700\n97204\t900\n84101\t800\n"; read(); });
         $("svg").addEventListener("click", svgFile); $("png").addEventListener("click", pngFile);
         let width = mapWidth(); window.addEventListener("resize", () => { if (mapWidth() !== width) { width = mapWidth(); clearTimeout(timer); timer = setTimeout(draw, 200); } });
-        $("map").addEventListener("pointermove", (e) => {
+        const tell = (e) => {
             const id = e.target.getAttribute && e.target.getAttribute("data-z"), tip = $("tip"); if (!tip) { return; }
             if (!id) { tip.hidden = true; return; }
             const box = $("map").getBoundingClientRect(); tip.textContent = m.by[id].n + (data ? `: ${id in data.sums ? data.show(data.sums[id]) : "no data"}` : ""); tip.hidden = false;
             tip.style.left = Math.max(0, Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 4)) + "px"; tip.style.top = e.clientY - box.top + 14 + "px";
-        });
-        $("map").addEventListener("pointerleave", () => { if ($("tip")) { $("tip").hidden = true; } });
+        };
+        $("map").addEventListener("pointermove", tell); $("map").addEventListener("pointerdown", tell);
+        $("map").addEventListener("pointerleave", (e) => { if ($("tip") && e.pointerType !== "touch") { $("tip").hidden = true; } });
     }).catch(() => { $("result").textContent = ""; });
 })();
