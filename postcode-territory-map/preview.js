@@ -419,7 +419,9 @@ if (typeof document !== "undefined") {
     try { const s = sessionStorage.getItem("territory-list"); if (s) { sessionStorage.removeItem("territory-list"); $("data").value = s; } } catch (e) { /* no storage in this browser */ } // the list comes from the free postcode map
     /* From the page of one postcode area (?area=TN): an example that cuts the area in two halves, one district on a line, easy to change. */
     const from = (new URLSearchParams(location.search).get("area") || "").toUpperCase();
-    if (!$("data").value.trim() && from !== "BT" && AREAS.includes(from)) {
+    if (!$("data").value.trim() && from === "LONDON") {
+        $("data").value = "N, North\nNW, North\nE, East\nEC, Central\nWC, Central\nSE, South\nSW, South\nW, West"; $("example").textContent = "This is an example: inner London cut in five. Change the names, use districts such as SW1 or E14, or paste your own list.";
+    } else if (!$("data").value.trim() && from !== "BT" && AREAS.includes(from)) {
         load(from).then((m) => {
             if ($("data").value.trim() || !m.f.length) { return; }
             const mid = m.f.map((f) => ({ d: f.i, p: [(f.box[0] + f.box[2]) / 2, (f.box[1] + f.box[3]) / 2] })), wide = (i) => Math.max(...mid.map((q) => q.p[i])) - Math.min(...mid.map((q) => q.p[i])), way = wide(0) >= wide(1) ? 0 : 1;
