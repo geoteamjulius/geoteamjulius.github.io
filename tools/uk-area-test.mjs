@@ -12,6 +12,7 @@ for (const [a, rows] of Object.entries(by)) {
     ok(`${a} canonical`, h.includes(`<link rel="canonical" href="${SITE}${u}">`)); ok(`${a} sitemap`, sm.split(`<loc>${SITE}${u}</loc>`).length === 2); ok(`${a} from main`, main.includes(`href="${u}"`));
     ok(`${a} text`, !/undefined|NaN|\(\)|null|RATIO/.test(h.replace(/<script type[\s\S]*?<\/script>/, "")) && h.includes(`value="${a}" selected`)); const t = /<title>(.*?)<\/title>/.exec(h)[1], d = /name="description" content="(.*?)"/.exec(h)[1]; ok(`${a} unique`, !titles.has(t) && !descs.has(d), t); titles.add(t); descs.add(d); ok(`${a} title length`, t.length <= 90, t);
     for (const e of [".svg", ".png", ".pdf"]) ok(`${a}${e}`, fs.existsSync(path.join(dir, f + e)) && fs.statSync(path.join(dir, f + e)).size > 3000);
+    const png = fs.readFileSync(path.join(dir, f + ".png")), size = [png.readUInt32BE(16), png.readUInt32BE(20)]; ok(`${a} picture size`, h.includes(`width="${size[0]}" height="${size[1]}"`) && size[0] === 1920 && size[0] / size[1] > 1.1, size.join());
     const s = fs.readFileSync(path.join(dir, f + ".svg"), "utf8"); ok(`${a} shapes`, rows.every((r) => s.includes(`id="postcode-${r[0]}"`)) && s.includes("Contains OS data"));
     links[a] = [...h.matchAll(/href="(\/[^"#]*)/g)].map((m) => m[1]); for (const l of new Set(links[a])) if (!/^\/(region-map|old-record-reader)\//.test(l)) ok(`${a} link`, fs.existsSync(path.join(root, l, l.endsWith("/") ? "index.html" : "")), l);
 }
