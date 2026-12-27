@@ -1,6 +1,7 @@
 """Data files of /3-digit-zip-code-map/. Usage: py tools/zip3-data.py DATA_DIR MAPSHAPER_XL_JS (DATA_DIR as in odoo-sales-map/tools/zip_map/build.py, after it has run).
 Then: node tools/zip3-pages.mjs"""
 import collections, csv, json, pathlib, subprocess, sys
+from geojson_tvarka import tidy  # shapely 2.1+
 
 root = pathlib.Path(__file__).resolve().parents[1]; out = root / "3-digit-zip-code-map"; D = pathlib.Path(sys.argv[1]).resolve()
 m = json.loads((root / "sales-region-map-demo" / "uszip.json").read_text(encoding="utf-8")); st = {r["i"] for r in m["st"]}
@@ -29,7 +30,7 @@ for f in g["features"]:
         q = f["geometry"]
         if q["type"] == "MultiPolygon": # 967 also has the ZIP code of American Samoa, far south of Hawaii
             q["coordinates"] = [p for p in q["coordinates"] if p[0][0][1] > 0]
-        fs.append(dict(type="Feature", id=r["i"], properties=dict(zip3=r["i"], place=r["n"][4:], state=r["s"], states=" ".join(r["ss"])), geometry=f["geometry"]))
+        fs.append(dict(type="Feature", id=r["i"], properties=dict(zip3=r["i"], place=r["n"][4:], state=r["s"], states=" ".join(r["ss"])), geometry=tidy(f["geometry"])))
 fs.sort(key=lambda f: f["id"]); assert [f["id"] for f in fs] == sorted(info), len(fs)
 (out / "us-3-digit-zip-codes.geojson").write_text(json.dumps(dict(type="FeatureCollection", features=fs), ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
 with open(out / "us-3-digit-zip-codes.csv", "w", encoding="utf-8-sig", newline="") as h:

@@ -9,6 +9,7 @@ from shapely import affinity
 from shapely.geometry import shape, Polygon
 from scipy.spatial import Voronoi, cKDTree
 from pyproj import Transformer
+from geojson_tvarka import tidy
 
 CODE, NAMES, NE, AREAS, WORK = sys.argv[1:4] + sys.argv[4:6]
 ROOT = pathlib.Path(__file__).resolve().parents[1]; UK = ROOT / "uk-postcode-map"; LON = ROOT / "london-postcode-map"; WORK = pathlib.Path(WORK); WORK.mkdir(exist_ok=True)
@@ -100,10 +101,10 @@ back = Transformer.from_crs(27700, 4326, always_xy=True)
 def geo(path, items):
     s = shapely.coverage_simplify([x[1] for x in items], 60 if "london" in path.name else 150 if "districts" in path.name else 250); fs = []
     for (pr, _), q in zip(items, s):
-        q = shapely.transform(q, lambda c: np.round(np.column_stack(back.transform(c[:, 0], c[:, 1])), 5)); fs.append(dict(type="Feature", properties=pr, geometry=shapely.geometry.mapping(q)))
+        q = shapely.transform(q, lambda c: np.round(np.column_stack(back.transform(c[:, 0], c[:, 1])), 5)); fs.append(dict(type="Feature", properties=pr, geometry=tidy(shapely.geometry.mapping(q))))
     save(path, dict(type="FeatureCollection", attribution="Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Contains National Statistics data © Crown copyright and database right 2026.", features=fs)); say(path.name, path.stat().st_size // 1024, "KB")
 geo(UK / "uk-postcode-areas.geojson", [(dict(area=r["i"], name=r["n"].split(" ", 1)[1]), shapely.union_all([D[d] for d in per[r["i"]]]) if r["i"] in per else ni) for r in base["f"]])
-nmx = {r["i"]: r["n"].split(" ", 1)[1] for r in base["f"]}  # all districts, for github.com/geoteamjulius/uk-postcode-geojson (G64 needs shapely.make_valid afterwards)
+nmx = {r["i"]: r["n"].split(" ", 1)[1] for r in base["f"]}  # all districts, for github.com/geoteamjulius/uk-postcode-geojson
 geo(WORK / "uk-postcode-districts.geojson", [(dict(district=d, area=area(d), area_name=nmx[area(d)], places="; ".join(towns(d))), D[d]) for d in sorted(D, key=key)])
 geo(LON / "london-postcode-districts.geojson", [(dict(district=d, places=towns(d)), D[d]) for d in lon])
 save(WORK / "hold.json", [[dis[j], int(xy[j][0]), int(xy[j][1])] for j in np.flatnonzero(held)])
