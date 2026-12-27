@@ -118,7 +118,7 @@ const FINISH = (() => {
         }
     }
 
-    /* r: the result of TERRITORY.check; opt: {title, size, ranges(list)}. */
+    /* r: the result of TERRITORY.check; opt: {title, size, ranges(list), towns: {cities, towns} or nothing}. */
     function plan(r, ground, opt) {
         const { D, arcs } = ground, owner = new Map([...r.owner].filter(([d]) => D.has(d))), names = r.names.filter((t) => [...owner.values()].includes(t)), { lines, near } = borders(ground, owner), fill = colours(names, r.colour, near);
         const num = new Map(), posts = new Map(), own = new Map(); for (const [d, t] of owner) { num.set(t, (num.get(t) || 0) + 1); posts.set(t, (posts.get(t) || 0) + D.get(d).n); if (!own.has(t)) { own.set(t, []); } own.get(t).push(d); }
@@ -171,15 +171,29 @@ const FINISH = (() => {
         }
         const same = names.flatMap((t, i) => names.slice(i + 1).filter((u) => near.get(t)?.has(u) && r.colour["=" + t] && r.colour["=" + u] && differ(fill.get(t), fill.get(u)) < 10).map((u) => `${t} and ${u} are neighbours, and their colours in the list are almost the same`));
         notes.push(...same, ...names.filter((t) => r.colour["=" + t] && Math.min(differ(fill.get(t), "#ffffff"), differ(fill.get(t), NONE)) < 10).map((t) => `The colour of ${t} is almost the same as the paper or the districts without a territory`));
+        /* Towns help to see where a border runs. The cities are placed before the district labels, the smaller towns after them, only where there is room. */
+        const placed = [], signs = [], clash = (x, y, tw, f) => got.boxes.some((v) => Math.abs(v[0] - x) < (v[2] + tw) / 2 && Math.abs(v[1] - y) < ((v[3] + f) / 2) * 1.05) || placed.some((v) => Math.abs(v[0] - x) < (v[2] + tw) / 2 && Math.abs(v[1] - y) < ((v[3] + f) / 2) * 1.05);
+        function town([name, e, n], f) {
+            const x = X(e * 10), y = Y(n * 10), r = f * 0.2, tw = wide(name, f) + f * 0.3; if (x < m + 1 || x > m + w - 1 || y < m + head + 1 || y > m + head + h - 1 || clash(x, y, r * 2, r * 2)) { return; }
+            for (const [a, b] of [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -0.8], [1, 0.8], [-1, -0.8], [-1, 0.8]]) {
+                const cx = x + a * (tw / 2 + r * 1.6), cy = y + b * f * (a ? 0.7 : 0.95); if (cx - tw / 2 < m || cx + tw / 2 > m + w || cy - f / 2 < m + head || cy + f / 2 > m + head + h || clash(cx, cy, tw, f)) { continue; }
+                placed.push([cx, cy, tw, f], [x, y, r * 2, r * 2]); signs.push({ p: [Array.from({ length: 12 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 6), y + r * Math.sin((i * Math.PI) / 6)])], fill: "#111820", stroke: "#ffffff", w: 0.12 * s }, { t: name, x: cx, y: cy + f * 0.35, f, mid: true, fill: "#3a2a1a", halo: 0.5 * s }); return;
+            }
+        }
+        const list = opt.towns ? opt.towns.towns.filter((q) => { const x = X(q[1] * 10), y = Y(q[2] * 10); return x > m && x < m + w && y > m + head && y < m + head + h; }) : [], cities = opt.towns ? new Set(opt.towns.towns.slice(0, opt.towns.cities)) : new Set();
+        for (const q of list.filter((v) => cities.has(v)).slice(0, 40)) { town(q, 2.7 * s); }
         G("district-labels", { clip: [m, m + head, w, h] }); let hidden = 0;
-        for (const d of seen) {
+        const spread = []; for (const d of seen) {
             const c = D.get(d).c, q = spots.get(d), mine = owner.has(d); let x, y, f = 0; if (c) { x = X(c[0]); y = Y(c[1]); f = c[2] * k; }
             if (q) { const v = q.r / Math.hypot(d.length * 0.3, 0.5); if (!c || v > f * 1.1) { x = q.x; y = q.y; f = v; } }
             f = Math.min(f, 2.6 * s); const half = wide(d, f) / 2; if (f < 0.9) { hidden += mine; continue; }
             if (x - half < m || x + half > m + w || y - f / 2 < m + head || y + f / 2 > m + head + h) { hidden += mine; continue; }
             if (got.boxes.some((v) => Math.abs(v[0] - x) < v[2] / 2 + half * 1.1 && Math.abs(v[1] - y) < (v[3] + f) * 0.5)) { hidden += mine; continue; }
-            items.push({ t: d, x, y: y + f * 0.36, f, mid: true, fill: mine ? (dark(fill.get(owner.get(d))) ? "#ffffff" : INK) : "#8a949e" });
+            if (clash(x, y, half * 2, f)) { const to = q ? [-1, 1, -1.6, 1.6].find((g) => Math.abs(g * f) < q.r * 0.8 && !clash(x, y + g * f, half * 2, f)) : undefined; if (to === undefined) { hidden += mine; continue; } y += to * f; }
+            spread.push([x, y, half * 2, f]); items.push({ t: d, x, y: y + f * 0.36, f, mid: true, fill: mine ? (dark(fill.get(owner.get(d))) ? "#ffffff" : INK) : "#8a949e" });
         }
+        placed.push(...spread); for (const q of list.filter((v) => !cities.has(v)).slice(0, 400)) { if (signs.length < 180) { town(q, 2.2 * s); } }
+        if (signs.length) { G("towns", { clip: [m, m + head, w, h] }); items.push(...signs); }
         if (hidden) { notes.push(`${hidden} district label${hidden === 1 ? " does" : "s do"} not fit at ${opt.size} and ${hidden === 1 ? "is" : "are"} only in the list`); }
         G("territory-names"); items.push(...got.texts); G("legend"); const slot = col ? col - 5 * s : (W - 2 * m) / per;
         for (const [i, t] of names.entries()) {

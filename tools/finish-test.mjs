@@ -1,7 +1,7 @@
 // node tools/finish-test.mjs – the drawing of the finished territory map (postcode-territory-map/finish.js) without a browser.
 import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module"; import zlib from "node:zlib";
 const require = createRequire(import.meta.url), root = path.resolve(import.meta.dirname, ".."), dir = path.join(root, "postcode-territory-map"), T = require(path.join(dir, "preview.js")), F = require(path.join(dir, "finish.js"));
-const X = JSON.parse(fs.readFileSync(path.join(dir, "extra.json"))), files = {}, num = (d) => +d.replace(/\D+/g, "");
+const TOWNS = JSON.parse(fs.readFileSync(path.join(dir, "towns.json"))), X = JSON.parse(fs.readFileSync(path.join(dir, "extra.json"))), files = {}, num = (d) => +d.replace(/\D+/g, "");
 for (const f of fs.readdirSync(path.join(root, "uk-postcode-map/d"))) files[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(root, "uk-postcode-map/d", f)));
 const by = Object.fromEntries(Object.entries(files).map(([a, m]) => [a, m.f.map((f) => f.i).sort((p, q) => num(p) - num(q))])), every = Object.values(by).flat();
 let n = 0, bad = 0; const ok = (name, good, more = "") => { n++; if (!good) { bad++; console.log("FAILED", name, more); } };
@@ -13,13 +13,15 @@ const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", areas = Object.keys(by), lists = {
 };
 for (const [name, [text, size]] of Object.entries(lists)) {
     const r = T.check(text, by); ok(name + " read", !r.why, r.why); if (r.why) continue;
-    const P = F.plan(r, ground, { title: "Test " + name, size, ranges: (l) => T.ranges(l, by) }), svg = F.svg(P), drawn = new Map(P.items.filter((i) => i.id).map((i) => [i.id.slice(9), i]));
+    const P = F.plan(r, ground, { title: "Test " + name, size, towns: name === "one" ? null : TOWNS, ranges: (l) => T.ranges(l, by) }), svg = F.svg(P), drawn = new Map(P.items.filter((i) => i.id).map((i) => [i.id.slice(9), i]));
     ok(name + " paper", [P.W, P.H].sort((a, b) => a - b).join() === F.SIZES[size].join());
     ok(name + " every listed district is drawn in the colour of its territory", [...r.owner].every(([d, t]) => drawn.get(d)?.fill === P.fill.get(t)));
     ok(name + " other districts are grey", [...drawn].every(([d, i]) => r.owner.has(d) || i.fill === "#eceff2"));
     ok(name + " rows", P.rows.reduce((s, q) => s + q.n, 0) === r.owner.size && P.rows.length === r.names.length);
     ok(name + " no broken numbers", !/NaN|Infinity|undefined|null/.test(svg));
     ok(name + " texts on the paper", P.items.filter((i) => i.t).every((i) => { const w = F.wide(i.t, i.f, i.b), x = i.mid ? i.x - w / 2 : i.x; return x > 0 && x + w < P.W + 0.5 && i.y > 0 && i.y < P.H; }), JSON.stringify(P.items.filter((i) => i.t).find((i) => { const w = F.wide(i.t, i.f, i.b), x = i.mid ? i.x - w / 2 : i.x; return !(x > 0 && x + w < P.W + 0.5 && i.y > 0 && i.y < P.H); })));
+    { const g = P.items.findIndex((i) => i.g === "towns"), signs = g < 0 ? [] : P.items.slice(g + 1, P.items.findIndex((i, k) => k > g && i.g)).filter((i) => i.t), other = P.items.filter((i) => i.t && i.mid && !signs.includes(i)), box = (i) => [i.x, i.y - i.f * 0.35, F.wide(i.t, i.f, i.b), i.f], hit = (a, b) => Math.abs(a[0] - b[0]) < (a[2] + b[2]) / 2 - 0.05 && Math.abs(a[1] - b[1]) < (a[3] + b[3]) / 2 - 0.05;
+      ok(name + " towns", name === "one" || name === "bt" ? signs.length === 0 : signs.length > 2, signs.length); ok(name + " towns cover no other text", !signs.some((a, i) => other.some((b) => hit(box(a), box(b))) || signs.some((b, j) => j > i && hit(box(a), box(b)))), signs.filter((a) => other.some((b) => hit(box(a), box(b)))).map((a) => a.t).slice(0, 5).join()); }
     const pages = F.listed(P); ok(name + " list on the pages", P.rows.every((q) => q.list.split(" ").every((w) => pages.some((p) => p.items.some((i) => i.t && i.t.split(" ").includes(w))))) && pages.every((p) => p.items.every((i) => !i.t || (i.y < p.H - 10 && i.x + F.wide(i.t, i.f, i.b) < p.W - 5))));
     if (!F.writes(P)) { ok(name + " letters", false); continue; }
     const pdf = Buffer.from(await (await F.pdf(P)).arrayBuffer()), s = pdf.toString("latin1"), start = +/startxref\n(\d+)/.exec(s)[1], refs = [...s.slice(start).matchAll(/(\d{10}) 00000 n/g)].map((m) => +m[1]);

@@ -1,7 +1,7 @@
 "use strict";
 /* The finished map on the page: a picture with a watermark before payment, the files after it. Everything is drawn in the browser; the list is kept only in this browser, so that it is still here when the buyer comes back from the payment page. */
 (() => {
-    const $ = (id) => document.getElementById(id), T = TERRITORY, F = FINISH, DAYS = 30, KEEP = "territory-order", PAID = "territory-paid";
+    const $ = (id) => document.getElementById(id), T = TERRITORY, F = FINISH, DAYS = 365, KEEP = "territory-order", PAID = "territory-paid";
     const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, drop = (k) => { try { localStorage.removeItem(k); } catch (e) { /* no storage */ } };
     const old = (v) => !v || !v.at || Date.now() - v.at > DAYS * 864e5; let paid = get(PAID), now = null, plan = null, turn = 0, extra, timer, back = false;
     if (old(paid)) { paid = null; drop(PAID); } if (old(get(KEEP))) { drop(KEEP); }
@@ -14,7 +14,7 @@
     if (id !== null) {
         if (/^cs_(live|test)_[A-Za-z0-9]{10,}$/.test(id)) { paid = { at: Date.now(), id }; put(PAID, paid); back = true; }
         url.searchParams.delete("paid"); history.replaceState(null, "", url.pathname + url.search + "#final");
-        const was = get(KEEP); if (was && !$("data").value.trim()) { $("data").value = was.text; $("final-title").value = was.title; $("final-size").value = was.size; $("data").dispatchEvent(new Event("input")); }
+        const was = get(KEEP); if (was && !$("data").value.trim()) { $("data").value = was.text; $("final-title").value = was.title; $("final-size").value = was.size; $("final-towns").checked = was.towns !== false; $("data").dispatchEvent(new Event("input")); }
         else if (paid && !$("data").value.trim()) { $("lost").hidden = false; $("try").scrollIntoView(); } // another browser, or storage is off
     }
     look();
@@ -28,12 +28,12 @@
     const pixels = (P, long) => { const k = long / Math.max(P.W, P.H); return [Math.round(P.W * k), Math.round(P.H * k)]; };
 
     async function make(id) {
-        extra ||= fetch("extra.json").then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }).catch((e) => { extra = null; throw e; });
+        extra ||= Promise.all(["extra.json", "towns.json"].map((f) => fetch(f).then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }))).then(([x, t]) => ({ ...x, places: t })).catch((e) => { extra = null; throw e; });
         const X = await extra, own = [...new Set([...now.r.owner.keys()].map(T.area))], b = own.map((a) => X.boxes[a]).filter(Boolean).reduce((p, q) => [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]);
         const half = Math.max(b[2] - b[0], b[3] - b[1]) * 0.8 + 5000, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, need = Object.keys(X.boxes).filter((a) => { const q = X.boxes[a]; return a !== "BT" && q[0] < cx + half && q[2] > cx - half && q[1] < cy + half && q[3] > cy - half; });
         const files = await Promise.all(need.map(TERRITORY_FILE)); if (id !== turn) { return null; }
         const bt = X.boxes.BT, close = bt[0] < cx + half && bt[2] > cx - half && bt[1] < cy + half && bt[3] > cy - half;
-        return F.plan(now.r, F.land(Object.fromEntries(need.map((a, i) => [a, files[i]])), close || now.r.owner.has("BT") ? X.bt : null), { title: $("final-title").value.trim() || "Sales territories", size: $("final-size").value, ranges: (l) => T.ranges(l, now.by) });
+        return F.plan(now.r, F.land(Object.fromEntries(need.map((a, i) => [a, files[i]])), close || now.r.owner.has("BT") ? X.bt : null), { title: $("final-title").value.trim() || "Sales territories", size: $("final-size").value, towns: $("final-towns").checked ? X.places : null, ranges: (l) => T.ranges(l, now.by) });
     }
     async function show() {
         const id = ++turn; plan = null; $("final").hidden = !now; if (!now) { $("final-map").removeAttribute("src"); return; }
@@ -47,11 +47,11 @@
     }
     const later = () => { clearTimeout(timer); timer = setTimeout(show, 500); };
     document.addEventListener("territories", (e) => { now = e.detail; clearTimeout(timer); if (now) { $("lost").hidden = true; } show(); });
-    $("final-title").addEventListener("input", later); $("final-size").addEventListener("change", show);
+    $("final-title").addEventListener("input", later); $("final-size").addEventListener("change", show); $("final-towns").addEventListener("change", show);
 
     $("pay").addEventListener("click", (e) => {
         if (!plan || !now || $("data").value !== now.text) { e.preventDefault(); say("Please wait until the map is drawn."); return; }
-        put(KEEP, { at: Date.now(), text: $("data").value, title: $("final-title").value, size: $("final-size").value });
+        put(KEEP, { at: Date.now(), text: $("data").value, title: $("final-title").value, size: $("final-size").value, towns: $("final-towns").checked });
     });
     const save = (blob, ext) => { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = (plan.title.normalize("NFKD").replace(/[^\w -]+/g, "").trim().replace(/\s+/g, "-").slice(0, 60) || "territory-map") + "." + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); };
     const jobs = {
