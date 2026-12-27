@@ -435,7 +435,7 @@ if (typeof document !== "undefined") {
         $("legend").replaceChildren(...r.names.map((t) => { const li = item(`${t} (${own["=" + t].length}) `, pic ? pic.fill["=" + t] : "#e6e9ed"), s = document.createElement("span"); s.textContent = T.ranges(own["=" + t], by); li.append(s); return li; }));
         $("read").textContent = `${r.how}.`;
         $("notes").replaceChildren(...r.notes.slice(0, 100).map((b) => item(b)), ...(r.notes.length > 100 ? [item(`and ${r.notes.length - 100} more`)] : []));
-        now = { r, by }; last = pic; brush(pic); const at = pic ? pic.svg.slice(0, 120).match(/viewBox="[^"]+"/)[0] + pic.marks[0]?.x : ""; if (!still || at !== whole) { view = null; } still = false; whole = at; // a different extent moves everything if (view && $("map").querySelector("svg")) { $("map").querySelector("svg").setAttribute("viewBox", view.map((q) => q.toFixed(2)).join(" ")); } codes();
+        now = { r, by }; last = pic; brush(pic); const at = pic ? pic.svg.slice(0, 120).match(/viewBox="[^"]+"/)[0] + pic.marks[0]?.x : ""; if (!still || at !== whole) { view = null; } still = false; whole = at; if (view && $("map").querySelector("svg")) { $("map").querySelector("svg").setAttribute("viewBox", view.map((q) => q.toFixed(2)).join(" ")); } codes();
         list = r.letter; seen = text; const full = link("My list:\n" + list + "\n"), fits = Boolean(list) && full.length < 1900; // long mailto links are cut by some mail programs
         order(fits ? "in" : "attach", fits ? full : link(ATTACH)); tell({ r, by, text });
     }
