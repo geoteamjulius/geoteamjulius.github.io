@@ -47,6 +47,7 @@
     }
     const later = () => { clearTimeout(timer); timer = setTimeout(show, 500); };
     document.addEventListener("territories", (e) => { now = e.detail; clearTimeout(timer); if (now) { $("lost").hidden = true; } show(); });
+    if (window.TERRITORY_NOW) { now = window.TERRITORY_NOW; show(); } // the list was read before this script had loaded
     $("final-title").addEventListener("input", later); $("final-size").addEventListener("change", show); $("final-towns").addEventListener("change", show);
 
     $("pay").addEventListener("click", (e) => {

@@ -367,7 +367,7 @@ if (typeof module !== "undefined") { module.exports = TERRITORY; }
 if (typeof document !== "undefined") {
     const $ = (id) => document.getElementById(id), AREAS = $("try").dataset.areas.split(" "), files = {}, T = TERRITORY;
     const load = (a) => (files[a] ||= fetch(`/uk-postcode-map/d/${a}.json`).then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }).then(ZIP3.decode).catch((e) => { delete files[a]; throw e; }));
-    window.TERRITORY_FILE = load; const tell = (detail) => document.dispatchEvent(new CustomEvent("territories", { detail })); // order.js draws the finished map
+    window.TERRITORY_FILE = load; const tell = (detail) => { window.TERRITORY_NOW = detail; document.dispatchEvent(new CustomEvent("territories", { detail })); }; // order.js draws the finished map; it may load after the first list was read, so the last one is also kept
     const item = (text, colour) => { const li = document.createElement("li"); if (colour) { const i = document.createElement("i"); i.style.background = colour; li.append(i); } li.append(text); return li; };
     /* RFC 6068: line breaks in a mail link are %0D%0A. */
     const link = (s) => `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent(("Title of the map:\nPaper size (A4 to A0):\n\n" + s).replace(/\n/g, "\r\n"))}`, ATTACH = "My list is attached (postcode, territory).\n";
