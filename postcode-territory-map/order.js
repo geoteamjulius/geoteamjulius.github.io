@@ -1,13 +1,14 @@
 "use strict";
 /* The finished map on the page: a picture with a watermark before payment, the files after it. Everything is drawn in the browser; the list is kept only in this browser, so that it is still here when the buyer comes back from the payment page. */
 (() => {
-    const $ = (id) => document.getElementById(id), T = TERRITORY, F = FINISH, DAYS = 365, KEEP = "territory-order", PAID = "territory-paid";
+    /* A page may bring its own setup: keep and paid (names in the browser storage) and plan(now, options). Without it this is the UK page. */
+    const S = window.TERRITORY_SETUP || {}, $ = (id) => document.getElementById(id), T = TERRITORY, F = FINISH, DAYS = 365, KEEP = S.keep || "territory-order", PAID = S.paid || "territory-paid";
     const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, drop = (k) => { try { localStorage.removeItem(k); } catch (e) { /* no storage */ } };
     const old = (v) => !v || !v.at || Date.now() - v.at > DAYS * 864e5; let paid = get(PAID), now = null, plan = null, turn = 0, extra, timer, back = false;
     if (old(paid)) { paid = null; drop(PAID); } if (old(get(KEEP))) { drop(KEEP); }
     const say = (s) => { $("final-status").textContent = s; };
     function look() {
-        const until = paid && new Date(paid.at + DAYS * 864e5).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        const until = paid && new Date(paid.at + DAYS * 864e5).toLocaleDateString(document.documentElement.lang || "en-GB", { day: "numeric", month: "long", year: "numeric" });
         $("buy").hidden = Boolean(paid); $("get").hidden = !paid; $("thanks").textContent = paid ? `Thank you. Your files are ready below. In this browser you can change the list, the title or the paper size and download again until ${until}.` : ""; $("thanks").hidden = !paid;
     }
     const url = new URL(location.href), id = url.searchParams.get("paid");
@@ -28,6 +29,8 @@
     const pixels = (P, long) => { const k = long / Math.max(P.W, P.H); return [Math.round(P.W * k), Math.round(P.H * k)]; };
 
     async function make(id) {
+        const opt = { title: $("final-title").value.trim() || "Sales territories", size: $("final-size").value, towns: $("final-towns").checked };
+        if (S.plan) { const P = await S.plan(now, opt); return id === turn ? P : null; }
         extra ||= Promise.all(["extra.json", "towns.json"].map((f) => fetch(f).then((r) => { if (!r.ok) { throw new Error(r.status); } return r.json(); }))).then(([x, t]) => ({ ...x, places: t })).catch((e) => { extra = null; throw e; });
         const X = await extra, own = [...new Set([...now.r.owner.keys()].map(T.area))], b = own.map((a) => X.boxes[a]).filter(Boolean).reduce((p, q) => [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])]);
         const half = Math.max(b[2] - b[0], b[3] - b[1]) * 0.8 + 5000, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, need = Object.keys(X.boxes).filter((a) => { const q = X.boxes[a]; return a !== "BT" && q[0] < cx + half && q[2] > cx - half && q[1] < cy + half && q[3] > cy - half; });
@@ -42,7 +45,7 @@
             await new Promise((r) => setTimeout(r, 30)); const P = await make(id); if (id !== turn || !P) { return; }
             const pic = await canvas(F.svg(P, paid ? "" : "PREVIEW"), ...pixels(P, 1600), "image/jpeg"); if (id !== turn) { return; }
             const before = $("final-map").src; $("final-map").src = URL.createObjectURL(pic); $("final-map").alt = `Finished map: ${P.title}, ${P.rows.length} ${P.rows.length === 1 ? "territory" : "territories"}`; if (before.startsWith("blob:")) { URL.revokeObjectURL(before); }
-            plan = P; if (back) { back = false; $("final").scrollIntoView(); } say(`${$("final-size").value}, ${P.W > P.H ? "landscape" : "portrait"}.${P.hidden ? ` ${P.hidden} district label${P.hidden === 1 ? " does" : "s do"} not fit at this size; a larger one shows more.` : ""}`); $("get").querySelectorAll("button").forEach((q) => { q.disabled = false; });
+            plan = P; if (back) { back = false; $("final").scrollIntoView(); } say(`${$("final-size").value}, ${P.W > P.H ? "landscape" : "portrait"}.${P.hidden ? ` ${P.hidden} ${P.say.one} label${P.hidden === 1 ? " does" : "s do"} not fit at this size; a larger one shows more.` : ""}`); $("get").querySelectorAll("button").forEach((q) => { q.disabled = false; });
         } catch (e) { if (id === turn) { say(e.message === "legend" ? "There are too many territories for this paper size. Please choose a larger one." : "The finished map could not be drawn. Please try again, or write to support@geoteam.app."); $("final-map").removeAttribute("src"); } }
     }
     const later = () => { clearTimeout(timer); timer = setTimeout(show, 500); };

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>ZIP code territory map maker: 3-digit ZIP areas, $19</title>
+<meta name="description" content="Make a sales territory map from 3-digit ZIP codes. Click areas or paste a list of ZIP codes and reps, see the map for free, and download PDF, SVG and PNG for $19 once.">
+<link rel="canonical" href="https://geoteam.app/zip-code-territory-map/">
+<meta property="og:title" content="ZIP code territory map maker: 3-digit ZIP areas, $19">
+<meta property="og:image" content="https://geoteam.app/zip-code-territory-map/zip-code-territory-map-sample.png">
+<link rel="icon" href="/img/logo-96.png">
+<style>*{box-sizing:border-box}body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1d2126;max-width:960px;margin:0 auto;padding:24px 20px}h1{font-size:34px;line-height:1.2;letter-spacing:-.01em;margin:8px 0 10px}h2{font-size:23px;line-height:1.3;margin:36px 0 8px}p,ul{margin:0 0 14px}a{color:#1557a8}.text{max-width:720px}.small{font-size:14px;color:#59636e}figure{margin:20px 0}figure svg{display:block;width:100%;height:auto;max-height:80vh}figure path:hover{fill:#8fc1f3}.files{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;list-style:none}.files a{display:block;padding:8px 14px;border:1px solid #1557a8;border-radius:6px;text-decoration:none}.files a.main{background:#1557a8;color:#fff}.wide{overflow-x:auto}table{border-collapse:collapse;min-width:min(100%,420px)}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid #d5d9de;vertical-align:top}th{font-size:14px;color:#59636e}.maps{columns:3 220px;padding:0;list-style:none}.maps li{margin-bottom:6px;break-inside:avoid}.only{display:none}@media(max-width:600px){h1{font-size:28px}figure .p1{font-size:26px}figure .p2{font-size:21px}figure .p0{display:none}.only{display:block}}.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:15px;line-height:1.4;padding-bottom:14px;margin-bottom:28px;border-bottom:1px solid #dfe5ec}.top a{color:#1d2126;text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{display:flex;align-items:center;gap:8px;font-weight:700;margin-right:auto}.top img{display:block;width:26px;height:26px;margin:0;border:0}@media(max-width:560px){.top a:first-child{flex-basis:100%}}
+figure img{display:block;width:100%;height:auto;border:1px solid #d5d9de}
+textarea,button{font:inherit;color:inherit;border:1px solid #8b949e;border-radius:6px;background:#fff;padding:6px 10px;max-width:100%}button{cursor:pointer;border-color:#1557a8;color:#1557a8}textarea{display:block;width:100%;max-width:720px;font-size:15px;margin:6px 0 10px}:focus-visible{outline:2px solid #1557a8;outline-offset:2px}
+#map{position:relative;margin:12px 0}#map svg{display:block;width:100%;height:auto;max-height:85vh;border:1px solid #d5d9de}#map path{cursor:pointer}#map path:hover{fill-opacity:.7}#area{font:inherit;padding:6px 8px;border:1px solid #8b949e;border-radius:6px;background:#fff;max-width:100%}#brush[hidden],#say:empty,#example:empty{display:none}#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#chips button{border-color:#8b949e;color:inherit;display:flex;align-items:center}#chips button[aria-pressed=true]{border-color:#1557a8;box-shadow:0 0 0 1px #1557a8;font-weight:600}#chips i{display:inline-block;width:16px;height:16px;margin-right:8px;border:1px solid #2f3a45;border-radius:3px}#more{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:0 0 6px}#more input{display:block;font:inherit;border:1px solid #8b949e;border-radius:6px;padding:6px 10px;max-width:100%}#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:4px 8px;font-size:14px;max-width:260px}#tip[hidden]{display:none}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:6px 24px;padding:0;list-style:none;font-size:15px;max-height:320px;overflow-y:auto}#legend span{display:block;margin-left:21px;color:#59636e;font-size:14px;overflow-wrap:anywhere}#legend i{display:inline-block;width:14px;height:14px;margin-right:7px;border:1px solid #2f3a45;vertical-align:-2px}#notes{font-size:15px;max-height:220px;overflow-y:auto}#legend:empty,#notes:empty{display:none}#ask{border:1px solid #d5d9de;border-radius:6px;padding:4px 16px;max-width:720px;margin:12px 0}#ask fieldset{border:0;padding:0;margin:0}#ask label{display:block;margin:10px 0}#ask input,#ask select{display:block;font:inherit;border:1px solid #8b949e;border-radius:6px;padding:6px 10px;background:#fff;width:100%;max-width:420px;box-sizing:border-box}#ask select{width:auto}#ask button{background:#1557a8;color:#fff;padding:8px 18px}#sent:empty,#ask[hidden],#mail[hidden]{display:none}#order[hidden],#tools[hidden],#final [hidden],#final[hidden],#lost[hidden]{display:none}#final{border-top:1px solid #d5d9de;margin-top:28px}#final-map{display:block;width:100%;height:auto;max-height:90vh;object-fit:contain;object-position:left top;margin:8px 0}#final-map:not([src]){display:none}#final .set{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 12px}#final .set label{flex:0 1 320px}#final .set input,#final .set select{display:block;font:inherit;border:1px solid #8b949e;border-radius:6px;padding:6px 10px;background:#fff;max-width:100%}#final .set input{width:100%}#final .set .tick{align-self:end;padding:6px 0}#final .set .tick input{display:inline;width:auto;margin-right:4px}#final button:disabled{opacity:.5}#thanks{background:#e9f6ec;border-radius:6px;padding:10px 14px}#get{display:flex;flex-wrap:wrap;gap:10px}#get button{background:#1557a8;color:#fff;padding:8px 18px}#us{max-width:720px;margin:24px 0}#us summary{cursor:pointer;color:#1557a8}#read:empty{display:none}
+#map[hidden]{display:none}#map svg{max-height:75vh}#state{font:inherit;padding:6px 8px;border:1px solid #8b949e;border-radius:6px;background:#fff;max-width:100%}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ZIP code territory map maker","description":"Make a sales territory map from 3-digit ZIP codes. Click areas or paste a list of ZIP codes and reps, see the map for free, and download PDF, SVG and PNG for $19 once.","url":"https://geoteam.app/zip-code-territory-map/","applicationCategory":"BusinessApplication","operatingSystem":"Any","provider":{"@type":"Organization","name":"MB Geoteam","url":"https://geoteam.app/"},"offers":{"@type":"Offer","price":"19","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header class="top"><a href="/"><img src="/img/logo-96.png" width="26" height="26" alt="">MB Geoteam</a><a href="/#sheets">Google Sheets</a><a href="/#odoo">Odoo</a><a href="/#free">Free tools</a><a href="/#contact">Contact</a></header>
+<h1>ZIP code territory map maker</h1>
+<p class="text">Divide the US between your sales reps, dealers or service teams by 3-digit ZIP code. Click areas on the map or paste a list, and get one map ready to print. Look at it for free. The finished files cost $19 once, and you download them as soon as you have paid.</p>
+<ul class="files"><li><a class="main" href="#try">Make your map now</a></li><li><a href="zip-code-territory-map-sample.pdf">See the sample PDF (103 KB)</a></li></ul>
+<figure><img src="zip-code-territory-map-sample.png" width="1800" height="1165" alt="Sample map: 3-digit ZIP areas of Texas, Oklahoma, Arkansas and Louisiana in seven colored sales territories, with city names and a legend"></figure>
+<p class="text small">A sample with invented territories.</p>
+<h2 id="try">Make your map</h2>
+<p class="text"><label>Start with a state: <select id="state"><option value="">Choose a state</option><option value="ALL">The whole US</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></label></p>
+<p class="text"><label for="data">Or paste two columns from your spreadsheet, ZIP code and territory. The list stays in your browser.</label></p>
+<textarea id="data" rows="6" spellcheck="false" autocomplete="off" placeholder="TX, South team&#10;300-319, Georgia team&#10;90210, Anna"></textarea>
+<p class="text small" id="example" role="status"></p>
+<p><button type="button" id="sample" data-list="ZIP,Territory&#10;TX,South Texas&#10;750-769,North Texas&#10;790-799,West Texas&#10;770-775,Houston&#10;OK,Oklahoma&#10;747,North Texas&#10;AR,Arkansas&#10;LA,Louisiana">Try it with the sample list</button></p>
+<p class="text" id="lost" role="status" hidden>Thank you for your payment. Your list is not in this browser, so please paste it again. The files will be ready for you right away.</p>
+<p class="text" id="result" role="status"></p>
+<div id="brush" hidden><p class="text"><strong>Change the map by clicking.</strong> Choose a territory, then click its ZIP areas, or drag the mouse over them. To add another state, choose it in the list above. To rename a territory, change its name in the box with the list.</p>
+<div id="chips" role="group" aria-label="Territory to give ZIP areas to"></div>
+<form id="more"><label>New territory <input type="text" id="name" maxlength="60" autocomplete="off" placeholder="Midwest"></label><button type="submit">Add</button></form></div>
+<p class="text small" id="say" role="status"></p>
+<div id="map" hidden></div>
+<ul id="legend" tabindex="0" aria-label="Territories and their ZIP areas"></ul>
+<ul class="text" id="notes"></ul>
+<section id="final" hidden><h3>Your finished map</h3>
+<p class="text" id="thanks" role="status" hidden></p>
+<div class="set"><label>Title <input type="text" id="final-title" maxlength="120" placeholder="Sales territories" autocomplete="off"></label><label>Paper size <select id="final-size"><option>Letter</option><option selected>Tabloid</option><option>18 x 24 in</option><option>24 x 36 in</option><option>36 x 48 in</option></select></label><label class="tick"><input type="checkbox" id="final-towns" checked> Show cities</label></div>
+<img id="final-map" alt="">
+<p class="text small" id="final-status" role="status"></p>
+<div id="buy"><ul class="files"><li><a class="main" id="pay" href="https://buy.stripe.com/dRm5kD1ksdXhduU8IF6wE05" target="_blank" rel="noopener">Buy and download, $19</a></li></ul>
+<p class="text small">You get this map without the word PREVIEW, as PDF, SVG and PNG, with a page that lists the ZIP areas of each territory. One payment, tax included, no account and no subscription. For 12 months you can change the list, the title or the size in this browser and download again. The payment page is run by Stripe and shows the name Old Record Reader, which is our other product. After paying you come back here to the files, so please use this same browser. See <a href="#terms">Terms</a>.</p></div>
+<div id="get" hidden><button type="button" data-file="pdf">Download PDF</button><button type="button" data-file="svg">Download SVG</button><button type="button" data-file="png">Download PNG</button></div>
+</section>
+<noscript><p class="text">The map needs JavaScript.</p></noscript>
+<h2>What you get for $19</h2>
+<ul class="text">
+<li>A PDF from Letter to 36 x 48 inches. The lines stay sharp when printed large.</li>
+<li>The same map as SVG, where every ZIP area is a separate shape you can edit, and as PNG for slides.</li>
+<li>A page in the PDF with the ZIP areas of each territory and how many 5-digit ZIP codes they hold.</li>
+<li>A check of your list: ZIP codes given to two territories, codes that are not on the map, and areas left without a territory.</li>
+<li>12 months of changes in the same browser.</li>
+</ul>
+<h2>What your list can look like</h2>
+<p class="text">3-digit codes (303), ranges (300-319), 5-digit ZIP codes (30301) and states (GA or Georgia) all work, also several in one cell if you put them in quotes. A more exact entry wins: if Texas goes to one rep and 770 to another, 770 goes to the second one. A third column can hold your color, such as #1557a8.</p>
+<h2>What the map does not show</h2>
+<ul class="text">
+<li>The smallest unit is the first three digits of the ZIP code. If one such area has ZIP codes of two reps, it goes to the one with more of them, and we tell you so.</li>
+<li>There are no roads. City names are there where they fit, and you can turn them off.</li>
+<li>White places inside a state have no ZIP code area in the Census data, for example deserts, parks and lakes.</li>
+<li>Alaska and Hawaii are moved next to the other states and not drawn to the same scale. Puerto Rico and other territories are not on the map.</li>
+<li>In crowded cities some labels do not fit on small paper. They are in the list on the second page.</li>
+<li>The borders are simplified from the ZIP Code Tabulation Areas of the US Census Bureau. They are close to the postal ones, but not an official USPS map.</li>
+</ul>
+<h2>Free tools</h2>
+<p class="text">The <a href="/3-digit-zip-code-map/">free 3-digit ZIP code map</a> has blank and labeled files and colors areas by a number from your list. For the UK there is a <a href="/postcode-territory-map/">postcode territory map</a>.</p>
+<h2 id="terms">Terms</h2>
+<p class="text">The files are sold through Link, a service of Stripe, which is the merchant of record: it takes the payment, handles the tax and sends the receipt. The map tool is provided by Geoteam, MB, company code 307156072 in the Lithuania.</p>
+<p class="text">You may use the map as you like, also in print and online, as long as the line with the data sources stays with it. If the map does not match your list, we correct it or refund you.</p>
+<p class="text">Your list is not sent to us or to Stripe. When you press the button to pay, your browser saves the list for up to 12 months, so that the map is still here when you come back; clear the data of this site to remove it sooner. If the files do not open or are lost, write to <a href="mailto:support@geoteam.app">support@geoteam.app</a> with your receipt and your list. Emails are answered with the help of AI (Claude by Anthropic), and our mailbox is at Google. We delete your list 90 days after the last message about it.</p>
+<p class="small">ZIP Code is a trademark of the United States Postal Service. We are not affiliated with it. Borders: US Census Bureau. Cities: Natural Earth.</p>
+<p class="small"><a href="/">Our products</a></p>
+<script src="/3-digit-zip-code-map/map.js?v=d6226e78"></script>
+<script src="/zip-code-territory-map/zip.js?v=16bf8f54"></script>
+<script src="/postcode-territory-map/finish.js?v=d091fa93"></script>
+<script src="/postcode-territory-map/order.js?v=9edeb7dd"></script>
+</body>
+</html>

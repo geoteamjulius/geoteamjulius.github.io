@@ -2,15 +2,17 @@
 /* The finished territory map, drawn in the browser from the checked list of preview.js: districts, territory borders, labels, legend, and the list on further pages.
    plan() makes one list of shapes in millimetres; svg() and pdf() write the same shapes, so both files look the same. Nothing is sent anywhere. */
 const FINISH = (() => {
-    const SIZES = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841], A0: [841, 1189] };
+    const SIZES = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841], A0: [841, 1189], Letter: [215.9, 279.4], Tabloid: [279.4, 431.8], "18 x 24 in": [457.2, 609.6], "24 x 36 in": [609.6, 914.4], "36 x 48 in": [914.4, 1219.2] };
     const PALETTE = ["#8ecae6", "#ffb703", "#95d5b2", "#f4978e", "#cdb4db", "#e9c46a", "#80cbc4", "#f7a072", "#a5b4fc", "#c5e063", "#f5a3c7", "#c9b79c"];
     const CREDIT = "Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026. Borders drawn from postcode points, not official.";
+    /* The words of the UK page; /zip-code-territory-map/ brings its own. posts: the heading of the count column, or nothing. */
+    const WORDS = { one: "district", many: "districts", list: "Districts in each territory", count: "Districts", posts: "Postcodes", credit: CREDIT, sheet: [210, 297] };
     const INK = "#1d2126", LINE = "#2f3a45", GREY = "#59636e", NONE = "#eceff2";
     /* Widths of Helvetica (thousandths of the size) for the characters of Windows-1252 from 32 to 255. */
     const WIDTHS = /*WIDTHS*/[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,750,556,750,222,556,333,1000,556,556,333,1000,667,333,1000,750,611,750,750,222,222,333,333,350,556,1000,333,1000,500,333,944,750,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,552,400,549,333,333,333,576,537,333,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,549,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,750,556,750,278,556,500,1000,556,556,333,1000,667,333,1000,750,611,750,750,278,278,500,500,350,556,1000,333,1000,556,333,944,750,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,552,400,549,333,333,333,576,556,333,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,549,611,611,611,611,611,556,611,556]]/*END*/;
     const HIGH = "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ", byte = (c) => { const n = c.codePointAt(0), i = HIGH.indexOf(c); return (n >= 32 && n < 127) || (n >= 160 && n < 256) ? n : i >= 0 && n > 255 ? 128 + i : 0; };
     const wide = (text, size, bold) => { let w = 0; for (const c of text) { const b = byte(c); w += b ? WIDTHS[bold ? 1 : 0][b - 32] : 800; } return (w / 1000) * size; };
-    const area = (d) => d.match(/^[A-Z]+/)[0], number = (d) => +(d.slice(area(d).length) || 0), order = (a, b) => (area(a) < area(b) ? -1 : area(a) > area(b) ? 1 : number(a) - number(b));
+    const area = (d) => d.match(/^[A-Z]*/)[0], number = (d) => +(d.slice(area(d).length) || 0), order = (a, b) => (area(a) < area(b) ? -1 : area(a) > area(b) ? 1 : number(a) - number(b));
     const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255), line = (q) => (q <= 0.04045 ? q / 12.92 : ((q + 0.055) / 1.055) ** 2.4);
     const dark = (c) => { const [r, g, b] = rgb(c).map(line), l = 0.2126 * r + 0.7152 * g + 0.0722 * b; return 1.05 / (l + 0.05) > (l + 0.05) / 0.0652; };
     const lab = (c) => { const [r, g, b] = rgb(c).map(line), f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116), x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), y = f(0.2126 * r + 0.7152 * g + 0.0722 * b), z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
@@ -46,7 +48,9 @@ const FINISH = (() => {
             for (const r of d.points) { for (const [x, y] of r) { if (x < d.box[0]) { d.box[0] = x; } if (y < d.box[1]) { d.box[1] = y; } if (x > d.box[2]) { d.box[2] = x; } if (y > d.box[3]) { d.box[3] = y; } } }
             for (const r of d.rings) { for (const q of r) { if (!arcs[q.a].by.includes(d.id)) { arcs[q.a].by.push(d.id); } } }
         }
-        return { D, arcs };
+        // Outlines of states, when the file has them: thin lines that help to find the place.
+        const sides = new Map(), one = Object.values(maps); if (one.length === 1) { for (const f of one[0].st || []) { for (const i of f.p.flat(2)) { const a = i < 0 ? ~i : i; sides.set(a, (sides.get(a) || 0) + 1); } } }
+        return { D, arcs, states: [...sides].filter((q) => q[1] > 1).map((q) => arcs[q[0]].p) }; // a line with a state on one side only is the coast
     }
     function trace(ring, arcs, what) { const out = []; for (const q of ring) { const p = q.back ? arcs[q.a][what].slice().reverse() : arcs[q.a][what]; for (let i = out.length ? 1 : 0; i < p.length; i++) { out.push(p[i]); } } return out; }
 
@@ -120,7 +124,7 @@ const FINISH = (() => {
 
     /* r: the result of TERRITORY.check; opt: {title, size, ranges(list), towns: {cities, towns} or nothing}. */
     function plan(r, ground, opt) {
-        const { D, arcs } = ground, owner = new Map([...r.owner].filter(([d]) => D.has(d))), names = r.names.filter((t) => [...owner.values()].includes(t)), { lines, near } = borders(ground, owner), fill = colours(names, r.colour, near);
+        const { D, arcs } = ground, say = { ...WORDS, ...opt.words }, owner = new Map([...r.owner].filter(([d]) => D.has(d))), names = r.names.filter((t) => [...owner.values()].includes(t)), { lines, near } = borders(ground, owner), fill = colours(names, r.colour, near);
         const num = new Map(), posts = new Map(), own = new Map(); for (const [d, t] of owner) { num.set(t, (num.get(t) || 0) + 1); posts.set(t, (posts.get(t) || 0) + D.get(d).n); if (!own.has(t)) { own.set(t, []); } own.get(t).push(d); }
         const entry = (i, t, f) => wide(`${i + 1} `, f, true) + wide(`${t} (${num.get(t)})`, f), longest = Math.max(...names.map((t, i) => entry(i, t, 3.6))) + 10.5;
         const b = [Infinity, Infinity, -Infinity, -Infinity]; for (const d of owner.keys()) { const q = D.get(d).box; b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[2]); b[3] = Math.max(b[3], q[3]); }
@@ -139,6 +143,7 @@ const FINISH = (() => {
         const tf = Math.min(7.5 * s, (7.5 * s * (W - 2 * m)) / wide(title, 7.5 * s, true)); items.push({ t: title, x: m, y: m + 8 * s, f: tf, b: true, fill: INK });
         G("districts", { clip: [m, m + head, w, h] });
         for (const d of seen) { const t = owner.get(d); items.push({ p: D.get(d).rings.map((q) => trace(q, arcs, "q").slice(0, -1)), fill: t ? fill.get(t) : NONE, stroke: "#ffffff", w: 0.18 * s, id: "postcode-" + d, name: d + (t ? ": " + t : "") }); }
+        if (ground.states.length) { G("state-lines", { clip: [m, m + head, w, h] }); items.push({ l: ground.states.map((p) => simple(p, 0.04 / k).map(([x, y]) => [X(x), Y(y)])), stroke: "#6b7682", w: 0.22 * s }); }
         G("territory-borders", { clip: [m, m + head, w, h] });
         const small = (p) => p.island && Math.max(...[0, 1].map((i) => { const v = p.map((q) => q[i]); return (Math.max(...v) - Math.min(...v)) * k; })) < 3 * s; // an outline would cover a very small island, or a gap between two files
         items.push({ l: lines.filter((p) => !small(p)).map((p) => simple(p, 0.04 / k).map(([x, y]) => [X(x), Y(y)])), stroke: LINE, w: 0.45 * s });
@@ -170,7 +175,7 @@ const FINISH = (() => {
             const tiny = names.filter((t, i) => !got.boxes.some((v, j) => list[j][2] === String(i + 1) && v[3] >= 1.5)); if (tiny.length) { notes.push(`The numbers of these territories are very small at ${opt.size}, a larger page shows them better: ${tiny.join(", ")}`); }
         }
         const same = names.flatMap((t, i) => names.slice(i + 1).filter((u) => near.get(t)?.has(u) && r.colour["=" + t] && r.colour["=" + u] && differ(fill.get(t), fill.get(u)) < 10).map((u) => `${t} and ${u} are neighbours, and their colours in the list are almost the same`));
-        notes.push(...same, ...names.filter((t) => r.colour["=" + t] && Math.min(differ(fill.get(t), "#ffffff"), differ(fill.get(t), NONE)) < 10).map((t) => `The colour of ${t} is almost the same as the paper or the districts without a territory`));
+        notes.push(...same, ...names.filter((t) => r.colour["=" + t] && Math.min(differ(fill.get(t), "#ffffff"), differ(fill.get(t), NONE)) < 10).map((t) => `The colour of ${t} is almost the same as the paper or the ${say.many} without a territory`));
         /* Towns help to see where a border runs. The cities are placed before the district labels, the smaller towns after them, only where there is room. */
         const placed = [], signs = [], clash = (x, y, tw, f) => got.boxes.some((v) => Math.abs(v[0] - x) < (v[2] + tw) / 2 && Math.abs(v[1] - y) < ((v[3] + f) / 2) * 1.05) || placed.some((v) => Math.abs(v[0] - x) < (v[2] + tw) / 2 && Math.abs(v[1] - y) < ((v[3] + f) / 2) * 1.05);
         function town([name, e, n], f) {
@@ -194,7 +199,7 @@ const FINISH = (() => {
         }
         placed.push(...spread); for (const q of list.filter((v) => !cities.has(v)).slice(0, 400)) { if (signs.length < 180) { town(q, 2.2 * s); } }
         if (signs.length) { G("towns", { clip: [m, m + head, w, h] }); items.push(...signs); }
-        if (hidden) { notes.push(`${hidden} district label${hidden === 1 ? " does" : "s do"} not fit at ${opt.size} and ${hidden === 1 ? "is" : "are"} only in the list`); }
+        if (hidden) { notes.push(`${hidden} ${say.one} label${hidden === 1 ? " does" : "s do"} not fit at ${opt.size} and ${hidden === 1 ? "is" : "are"} only in the list`); }
         G("territory-names"); items.push(...got.texts); G("legend"); const slot = col ? col - 5 * s : (W - 2 * m) / per;
         for (const [i, t] of names.entries()) {
             const f = 3.6 * s * Math.min(1, (slot - 7 * s) / entry(i, t, 3.6 * s)), x = col ? W - m - col + 5 * s : m + (i % per) * slot, y = col ? m + head + i * 6.5 * s : m + head + h + 4 * s + Math.floor(i / per) * 6.5 * s; let at = x + 6.5 * s; const base = y + 3.6 * s;
@@ -202,26 +207,26 @@ const FINISH = (() => {
             if (numbered) { items.push({ t: String(i + 1), x: at, y: base, f, b: true, fill: INK }); at += wide(`${i + 1} `, f, true); }
             items.push({ t, x: at, y: base, f, fill: INK }, { t: `(${num.get(t)})`, x: at + wide(t + " ", f), y: base, f, fill: GREY });
         }
-        G("sources"); const cf = Math.min(1.9 * s, (1.9 * s * (W - 2 * m)) / wide(CREDIT, 1.9 * s)); items.push({ t: CREDIT, x: m, y: H - m + 2 * s, f: cf, fill: GREY });
+        G("sources"); const cf = Math.min(1.9 * s, (1.9 * s * (W - 2 * m)) / wide(say.credit, 1.9 * s)); items.push({ t: say.credit, x: m, y: H - m + 2 * s, f: cf, fill: GREY });
         const all = [...r.notes.filter((n) => !/not in this quick preview/.test(n)), ...(owner.has("BT") ? ["Northern Ireland (BT) is drawn as one area, and its postcodes are not counted"] : []), ...notes];
         const rows = names.map((t, i) => ({ mark: numbered ? String(i + 1) : "", t, colour: fill.get(t), n: num.get(t), posts: posts.get(t), list: opt.ranges(own.get(t)) }));
-        return { W, H, title, items, rows, notes: all, numbered, hidden, fill, texts: [title, ...names] };
+        return { W, H, title, items, rows, say, notes: all, numbered, hidden, fill, texts: [title, ...names] };
     }
 
     /* The list of districts and the check, on A4 pages after the map. */
     function listed(P) {
-        const pages = [], W = 210, H = 297, L = 15, F = 3.6, G = 5.2; let items, y;
+        const { say } = P, pages = [], [W, H] = say.sheet, L = 15, F = 3.6, G = 5.2; let items, y;
         const open = () => { items = []; pages.push({ W, H, items }); y = 20; }, need = (h) => { if (y + h > H - 18) { open(); return true; } return false; };
         const wrap = (text, width, f, bold) => { const out = []; let cur = ""; for (let word of text.split(" ")) { while (wide(word, f, bold) > width) { let n = word.length; while (n > 1 && wide(word.slice(0, n), f, bold) > width) { n--; } if (cur) { out.push(cur); cur = ""; } out.push(word.slice(0, n)); word = word.slice(n); } const next = cur ? cur + " " + word : word; if (wide(next, f, bold) > width) { out.push(cur); cur = word; } else { cur = next; } } if (cur) { out.push(cur); } return out; };
-        const head = () => { for (const [t, x] of [["Territory", L + 6], ["Districts", 82], ["Postcodes", 101], ["List", 123]]) { items.push({ t, x, y, f: 3.2, b: true, fill: GREY }); } y += 2; items.push({ l: [[[L, y], [W - L, y]]], stroke: "#ccd3da", w: 0.25 }); y += 5; };
-        open(); items.push({ t: "Districts in each territory", x: L, y, f: 5.6, b: true, fill: INK }); y += 10; head();
+        const head = () => { for (const [t, x] of [["Territory", L + 6], [say.count, 82], [say.posts || "", 101], ["List", 123]]) { items.push({ t, x, y, f: 3.2, b: true, fill: GREY }); } y += 2; items.push({ l: [[[L, y], [W - L, y]]], stroke: "#ccd3da", w: 0.25 }); y += 5; };
+        open(); items.push({ t: say.list, x: L, y, f: 5.6, b: true, fill: INK }); y += 10; head();
         for (const q of P.rows) {
             const a = wrap((q.mark ? q.mark + " " : "") + q.t, 58, F), b = wrap(q.list, W - L - 123, F), n = Math.max(a.length, b.length); let first = true;
-            for (let i = 0; i < n; i++) { if (need(G)) { head(); } if (first) { items.push({ p: [[[L, y - 3], [L + 3.6, y - 3], [L + 3.6, y + 0.6], [L, y + 0.6]]], fill: q.colour, stroke: LINE, w: 0.15 }, { t: String(q.n), x: 82, y, f: F, fill: INK }, { t: q.posts.toLocaleString("en-GB"), x: 101, y, f: F, fill: INK }); first = false; } if (a[i]) { items.push({ t: a[i], x: L + 6, y, f: F, fill: INK }); } if (b[i]) { items.push({ t: b[i], x: 123, y, f: F, fill: INK }); } y += G; }
+            for (let i = 0; i < n; i++) { if (need(G)) { head(); } if (first) { items.push({ p: [[[L, y - 3], [L + 3.6, y - 3], [L + 3.6, y + 0.6], [L, y + 0.6]]], fill: q.colour, stroke: LINE, w: 0.15 }, { t: String(q.n), x: 82, y, f: F, fill: INK }, { t: say.posts ? q.posts.toLocaleString("en-GB") : "", x: 101, y, f: F, fill: INK }); first = false; } if (a[i]) { items.push({ t: a[i], x: L + 6, y, f: F, fill: INK }); } if (b[i]) { items.push({ t: b[i], x: 123, y, f: F, fill: INK }); } y += G; }
             items.push({ l: [[[L, y - 2.6], [W - L, y - 2.6]]], stroke: "#ccd3da", w: 0.15 }); y += 1.8;
         }
         if (P.notes.length) { need(24); y += 6; items.push({ t: "Check of your list", x: L, y, f: 4.6, b: true, fill: INK }); y += 7; for (const n of P.notes) { for (const [i, v] of wrap(n + (/[.!?]$/.test(n) ? "" : "."), W - 2 * L - 4, F).entries()) { need(G); if (!i) { items.push({ t: "•", x: L, y, f: F, fill: INK }); } items.push({ t: v, x: L + 4, y, f: F, fill: INK }); y += G; } y += 1; } }
-        need(14); y += 5; for (const v of wrap(CREDIT, W - 2 * L, 2.6)) { items.push({ t: v, x: L, y, f: 2.6, fill: GREY }); y += 3.8; }
+        need(14); y += 5; for (const v of wrap(say.credit, W - 2 * L, 2.6)) { items.push({ t: v, x: L, y, f: 2.6, fill: GREY }); y += 3.8; }
         return pages;
     }
 

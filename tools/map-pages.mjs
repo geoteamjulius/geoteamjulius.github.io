@@ -112,7 +112,7 @@ ${phone(labeled)}
 <li><a href="${file(".csv")}" download>List as CSV</a></li>
 </ul>
 <p class="text">In the SVG files every ${esc(world ? "country" : map.noun)} is a separate shape${us ? " with its postal code as the id" : ` with its code as the id (for example <code>${esc(map.regions[0].id)}</code>)`}, so you can recolor it in Illustrator, Inkscape, Figma or with CSS.${missing ? ` ${missing} ${missing === 1 ? "area is" : "areas are"} too small for a label on the map, but ${missing === 1 ? "is" : "are"} in the list below.` : ""}</p>
-<p class="text">Want each ${esc(world ? "country" : map.noun)} to open a page on your website? <a href="/clickable-map/?map=${key}">Make this map clickable</a>. It is free too.</p>
+${us ? '<p class="text">Sales territories finer than states? <a href="/zip-code-territory-map/">Divide the US by 3-digit ZIP code</a> and download one map to print, $19.</p>\n' : ""}<p class="text">Want each ${esc(world ? "country" : map.noun)} to open a page on your website? <a href="/clickable-map/?map=${key}">Make this map clickable</a>. It is free too.</p>
 ${odoo(key)}<h2>${esc(world ? "Countries and codes" : `${nouns[0].toUpperCase()}${nouns.slice(1)} and codes`)}</h2>
 <div class="wide"><table>
 <thead><tr><th scope="col">${std} code</th><th scope="col">Name</th>${withEn ? '<th scope="col">English name</th>' : ""}</tr></thead>
