@@ -3,7 +3,7 @@ import fs from "node:fs"; import path from "node:path"; import crypto from "node
 const root = path.resolve(import.meta.dirname, ".."), dir = path.join(root, "postcode-territory-map"), SITE = "https://geoteam.app", url = "/postcode-territory-map/";
 const main = fs.readFileSync(path.join(root, "uk-postcode-map/index.html"), "utf8"), STYLE = /<style>([\s\S]+?)<\/style>/.exec(main)[1].split("\n#map{")[0], TOP = /<header[\s\S]+?<\/header>/.exec(main)[0], ver = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(dir, f), "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8), kb = (f) => Math.round(fs.statSync(path.join(dir, f)).size / 1024);
 const mail = `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent("Title of the map:\r\nPaper size (A4 to A0):\r\n\r\nMy list is attached (postcode, territory).\r\n")}`;
-const AREAS = fs.readdirSync(path.join(root, "uk-postcode-map/d")).map((f) => f.slice(0, -5)).sort().join(" ") + " BT";
+const CODES = fs.readdirSync(path.join(root, "uk-postcode-map/d")).map((f) => f.slice(0, -5)).sort(), AREAS = CODES.join(" ") + " BT", TOWNS = CODES.map((a) => `<option value="${a}">${JSON.parse(fs.readFileSync(path.join(root, "uk-postcode-map/d", a + ".json"), "utf8")).title.replace(" postcode districts", "")}</option>`).join("");
 const title = "UK postcode mapping: your territories from a list, £19", desc = "Paste a list of postcodes and territories and see your sales, franchise or delivery areas on one map. The finished map as PDF, SVG and PNG costs £19, and you download it at once.", PAY = "https://buy.stripe.com/6oUfZhgfmaL53UkbUR6wE04";
 const ld = { "@context": "https://schema.org", "@type": "WebApplication", name: "UK postcode territory map", description: desc, url: SITE + url, applicationCategory: "BusinessApplication", operatingSystem: "Any", provider: { "@type": "Organization", name: "MB Geoteam", url: `${SITE}/` }, offers: { "@type": "Offer", price: "19", priceCurrency: "GBP" } };
 fs.writeFileSync(path.join(dir, "index.html"), `<!DOCTYPE html>
@@ -21,7 +21,7 @@ fs.writeFileSync(path.join(dir, "index.html"), `<!DOCTYPE html>
 <style>${STYLE}
 figure img{display:block;width:100%;height:auto;border:1px solid #d5d9de}
 textarea,button{font:inherit;color:inherit;border:1px solid #8b949e;border-radius:6px;background:#fff;padding:6px 10px;max-width:100%}button{cursor:pointer;border-color:#1557a8;color:#1557a8}textarea{display:block;width:100%;max-width:720px;font-size:15px;margin:6px 0 10px}:focus-visible{outline:2px solid #1557a8;outline-offset:2px}
-#map{position:relative;margin:12px 0}#map svg{display:block;width:100%;height:auto;max-height:85vh;border:1px solid #d5d9de}#map path:hover{fill-opacity:.7}#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:4px 8px;font-size:14px;max-width:260px}#tip[hidden]{display:none}
+#map{position:relative;margin:12px 0}#map svg{display:block;width:100%;height:auto;max-height:85vh;border:1px solid #d5d9de}#map path{cursor:pointer}#map path:hover{fill-opacity:.7}#area{font:inherit;padding:6px 8px;border:1px solid #8b949e;border-radius:6px;background:#fff;max-width:100%}#brush[hidden],#say:empty,#example:empty{display:none}#chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#chips button{border-color:#8b949e;color:inherit;display:flex;align-items:center}#chips button[aria-pressed=true]{border-color:#1557a8;box-shadow:0 0 0 1px #1557a8;font-weight:600}#chips i{display:inline-block;width:16px;height:16px;margin-right:8px;border:1px solid #2f3a45;border-radius:3px}#more{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:0 0 6px}#more input{display:block;font:inherit;border:1px solid #8b949e;border-radius:6px;padding:6px 10px;max-width:100%}#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c4c7c5;border-radius:6px;padding:4px 8px;font-size:14px;max-width:260px}#tip[hidden]{display:none}
 #legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:6px 24px;padding:0;list-style:none;font-size:15px;max-height:320px;overflow-y:auto}#legend span{display:block;margin-left:21px;color:#59636e;font-size:14px;overflow-wrap:anywhere}#legend i{display:inline-block;width:14px;height:14px;margin-right:7px;border:1px solid #2f3a45;vertical-align:-2px}#notes{font-size:15px;max-height:220px;overflow-y:auto}#legend:empty,#notes:empty{display:none}#ask{border:1px solid #d5d9de;border-radius:6px;padding:4px 16px;max-width:720px;margin:12px 0}#ask fieldset{border:0;padding:0;margin:0}#ask label{display:block;margin:10px 0}#ask input,#ask select{display:block;font:inherit;border:1px solid #8b949e;border-radius:6px;padding:6px 10px;background:#fff;width:100%;max-width:420px;box-sizing:border-box}#ask select{width:auto}#ask button{background:#1557a8;color:#fff;padding:8px 18px}#sent:empty,#ask[hidden],#mail[hidden]{display:none}#order[hidden],#tools[hidden],#final [hidden],#final[hidden],#lost[hidden]{display:none}#final{border-top:1px solid #d5d9de;margin-top:28px}#final-map{display:block;width:100%;height:auto;max-height:90vh;object-fit:contain;object-position:left top;margin:8px 0}#final-map:not([src]){display:none}#final .set{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 12px}#final .set label{flex:0 1 320px}#final .set input,#final .set select{display:block;font:inherit;border:1px solid #8b949e;border-radius:6px;padding:6px 10px;background:#fff;max-width:100%}#final .set input{width:100%}#final button:disabled{opacity:.5}#thanks{background:#e9f6ec;border-radius:6px;padding:10px 14px}#get{display:flex;flex-wrap:wrap;gap:10px}#get button{background:#1557a8;color:#fff;padding:8px 18px}#us{max-width:720px;margin:24px 0}#us summary{cursor:pointer;color:#1557a8}#read:empty{display:none}
 </style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -29,7 +29,7 @@ textarea,button{font:inherit;color:inherit;border:1px solid #8b949e;border-radiu
 <body>
 ${TOP}
 <h1>UK postcode mapping: your territories on one map</h1>
-<p class="text">Paste a list of postcodes and territories: sales reps, franchises, delivery zones or service areas. This page draws them as one map, ready to print or put in a document. Look at it for free. The finished files cost £19 once, and you download them as soon as you have paid.</p>
+<p class="text">Paste a list of postcodes and territories, or click districts on the map: sales reps, franchises, delivery zones or service areas. This page draws them as one map, ready to print or put in a document. Look at it for free. The finished files cost £19 once, and you download them as soon as you have paid.</p>
 <ul class="files"><li><a class="main" href="#try">See your own map now</a></li><li><a href="yorkshire-territory-map.pdf">See the sample PDF (${kb("yorkshire-territory-map.pdf")} KB)</a></li></ul>
 <figure><img src="yorkshire-territory-map.png" width="1800" height="1273" alt="Sample map: Yorkshire postcode districts in seven coloured territories, each with its name, and a legend"></figure>
 <p class="text small">A sample with invented territories. It was drawn from <a href="yorkshire-territory-list.csv">this list</a>, which you can also use as a template.</p>
@@ -38,8 +38,13 @@ ${TOP}
 <textarea id="data" rows="7" spellcheck="false" autocomplete="off" placeholder="LS, North team&#10;BD1-BD12, North team&#10;S1, South team"></textarea>
 <p class="text small" id="example" role="status"></p>
 <p><button type="button" id="sample">Try it with the sample list</button></p>
+<p class="text"><label>No list? Start with a postcode area and click: <select id="area"><option value="">Choose an area</option>${TOWNS}</select></label></p>
 <p class="text" id="lost" role="status" hidden>Thank you for your payment. Your list is not in this browser, so please paste it again. The files will be ready for you right away.</p>
 <p class="text" id="result" role="status"></p>
+<div id="brush" hidden><p class="text"><strong>Change the map by clicking.</strong> Choose a territory, then click its districts, or drag the mouse over them. To add another postcode area, choose it in the list above. To rename a territory, change its name in the box with the list.</p>
+<div id="chips" role="group" aria-label="Territory to give districts to"></div>
+<form id="more"><label>New territory <input type="text" id="name" maxlength="60" autocomplete="off" placeholder="Van 3"></label><button type="submit">Add</button></form></div>
+<p class="text small" id="say" role="status"></p>
 <div id="map"></div>
 <ul id="legend" tabindex="0" aria-label="Territories and their districts"></ul>
 <p class="text small" id="read"></p>
@@ -75,7 +80,7 @@ ${TOP}
 </ul>
 <h2>How it works</h2>
 <ol class="text">
-<li>Paste your list above. Areas (LS), districts (LS1), ranges (LS1-LS8) and full postcodes all work, also several in one cell. A list with one column of postcodes for each territory is fine too. List what belongs to a territory, not what is left out. If you list all of YO for one person and YO15 for another, YO15 goes to the second one. A third column can hold your colour, such as #1557a8.</li>
+<li>Paste your list above, or choose a postcode area and click the districts of each territory. In a list, areas (LS), districts (LS1), ranges (LS1-LS8) and full postcodes all work, also several in one cell. A list with one column of postcodes for each territory is fine too. List what belongs to a territory, not what is left out. If you list all of YO for one person and YO15 for another, YO15 goes to the second one. A third column can hold your colour, such as #1557a8.</li>
 <li>Look at the finished map with the word PREVIEW across it, and at the notes about your list. Change the list, the title or the paper size until you like it.</li>
 <li>Pay £19 by card, Apple Pay or Google Pay. You come back to this page and download the files.</li>
 </ol>

@@ -356,7 +356,12 @@ const TERRITORY = (() => {
     }
     /* The same list for a spreadsheet: commas instead of semicolons. */
     const csv = (text) => split(text, ";")[0].map((r) => r.cells.map((c) => (/[,"\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(",")).join("\r\n") + "\r\n";
-    return { codes, pieces, csv, layout, assign, ranges, wanted, check, draw, area, esc, CREDIT };
+    /* A list written from a map that was changed by clicking: one line for each territory, in the given order. */
+    function compose(owner, names, colour, by) {
+        const cell = (c) => (/[,"\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c);
+        return names.map((t) => [t, [...owner].filter((q) => q[1] === t).map((q) => q[0])]).filter((q) => q[1].length).map(([t, ds]) => [ranges(ds, by).replace(/all of /g, ""), t, ...(colour["=" + t] ? [colour["=" + t]] : [])].map(cell).join(", ")).join("\n");
+    }
+    return { codes, pieces, csv, layout, assign, ranges, wanted, check, compose, draw, area, esc, CREDIT };
 })();
 if (typeof module !== "undefined") { module.exports = TERRITORY; }
 if (typeof document !== "undefined") {
@@ -366,8 +371,33 @@ if (typeof document !== "undefined") {
     const item = (text, colour) => { const li = document.createElement("li"); if (colour) { const i = document.createElement("i"); i.style.background = colour; li.append(i); } li.append(text); return li; };
     /* RFC 6068: line breaks in a mail link are %0D%0A. */
     const link = (s) => `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent(("Title of the map:\nPaper size (A4 to A0):\n\n" + s).replace(/\n/g, "\r\n"))}`, ATTACH = "My list is attached (postcode, territory).\n";
-    let timer, want = 0, list = "", seen = ""; // list: the columns that were read, for the form, the email, the clipboard and the file; seen: the text they were read from
-    const clear = () => { $("map").replaceChildren(); $("legend").replaceChildren(); $("notes").replaceChildren(); $("read").textContent = ""; $("copied").textContent = ""; $("order").hidden = true; list = ""; tell(null); };
+    /* Changing the map by clicking. The text box stays the only list: every click writes it again and the map is drawn from it. */
+    let now = null, hand = "", fresh = []; // hand: the territory that a click gives a district to ("" takes it away); fresh: added territories without districts yet
+    function brush(pic) {
+        fresh = fresh.filter((t) => !now.r.names.includes(t)); const names = [...now.r.names, ...fresh]; if (!names.includes(hand) && hand !== null) { hand = names[0]; }
+        $("chips").replaceChildren(...[...names, null].map((t) => {
+            const b = document.createElement("button"), i = document.createElement("i"); b.type = "button"; b.setAttribute("aria-pressed", String(hand === t)); i.style.background = t === null ? "#e6e9ed" : (pic && pic.fill["=" + t]) || "#fff"; b.append(i, t === null ? "No territory" : t);
+            b.addEventListener("click", () => { hand = t; for (const q of $("chips").children) { q.setAttribute("aria-pressed", String(q === b)); } }); return b;
+        }));
+        $("brush").hidden = false;
+    }
+    function give(ds) {
+        const owner = new Map(now.r.owner), names = [...now.r.names, ...fresh], one = ds.length === 1 && hand !== null && owner.get(ds[0]) === hand; // a second click takes the district away again
+        for (const d of ds) { if (hand === null || one) { owner.delete(d); } else { owner.set(d, hand); } }
+        const text = T.compose(owner, names, now.r.colour, now.by), got = text && T.check(text, now.by);
+        if (!text) { $("say").textContent = "The map needs at least one district with a territory."; return; }
+        if (got.why) { $("say").textContent = `The name “${hand}” cannot be used: it looks like a postcode or a heading.`; return; }
+        if (hand !== null && !got.names.includes(hand) && !fresh.includes(hand)) { fresh.push(hand); } // a territory that lost its last district stays on the buttons
+        $("say").textContent = ""; $("example").textContent = ""; $("data").value = text; run();
+    }
+    async function start(a) {
+        const old = $("data").value.trim(); if (!a) { return; }
+        if (now && [...now.r.owner.keys()].some((d) => T.area(d) === a)) { $("say").textContent = `${a} is already on the map.`; return; }
+        if (old && !now) { $("say").textContent = "Please correct or clear the list first."; return; }
+        try { const m = await load(a); if (now) { now.by[a] = m.f.map((f) => f.i).sort((x, y) => x.slice(a.length) - y.slice(a.length)); hand = hand === null ? now.r.names[0] : hand; give(now.by[a].length > 1 ? now.by[a] : now.by[a].slice()); } else { hand = "Territory 1"; fresh = ["Territory 2"]; $("data").value = `${a}, Territory 1`; $("example").textContent = `All of ${a} is in Territory 1. Choose Territory 2 above the map and click the districts that belong to it.`; await run(); hand = "Territory 2"; if (now) { brush(last); } } $("area").value = ""; } catch (e) { $("say").textContent = "The borders could not be loaded. Please try again."; }
+    }
+    let last = null, timer, want = 0, list = "", seen = ""; // list: the columns that were read, for the form, the email, the clipboard and the file; seen: the text they were read from
+    const clear = () => { $("map").replaceChildren(); $("legend").replaceChildren(); $("notes").replaceChildren(); $("read").textContent = ""; $("copied").textContent = ""; $("order").hidden = true; $("brush").hidden = true; now = null; list = ""; tell(null); };
     /* mode: "in" – the list is in the email, "attach" – it is too long for a link, "ask" – we could not read it. */
     function order(mode, href) {
         const form = Boolean(list) && list.length <= 50000; $("ask").hidden = !form; $("mail").hidden = form; $("sent").textContent = ""; // longer lists are attached to an email
@@ -391,10 +421,23 @@ if (typeof document !== "undefined") {
         $("legend").replaceChildren(...r.names.map((t) => { const li = item(`${t} (${own["=" + t].length}) `, pic ? pic.fill["=" + t] : "#e6e9ed"), s = document.createElement("span"); s.textContent = T.ranges(own["=" + t], by); li.append(s); return li; }));
         $("read").textContent = `${r.how}.`;
         $("notes").replaceChildren(...r.notes.slice(0, 100).map((b) => item(b)), ...(r.notes.length > 100 ? [item(`and ${r.notes.length - 100} more`)] : []));
+        now = { r, by }; last = pic; brush(pic);
         list = r.letter; seen = text; const full = link("My list:\n" + list + "\n"), fits = Boolean(list) && full.length < 1900; // long mailto links are cut by some mail programs
         order(fits ? "in" : "attach", fits ? full : link(ATTACH)); tell({ r, by, text });
     }
-    $("data").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 300); });
+    $("area").addEventListener("change", () => start($("area").value));
+    $("more").addEventListener("submit", (e) => {
+        e.preventDefault(); const t = $("name").value.replace(/\s+/g, " ").trim(), low = t.toLowerCase(); if (!t || !now) { return; }
+        const had = [...now.r.names, ...fresh].find((q) => q.toLowerCase() === low); if (!had) { const any = [...now.r.owner.keys()][0], got = T.check(T.compose(new Map([[any, t]]), [t], {}, now.by), now.by); if (got.why || got.names[0] !== t) { $("say").textContent = "Please choose another name: this one looks like a postcode or a heading."; return; } fresh.push(t); }
+        hand = had || t; $("name").value = ""; $("say").textContent = `Now click the districts that belong to ${hand}.`; brush(last);
+    });
+    /* A mouse can also be dragged over several districts; on a touch screen a drag scrolls the page, so there it is one tap for one district. */
+    const spot = (e) => { const p = document.elementFromPoint(e.clientX, e.clientY), t = p && p.getAttribute && p.closest("#map") && p.getAttribute("data-t"); return t ? [p, t.split(":")[0]] : null; }; let over = null;
+    $("map").addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0 && now) { const q = spot(e); if (q) { over = new Map([[q[1], q[0]]]); e.preventDefault(); } } });
+    addEventListener("pointermove", (e) => { if (over && e.buttons & 1) { const q = spot(e); if (q && !over.has(q[1])) { over.set(q[1], q[0]); for (const p of over.values()) { p.style.fillOpacity = 0.4; } } } });
+    addEventListener("pointerup", () => { if (over) { const ds = [...over.keys()]; over = null; if (now) { give(ds); } } });
+    $("map").addEventListener("click", (e) => { if (e.pointerType !== "mouse" && e.isTrusted && now) { const q = spot(e); if (q) { give([q[1]]); } } });
+    $("data").addEventListener("input", () => { fresh = []; $("say").textContent = ""; clearTimeout(timer); timer = setTimeout(run, 300); });
     $("ask").addEventListener("submit", async (e) => {
         e.preventDefault(); const f = e.target, set = f.querySelector("fieldset"), say = (s) => { $("sent").textContent = s; }, email = f.email.value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please enter a valid email address."); f.email.focus(); return; }

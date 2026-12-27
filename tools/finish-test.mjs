@@ -37,5 +37,11 @@ for (const [name, [text, size]] of Object.entries(lists)) {
     }
 }
 const same = (name, a, b) => { const P = F.plan(T.check(lists[name][0], by), ground, { title: "x", size: "A3", ranges: (l) => l.join() }); return P.fill.get(a) !== P.fill.get(b); }; ok("neighbours differ", same("london", "North", "East") && same("london", "City", "North"));
+{ // a map changed by clicking is written as a list, and the list must give the same map
+    let seed = 7; const rnd = (k) => (seed = (seed * 48271) % 2147483647) % k, pool = ["Anna", "Tom, north", 'Van "3"', "Territory 1", "Leeds & Co", "Żółć"]; let same = 0; const runs = 300;
+    for (let i = 0; i < runs; i++) { const own = new Map(), names = pool.slice(0, 1 + rnd(pool.length)), colour = rnd(2) ? { ["=" + names[0]]: "#1557a8" } : {}; for (let k = 0; k < 1 + rnd(3); k++) for (const d of by[areas[rnd(areas.length)]]) if (rnd(4)) own.set(d, names[rnd(names.length)]); if (!own.size) { same++; continue; }
+        const text = T.compose(own, names, colour, by), r = T.check(text, by); if (!r.why && r.owner.size === own.size && [...own].every(([d, t]) => r.owner.get(d) === t) && [...r.owner.values()].every((t) => t !== names[0] || r.colour["=" + t] === colour["=" + t])) same++; else if (bad < 3) console.log(text.slice(0, 300), r.why); }
+    ok("lists written from clicks", same === runs, `${same} of ${runs}`);
+}
 let threw = ""; try { F.plan(T.check(every.slice(0, 1500).map((d, i) => `${d},Group ${letters[i % 26]}${letters[Math.floor(i / 26) % 26]}${letters[Math.floor(i / 676)]} east side`).join("\n"), by), ground, { title: "x", size: "A4", ranges: (l) => l.join() }); } catch (e) { threw = e.message; } ok("too many territories for the paper", threw === "legend", threw);
 console.log(`${n} checks, ${bad} failed`); if (bad) process.exitCode = 1;
