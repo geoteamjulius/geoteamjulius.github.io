@@ -3,7 +3,7 @@
 (() => {
     const $ = (id) => document.getElementById(id), T = TERRITORY, F = FINISH, DAYS = 30, KEEP = "territory-order", PAID = "territory-paid";
     const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, drop = (k) => { try { localStorage.removeItem(k); } catch (e) { /* no storage */ } };
-    const old = (v) => !v || !v.at || Date.now() - v.at > DAYS * 864e5; let paid = get(PAID), now = null, plan = null, turn = 0, extra, timer;
+    const old = (v) => !v || !v.at || Date.now() - v.at > DAYS * 864e5; let paid = get(PAID), now = null, plan = null, turn = 0, extra, timer, back = false;
     if (old(paid)) { paid = null; drop(PAID); } if (old(get(KEEP))) { drop(KEEP); }
     const say = (s) => { $("final-status").textContent = s; };
     function look() {
@@ -12,10 +12,10 @@
     }
     const url = new URL(location.href), id = url.searchParams.get("paid");
     if (id !== null) {
-        if (/^cs_(live|test)_[A-Za-z0-9]{10,}$/.test(id)) { paid = { at: Date.now(), id }; put(PAID, paid); }
+        if (/^cs_(live|test)_[A-Za-z0-9]{10,}$/.test(id)) { paid = { at: Date.now(), id }; put(PAID, paid); back = true; }
         url.searchParams.delete("paid"); history.replaceState(null, "", url.pathname + url.search + "#final");
         const was = get(KEEP); if (was && !$("data").value.trim()) { $("data").value = was.text; $("final-title").value = was.title; $("final-size").value = was.size; $("data").dispatchEvent(new Event("input")); }
-        else if (paid && !$("data").value.trim()) { $("lost").hidden = false; } // another browser, or storage is off
+        else if (paid && !$("data").value.trim()) { $("lost").hidden = false; $("try").scrollIntoView(); } // another browser, or storage is off
     }
     look();
     addEventListener("storage", (e) => { if (e.key === PAID) { const v = get(PAID); if (!old(v)) { paid = v; look(); show(); } } }); // paid in another tab
@@ -37,12 +37,12 @@
     }
     async function show() {
         const id = ++turn; plan = null; $("final").hidden = !now; if (!now) { $("final-map").removeAttribute("src"); return; }
-        say("Drawing the finished map…"); $("get").querySelectorAll("button").forEach((q) => { q.disabled = true; });
+        if (back) { $("final").scrollIntoView(); } say("Drawing the finished map…"); $("get").querySelectorAll("button").forEach((q) => { q.disabled = true; });
         try {
             await new Promise((r) => setTimeout(r, 30)); const P = await make(id); if (id !== turn || !P) { return; }
             const pic = await canvas(F.svg(P, paid ? "" : "PREVIEW"), ...pixels(P, 1600), "image/jpeg"); if (id !== turn) { return; }
             const before = $("final-map").src; $("final-map").src = URL.createObjectURL(pic); $("final-map").alt = `Finished map: ${P.title}, ${P.rows.length} ${P.rows.length === 1 ? "territory" : "territories"}`; if (before.startsWith("blob:")) { URL.revokeObjectURL(before); }
-            plan = P; say(`${$("final-size").value}, ${P.W > P.H ? "landscape" : "portrait"}.${P.hidden ? ` ${P.hidden} district label${P.hidden === 1 ? " does" : "s do"} not fit at this size; a larger one shows more.` : ""}`); $("get").querySelectorAll("button").forEach((q) => { q.disabled = false; });
+            plan = P; if (back) { back = false; $("final").scrollIntoView(); } say(`${$("final-size").value}, ${P.W > P.H ? "landscape" : "portrait"}.${P.hidden ? ` ${P.hidden} district label${P.hidden === 1 ? " does" : "s do"} not fit at this size; a larger one shows more.` : ""}`); $("get").querySelectorAll("button").forEach((q) => { q.disabled = false; });
         } catch (e) { if (id === turn) { say(e.message === "legend" ? "There are too many territories for this paper size. Please choose a larger one." : "The finished map could not be drawn. Please try again, or write to support@geoteam.app."); $("final-map").removeAttribute("src"); } }
     }
     const later = () => { clearTimeout(timer); timer = setTimeout(show, 500); };
