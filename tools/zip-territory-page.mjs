@@ -22,7 +22,7 @@ fs.writeFileSync(path.join(dir, "index.html"), `<!DOCTYPE html>
 <meta property="og:title" content="${title}">
 <meta property="og:image" content="${SITE}${url}zip-code-territory-map-sample.png">
 <link rel="icon" href="/img/logo-96.png">
-<style>${STYLE}#map[hidden]{display:none}#map svg{max-height:75vh}#state,#level{font:inherit;padding:6px 8px;border:1px solid #8b949e;border-radius:6px;background:#fff;max-width:100%}
+<style>${STYLE}#map[hidden]{display:none}#map svg{max-height:75vh}#move{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}#move button{padding:4px 12px}#brush[hidden]~#move{display:none}#state,#level{font:inherit;padding:6px 8px;border:1px solid #8b949e;border-radius:6px;background:#fff;max-width:100%}
 </style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -46,6 +46,7 @@ ${TOP}
 <div id="chips" role="group" aria-label="Territory to give ZIP areas to"></div>
 <form id="more"><label>New territory <input type="text" id="name" maxlength="60" autocomplete="off" placeholder="Midwest"></label><button type="submit">Add</button></form></div>
 <p class="text small" id="say" role="status"></p>
+<div id="move" role="group" aria-label="Move the map"><button type="button" data-go="0.6 0 0">Closer</button><button type="button" data-go="1.6667 0 0">Wider</button><button type="button" data-go="1 -0.3 0" aria-label="Left">←</button><button type="button" data-go="1 0.3 0" aria-label="Right">→</button><button type="button" data-go="1 0 -0.3" aria-label="Up">↑</button><button type="button" data-go="1 0 0.3" aria-label="Down">↓</button></div>
 <div id="map" hidden></div>
 <ul id="legend" tabindex="0" aria-label="Territories and their ZIP areas"></ul>
 <ul class="text" id="notes"></ul>

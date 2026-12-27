@@ -130,6 +130,13 @@ if (typeof document !== "undefined") {
         } }
         s.append(g);
     }
+    /* Buttons over the map: closer, wider and to the four sides. The first step closer goes to where the codes of the list are most crowded. */
+    function move(z, dx, dy) {
+        const s = $("map").firstChild, v = (s?.getAttribute("viewBox") || "").split(" ").map(Number); if (v.length !== 4 || !now) { return; } let cx = v[0] + v[2] * (0.5 + dx), cy = v[1] + v[3] * (0.5 + dy);
+        if (z < 1 && !zoomed) { const p = []; for (const q of now.files ? Object.values(now.files) : [shown]) { const [k, x, y] = now.files ? q.fit : [0.001, 0, 0]; for (const f of q.f) { if (now.r.owner.has(f.i)) { p.push([((f.box[0] + f.box[2]) / 2 - x) / k / 1000, ((f.box[1] + f.box[3]) / 2 - y) / k / 1000]); } } } const mid = (i) => p.map((q) => q[i]).sort((a, b) => a - b)[Math.floor(p.length / 2)]; cx = mid(0); cy = mid(1); }
+        zoomed = z < 1 || zoomed; s.setAttribute("viewBox", [cx - (v[2] * z) / 2, cy - (v[3] * z) / 2, v[2] * z, v[3] * z].map((q) => q.toFixed(3)).join(" ")); codes(shown, now.files);
+    }
+    let zoomed = false, shown = null;
     const color = (t) => colors["=" + t] || "#fff";
     function chips() {
         fresh = fresh.filter((t) => !now.r.names.includes(t)); const names = [...now.r.names, ...fresh]; if (hand !== null && !names.includes(hand)) { hand = names[0]; } paint();
@@ -143,7 +150,7 @@ if (typeof document !== "undefined") {
         try { m = await ready(); if (five()) { some = await data5(text); } } catch (e) { if (id === want) { clear(); $("result").textContent = e.message === "many" ? "A map with 5-digit ZIP codes can hold up to 16 states. Please choose 3 digits, or shorten the list." : "The borders could not be loaded. Please try again."; } return; } if (id !== want) { return; }
         by = some ? T.load5(some, by3) : by3; if (some && !by.all.length) { clear(); $("result").textContent = "We found no US ZIP codes in the list."; return; }
         const r = T.check(text, by); if (r.why) { clear(); $("result").textContent = r.why; $("notes").replaceChildren(...r.bad.slice(0, 50).map((b) => item(b))); return; }
-        now = { r, by, text, files: some }; board(m, some); chips(); $("map").hidden = false; $("brush").hidden = false; if (!keep || !some || !$("map").firstChild.hasAttribute("viewBox")) { frame(m, some); } keep = false; codes(m, some); for (const [z, p] of shapes) { p.setAttribute("fill", r.owner.has(z) ? color(r.owner.get(z)) : "#e6e9ed"); p.style.fillOpacity = ""; }
+        now = { r, by, text, files: some }; board(m, some); chips(); $("map").hidden = false; $("brush").hidden = false; if (!keep || !(some || zoomed) || !$("map").firstChild.hasAttribute("viewBox")) { frame(m, some); zoomed = false; } keep = false; shown = m; codes(m, some); for (const [z, p] of shapes) { p.setAttribute("fill", r.owner.has(z) ? color(r.owner.get(z)) : "#e6e9ed"); p.style.fillOpacity = ""; }
         const n = r.owner.size; $("result").textContent = `${n.toLocaleString("en-US")} ZIP ${some ? "code" : "area"}${n === 1 ? "" : "s"} in ${r.names.length} territor${r.names.length === 1 ? "y" : "ies"}.`; for (const t of r.names) { r.colour["=" + t] ||= color(t); } // the finished map gets the same colors
         $("legend").replaceChildren(...r.names.map((t) => { const l = [...r.owner].filter((q) => q[1] === t).map((q) => q[0]), li = item(`${t} (${l.length}) `, color(t)), s = document.createElement("span"); s.textContent = T.ranges(l, by); li.append(s); return li; }));
         $("notes").replaceChildren(...r.notes.slice(0, 60).map((b) => item(b)), ...(r.notes.length > 60 ? [item(`and ${r.notes.length - 60} more`)] : [])); tell(now);
@@ -162,6 +169,7 @@ if (typeof document !== "undefined") {
         if ($("data").value.trim()) { $("say").textContent = "Please correct or clear the list first."; return; }
         hand = "Territory 2"; fresh = ["Territory 2"]; $("data").value = `${s === "ALL" ? `"${T.ranges(zs, by)}"` : s}, Territory 1`; $("example").textContent = "Everything is in Territory 1 now. Territory 2 is chosen above the map: click the areas that belong to it."; await run(); hand = "Territory 2"; if (now) { chips(); }
     }
+    for (const b of $("move").querySelectorAll("button")) { b.addEventListener("click", () => move(...b.dataset.go.split(" ").map(Number))); }
     $("state").addEventListener("change", () => start($("state").value));
     $("level").addEventListener("change", () => { $("say").textContent = ""; fresh = []; run(); });
     $("more").addEventListener("submit", (e) => { e.preventDefault(); const t = $("name").value.replace(/\s+/g, " ").trim(); if (!t || !now) { return; } const had = [...now.r.names, ...fresh].find((q) => q.toLowerCase() === t.toLowerCase()); if (!had) { fresh.push(t); } hand = had || t; $("name").value = ""; $("say").textContent = `Now click the areas that belong to ${hand}.`; chips(); });
