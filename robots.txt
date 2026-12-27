@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://geoteam.app/sitemap.xml
 Sitemap: https://geoteam.app/old-record-reader/sitemap.xml
+Sitemap: https://geoteam.app/sitemap-images.xml
