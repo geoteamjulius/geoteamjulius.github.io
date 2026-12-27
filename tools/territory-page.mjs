@@ -1,7 +1,7 @@
 // node tools/territory-page.mjs  – writes /postcode-territory-map/index.html (files at once for £19, D-201, or made by us for £49, D-102). Style and header come from /uk-postcode-map/. The sample files are made by teritorijos.py in the private repository.
-import fs from "node:fs"; import path from "node:path";
+import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; // versions: a new page never runs an old script from the cache
 const root = path.resolve(import.meta.dirname, ".."), dir = path.join(root, "postcode-territory-map"), SITE = "https://geoteam.app", url = "/postcode-territory-map/";
-const main = fs.readFileSync(path.join(root, "uk-postcode-map/index.html"), "utf8"), STYLE = /<style>([\s\S]+?)<\/style>/.exec(main)[1].split("\n#map{")[0], TOP = /<header[\s\S]+?<\/header>/.exec(main)[0], kb = (f) => Math.round(fs.statSync(path.join(dir, f)).size / 1024);
+const main = fs.readFileSync(path.join(root, "uk-postcode-map/index.html"), "utf8"), STYLE = /<style>([\s\S]+?)<\/style>/.exec(main)[1].split("\n#map{")[0], TOP = /<header[\s\S]+?<\/header>/.exec(main)[0], ver = (f) => crypto.createHash("sha1").update(fs.readFileSync(path.join(dir, f), "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8), kb = (f) => Math.round(fs.statSync(path.join(dir, f)).size / 1024);
 const mail = `mailto:support@geoteam.app?subject=${encodeURIComponent("Territory map")}&body=${encodeURIComponent("Title of the map:\r\nPaper size (A4 to A0):\r\n\r\nMy list is attached (postcode, territory).\r\n")}`;
 const AREAS = fs.readdirSync(path.join(root, "uk-postcode-map/d")).map((f) => f.slice(0, -5)).sort().join(" ") + " BT";
 const title = "UK postcode mapping: your territories from a list, £19", desc = "Paste a list of postcodes and territories and see your sales, franchise or delivery areas on one map. The finished map as PDF, SVG and PNG costs £19, and you download it at once.", PAY = "https://buy.stripe.com/6oUfZhgfmaL53UkbUR6wE04";
@@ -97,10 +97,8 @@ ${TOP}
 <p class="text">If you buy the files here, your list is not sent to us or to Stripe. Your browser keeps it for 30 days, so that the map is still here after you have paid; clear the data of this site to remove it sooner. If the files do not open or are lost, write to us with your receipt and your list. If you send us a list for the £49 service, send only postcodes and territory names, not lists of customers. We use it to make your map and to answer you, and delete it 90 days after the last message about it. Invoices are kept as long as the law requires. The map is made and emails are answered with the help of AI (Claude by Anthropic), and our mailbox is at Google, so both companies process what you send. If you use the form on this page, <a href="https://web3forms.com/privacy">Web3Forms</a>, a service run from India on Amazon Web Services, delivers it to our mailbox. It may record your IP address, browser and the time of sending, may pass your IP and email address to spam-filter providers, and deletes its copy after three years by default, or earlier if you ask us. If you pay by card, Stripe takes the payment and we do not see your full card number. To see or delete your data, write to <a href="mailto:support@geoteam.app">support@geoteam.app</a>.</p>
 <p class="small">Contains OS data © Crown copyright and database right 2026, Royal Mail data © Royal Mail copyright and database right 2026, National Statistics data © Crown copyright and database right 2026. Used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
 <p class="small"><a href="/">Our products</a></p>
-<script src="/3-digit-zip-code-map/map.js"></script>
-<script src="preview.js"></script>
-<script src="finish.js"></script>
-<script src="order.js"></script>
+<script src="/3-digit-zip-code-map/map.js?v=${ver("../3-digit-zip-code-map/map.js")}"></script>
+${["preview.js", "finish.js", "order.js"].map((f) => `<script src="${f}?v=${ver(f)}"></script>`).join("\n")}
 </body>
 </html>
 `);

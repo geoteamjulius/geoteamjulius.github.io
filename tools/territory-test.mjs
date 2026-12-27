@@ -1,5 +1,5 @@
 // node tools/territory-test.mjs [output folder] – the request form of /postcode-territory-map/ in headless Chrome. Nothing is sent: fetch to Web3Forms is replaced.
-import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import http from "node:http";
+import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import http from "node:http"; import crypto from "node:crypto";
 const root = path.resolve(import.meta.dirname, ".."), out = process.argv[2] || os.tmpdir(), prof = fs.mkdtempSync(path.join(os.tmpdir(), "tt-")), port = 9300 + Math.floor(Math.random() * 600);
 const type = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json" };
 const srv = http.createServer((q, s) => { let p = path.join(root, decodeURIComponent(new URL(q.url, "http://x").pathname)); if (p.endsWith(path.sep)) p += "index.html"; if (!p.startsWith(root) || !fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { "content-type": type[path.extname(p)] || "text/plain" }); s.end(fs.readFileSync(p)); }).listen(0, "127.0.0.1");
@@ -62,5 +62,6 @@ try {
     await open("?area=XX"); ok("unknown area", await run("await nap(500); return $('data').value"), "");
     await run("window.put = async (t) => { $('data').value = t; $('data').dispatchEvent(new Event('input')); await nap(3000); }");
     await size(1280, 900); await run("await put('LS1,Anna\\nBD1,Tom'); $('map').scrollIntoView()"); await shot("territory-wide.png"); await run("scrollTo(0,0)"); await shot("territory-top.png");
+    const html = fs.readFileSync(path.join(root, "postcode-territory-map/index.html"), "utf8"); ok("script versions are fresh (run territory-page.mjs)", [...html.matchAll(/src="([^"]+\.js)\?v=([0-9a-f]{8})"/g)].map((m) => crypto.createHash("sha1").update(fs.readFileSync(path.join(root, m[1].startsWith("/") ? m[1] : "postcode-territory-map/" + m[1]), "utf8").replace(/\r/g, "")).digest("hex").slice(0, 8) === m[2]), [true, true, true, true]);
     ok("console errors", errs, []); console.log(`${n} checks, ${bad} failed`); if (bad) process.exitCode = 1;
 } finally { ws?.close(); ch.kill(); srv.close(); await sleep(800); try { fs.rmSync(prof, { recursive: true, force: true }); } catch { /* Chrome still closing */ } }
