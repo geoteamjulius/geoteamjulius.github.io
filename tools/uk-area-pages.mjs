@@ -1,4 +1,4 @@
-// node tools/uk-area-pages.mjs [--pictures=WORK_DIR] [--only=TN,GU --out=DIR]  – writes /uk-postcode-map/<area>/ for each of the 120 areas with districts: page, SVG, PNG and PDF. Run after tools/uk-pages.mjs (style, header and list of areas are read from its page). PNG and PDF are drawn only with --pictures (WORK_DIR from tools/uk-towns.py); --only draws them for a look and stops.
+// node tools/uk-area-pages.mjs [--pictures=WORK_DIR] [--only=TN,GU --out=DIR]  – writes /uk-postcode-map/<area>/ for each of the 120 areas with districts: page, SVG, PNG and PDF. Run after tools/uk-councils.py and tools/uk-pages.mjs (style, header and list of areas are read from its page). PNG and PDF are drawn only with --pictures (WORK_DIR from tools/uk-towns.py); --only draws them for a look and stops.
 import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { createRequire } from "node:module"; import { painter } from "./uk-pictures.mjs";
 const root = path.resolve(import.meta.dirname, ".."), UK = path.join(root, "uk-postcode-map"), req = createRequire(import.meta.url), read = (f) => fs.readFileSync(f, "utf8");
 const Z = req("../3-digit-zip-code-map/map.js"), { CREDIT } = req("../uk-postcode-map/uk.js"), esc = Z.esc, SITE = "https://geoteam.app", num = (n) => n.toLocaleString("en-GB"), arg = (k) => process.argv.find((x) => x.startsWith(`--${k}=`))?.split("=").slice(1).join("=");
@@ -39,11 +39,17 @@ async function pictures(list) {
 const draw = arg("pictures") && painter(Object.fromEntries(one.map((t) => [t.a, t.m])), arg("pictures"), Z, CREDIT), only = arg("only")?.split(","), todo = only ? one.filter((t) => only.includes(t.a)) : one;
 if (draw) await Promise.all([0, 1, 2].map((k) => pictures(todo.filter((_, i) => i % 3 === k)))); if (only) process.exit();
 
+const COUNCILS = JSON.parse(read(path.join(root, "tools/uk-councils.json")));
+function councils(a) { // shares of 1% and more; the rest is a few postcodes across a border
+    const l = COUNCILS[a].filter((c) => c[1] >= 1), all = COUNCILS[a].length === 1; if (l.length === 1) return `${all ? "All" : "Almost all"} of it is in the council area of ${esc(l[0][0])}.`;
+    const top = l.slice(0, 4).filter((c, i) => !i || c[1] >= 3), names = and(top.map(([n, p]) => `${esc(n)} (${Math.round(p)}%)`));
+    return `It reaches into ${l.length} council areas${top.length === l.length ? `: ${names}` : `; the largest ${top.length > 1 ? "shares of its postcodes are" : "share of its postcodes is"} in ${names}`}.`;
+}
 const link = (a) => `<a href="/uk-postcode-map/${a.toLowerCase()}/">${a} ${esc(byArea[a].town)}</a>`, and = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} and ${l.at(-1)}`);
 function page({ a, town, m, dir, file }) {
     const url = `/uk-postcode-map/${a.toLowerCase()}/`, n = m.f.length, live = m.f.reduce((s, r) => s + r.k, 0), top = [...m.f].sort((x, y) => y.k - x.k)[0], first = m.f[0].i, last = m.f.at(-1).i, next = near(a).filter((b) => byArea[b]), places = (r) => r.n.slice(r.i.length + 1);
     const png = fs.readFileSync(path.join(dir, file + ".png")), pic = [png.readUInt32BE(16), png.readUInt32BE(20)], kb = (e) => Math.max(1, Math.round(fs.statSync(path.join(dir, file + e)).size / 1024)), one1 = n === 1, range = one1 ? first : `${first} to ${last}`;
-    const title = `${a} postcode map: ${town} ${one1 ? "district" : "districts"} ${range}, free PDF`, desc = `Free ${a} postcode map (${town}) with ${one1 ? "its one district" : `all ${n} districts, ${range},`} and the places in ${one1 ? "it" : "each"}. Print the PDF, download SVG or PNG, or colour the map from your own list.`;
+    const title = `${a} postcode map: ${town} ${one1 ? "district" : "districts"} ${range}, free PDF`, desc = `Free ${a} postcode map (${town}) with ${one1 ? "its one district" : `all ${n} districts, ${range},`} and the places and council of ${one1 ? "it" : "each"}. Print the PDF, download SVG or PNG, or colour the map from your own list.`;
     const FILES = [[".pdf", "PDF, A4", "application/pdf"], [".svg", "SVG, editable", "image/svg+xml"], [".png", "PNG", "image/png"]];
     const ld = { "@context": "https://schema.org", "@graph": [
         { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "UK postcode map", item: `${SITE}/uk-postcode-map/` }, { "@type": "ListItem", position: 2, name: `${a} ${town}`, item: SITE + url }] },
@@ -66,7 +72,7 @@ function page({ a, town, m, dir, file }) {
 <body>
 ${TOP}
 <h1>${a} postcode map: ${esc(town)}</h1>
-<p class="text">${one1 ? `The ${a} postcode area (${esc(town)}) has one district, ${first}` : `The ${a} postcode area (${esc(town)}) has ${n} districts, from ${first} to ${last}`}, with ${num(live)} postcodes in use.${one1 ? "" : ` The one with the most postcodes is ${top.i}.`}</p>
+<p class="text">${one1 ? `The ${a} postcode area (${esc(town)}) has one district, ${first}` : `The ${a} postcode area (${esc(town)}) has ${n} districts, from ${first} to ${last}`}, with ${num(live)} postcodes in use.${one1 ? "" : ` The one with the most postcodes is ${top.i}.`} ${councils(a)}</p>
 <div id="tools" hidden>
 <label for="view">Show ${SELECT.replace(`value="${a}"`, `value="${a}" selected`)}</label>
 <label><input type="checkbox" id="labels" checked> Postcode letters</label>
@@ -81,11 +87,11 @@ ${FILES.map(([e, t], i) => `<li><a${i ? "" : ' class="main"'} href="${file}${e}"
 <p class="text">The PDF and the PNG show the towns and the neighbouring areas; the SVG has only the districts, ready to colour. Free for any use, also commercial. The data licence asks for one thing: keep the line with the sources (“Contains OS data ©…”) with the map or in your credits. In the SVG every district is a separate shape with an id such as <code>postcode-${top.i}</code>.</p>
 <p class="text">Need several areas on one map, split between your sales reps or franchises? <a href="/postcode-territory-map/#try">Paste your list and see it as a map</a>. The finished map for print costs £49.</p>
 <h2 id="count">${n} postcode district${one1 ? "" : "s"}: ${a} ${esc(town)}</h2>
-<p class="text">Up to three places per district, from OS Open Names: towns first, then the places with the largest area and the most postcodes. It is not a full list.</p>
-<div class="tall" tabindex="0" role="region" aria-label="List of postcodes"><table id="listing">
+<p class="text">Up to three places per district, from OS Open Names: towns first, then the places with the largest area and the most postcodes. It is not a full list. The council is where the postcodes of the district are (council areas of October 2026); a second one is named when it holds at least 5% of them.</p>
+<div class="tall" tabindex="0" role="region" aria-label="List of postcodes"><table id="listing" class="boroughs">
 <thead><tr><th scope="col" id="first">District</th><th scope="col" id="second">Places</th><th scope="col">Borough or council</th><th scope="col">Postcodes in use</th><th scope="col">Your total</th></tr></thead>
 <tbody id="list">
-${m.f.map((r) => `<tr><td>${r.i}</td><td>${esc(places(r))}</td><td></td><td>${num(r.k)}</td><td></td></tr>`).join("\n")}
+${m.f.map((r) => `<tr><td>${r.i}</td><td>${esc(places(r))}</td><td>${esc(m.b[r.i].join(", "))}</td><td>${num(r.k)}</td><td></td></tr>`).join("\n")}
 </tbody>
 </table></div>
 <section id="color" hidden>
