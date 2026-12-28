@@ -56,7 +56,7 @@ ${TOP}
 <img id="final-map" alt="">
 <p class="text small" id="final-status" role="status"></p>
 <div id="buy"><ul class="files"><li><a class="main" id="pay" href="${PAY}" target="_blank" rel="noopener">Buy and download, $19</a></li></ul>
-<p class="text small">You get this map without the word PREVIEW, as PDF, SVG and PNG, with a page that lists the ZIP areas of each territory. One payment, tax included, no account and no subscription. For 12 months you can change the list, the title or the size in this browser and download again. The payment page is run by Stripe and shows the name Old Record Reader, which is our other product. After paying you come back here to the files, so please use this same browser. See <a href="#terms">Terms</a>.</p></div>
+<p class="text small">You get this map without the word PREVIEW, as PDF, SVG and PNG, with a page that lists the ZIP areas of each territory. One payment, tax included, no account and no subscription. For 12 months you can change the list, the title or the size in this browser and download again. The payment page is run by Stripe and shows the name Geoteam. After paying you come back here to the files, so please use this same browser. See <a href="#terms">Terms</a>.</p></div>
 <div id="get" hidden><button type="button" data-file="pdf">Download PDF</button><button type="button" data-file="svg">Download SVG</button><button type="button" data-file="png">Download PNG</button></div>
 </section>
 <noscript><p class="text">The map needs JavaScript.</p></noscript>
