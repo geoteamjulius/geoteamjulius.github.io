@@ -8,6 +8,7 @@ const SAVE = "lab-orbita-save"; let run, menu = [];
 const bank = (() => { try { const b = JSON.parse(localStorage[SAVE]); if (b.cr >= 0 && b.n >= 0 && b.sc >= 0) return b; } catch {} return { cr: 0, n: 0, sc: 0 }; })();
 const keep = () => { try { localStorage[SAVE] = JSON.stringify(bank); } catch {} };
 const cost = (n) => 5 + 10 * n;
+const PORTAL = /[?&]portal\b/.test(location.search), KEYS = matchMedia("(hover: hover) and (pointer: fine)").matches, back = document.querySelector("a"); // ?portal: no ad entry and no link out
 function secure(free) { // stores the last safe zone reached in this run
   if (run.n <= bank.n) return false; if (!free) { if (bank.cr < cost(run.n)) { beep(140, 0.15, "sawtooth"); return false; } bank.cr -= cost(run.n); }
   bank.n = run.n; bank.sc = run.sc; keep(); [0, 1, 2].forEach((i) => setTimeout(() => beep(520 * 1.25 ** i, 0.12, "triangle"), i * 80)); return true;
@@ -16,7 +17,7 @@ const resume = () => reset(bank.n, bank.sc), onSave = () => me.on?.safe && run.n
 const FAST = [[2, 248, "#3a5a98"], [3, 318, "#9d4edd"]], boost = () => (P.y > 628 && P.y < 690 ? FAST.find((b) => P.x > b[1] && P.x < b[1] + 64)?.[0] : 0) || 1; // these buttons shoot at once, 2 or 3 times faster
 function endMenu() {
   menu = []; const n = run.n, old = bank.n;
-  if (n > old) { menu.push([`Save zone ${n + 1} and continue`, bank.cr >= cost(n) ? `for ◆ ${cost(n)}` : `◆ ${cost(n)} needed, you have ◆ ${bank.cr}`, () => secure(false) && resume(), bank.cr >= cost(n)], [`Save zone ${n + 1} and continue`, "watch an ad (test version: no ad)", () => secure(true) && resume(), true]); }
+  if (n > old) { menu.push([`Save zone ${n + 1} and continue`, bank.cr >= cost(n) ? `for ◆ ${cost(n)}` : `◆ ${cost(n)} needed, you have ◆ ${bank.cr}`, () => secure(false) && resume(), bank.cr >= cost(n)], [`Save zone ${n + 1} and continue`, "watch an ad (test version: no ad)", () => secure(true) && resume(), true]); if (PORTAL) menu.pop(); }
   if (old) menu.push([`Continue from zone ${old + 1}`, "your saved zone", resume, true]);
   if (menu.length) menu.push(["New run", "from the first planet", () => reset(), true]);
 }
@@ -51,7 +52,7 @@ function add() {
   if (ob) l.t += 2.5; const y = l.y - (mid ? rnd(260, 290) : rnd(185, 230));
   pl.push({ lv, safe, ob, ox: (l.x0 + x) / 2, oy: (l.y - l.o + y + r + 30) / 2, x, x0: x, y, r, o, c: safe ? "#06d6a0" : COL[lv % 7], t: Math.max(4, 9 - lv * 0.1), mv, ph: rnd(0, 6) });
 }
-function reset(n = 0, sc = 0) { made = n * STEP; run = { n, sc }; const z0 = zone(made); banner = { t: n ? 2.6 : 0, z: z0, n }; game.bg = BGS[z0]; pl = [{ lv: made - 1, safe: true, x: 200, x0: 200, y: 540, r: 36, o: 74, c: n ? "#06d6a0" : "#8ecae6", t: 99, mv: 0, ph: 0 }]; for (let i = 0; i < 5; i++) add(); me = { on: pl[0], a: 2, d: 1, x: 0, y: 0, vx: 0, vy: 0, trail: [], fly: 0 }; cam = 0; score = sc; combo = 0; over = false; stars = Array.from({ length: 50 }, () => [rnd(-100, 500), rnd(0, 700), rnd(0.5, 1.8)]); }
+function reset(n = 0, sc = 0) { made = n * STEP; run = { n, sc, top: made - 1 }; const z0 = zone(made); banner = { t: n ? 2.6 : 0, z: z0, n }; game.bg = BGS[z0]; pl = [{ lv: made - 1, safe: true, x: 200, x0: 200, y: 540, r: 36, o: 74, c: n ? "#06d6a0" : "#8ecae6", t: 99, mv: 0, ph: 0 }]; for (let i = 0; i < 5; i++) add(); me = { on: pl[0], a: 2, d: 1, x: 0, y: 0, vx: 0, vy: 0, trail: [], fly: 0 }; cam = 0; score = sc; combo = 0; over = false; stars = Array.from({ length: 50 }, () => [rnd(-100, 500), rnd(0, 700), rnd(0.5, 1.8)]); }
 const game = {
   bg: "#0b132b",
   press() {
@@ -69,9 +70,9 @@ const game = {
       me.x += me.vx * h; me.y += me.vy * h; me.fly += h; if (crash()) return;
       for (const p of pl) {
         if (p === me.from) continue; const dx = me.x - p.x, dy = me.y - p.y, d = Math.hypot(dx, dy); if (d > p.o) continue;
-        const sp = Math.hypot(me.vx, me.vy), miss = Math.abs(dx * me.vy - dy * me.vx) / sp, skip = pl.indexOf(p) - pl.indexOf(me.src), neat = skip > 0 && miss > p.r * 0.95;
+        const sp = Math.hypot(me.vx, me.vy), miss = Math.abs(dx * me.vy - dy * me.vx) / sp, skip = p.lv - run.top, neat = skip > 0 && miss > p.r * 0.95;
         me.a = Math.atan2(dy, dx); me.d = dx * me.vy - dy * me.vx > 0 ? 1 : -1; me.on = p; combo = neat ? combo + 1 : 0;
-        if (skip > 0) { const pts = skip * (1 + Math.min(combo, 5)) + (me.b ? 1 : 0); score += pts; say(p.x, p.y - p.o - 8, (me.b ? "Bounce! +" : neat ? "Clean! +" : "+") + pts, neat || me.b ? "#ffd166" : "#fff"); while (pl.indexOf(p) > 1) pl.shift(); while (pl.length < 7) add(); bank.cr += neat ? 2 : 1; keep(); const n = Math.floor((p.lv + 1) / STEP), z = zone(p.lv + 1); if (n > run.n) { run = { n, sc: score }; banner = { t: 2.6, z, n }; game.bg = BGS[z]; } }
+        if (skip > 0) { run.top = p.lv; const pts = skip * (1 + Math.min(combo, 5)) + (me.b ? 1 : 0); score += pts; say(p.x, p.y - p.o - 8, (me.b ? "Bounce! +" : neat ? "Clean! +" : "+") + pts, neat || me.b ? "#ffd166" : "#fff"); while (pl.indexOf(p) > 1) pl.shift(); while (pl.length < 7) add(); bank.cr += neat ? 2 : 1; keep(); const n = Math.floor((p.lv + 1) / STEP), z = zone(p.lv + 1); if (n > run.n) { run = { n, sc: score, top: p.lv }; banner = { t: 2.6, z, n }; game.bg = BGS[z]; } }
         burst(me.x, me.y, p.c, neat ? 18 : 8); beep(330 * 1.1 ** Math.min(combo * 2 + 1, 12), 0.12, "triangle"); break;
       }
       if (!me.on && (me.x < -30 || me.x > 430 || me.y - cam < -160 || me.y - cam > 740 || me.fly > 6)) return die();
@@ -80,6 +81,7 @@ const game = {
     const want = (me.on ? me.on.y : cam + 520) - 520; cam += (want - cam) * Math.min(1, dt * 5);
   },
   draw() {
+    back.hidden = PORTAL || (!over && (score > 0 || run.n > 0)); // the link would cover the save button on small phones
     for (const s of stars) circle(s[0], (((s[1] - cam * 0.2 * s[2]) % 700) + 700) % 700, s[2], "#ffffff55");
     g.save(); g.translate(0, -cam);
     for (const p of pl) {
@@ -94,12 +96,18 @@ const game = {
     me.trail.forEach((q, i) => { g.globalAlpha = i / 20; circle(q[0], q[1], (6 * i) / 16, "#fff"); }); g.globalAlpha = 1; if (!over) circle(me.x, me.y, 8, "#fff"); drawFx(); g.restore();
     label(score, 200, 50, 48); label("Best " + best("orbita", score), 200, 86, 14, "#fff9");
     if (banner.t > 0 && !over) { g.globalAlpha = Math.min(1, banner.t); label("Zone " + (banner.n + 1), 200, 140, 30, "#ffd166"); label(ZONES[banner.z][1], 200, 172, 17); g.globalAlpha = 1; }
-    if (!score && !over) label("Tap when the dot is heading for the next planet", 200, 612, 16, "#fffc"); if (over) return card(); label("◆ " + bank.cr, 24, 30, 18, "#4cc9f0", "left");
+    if (!score && !over) label("Tap when the dot is heading for the next planet", 200, 612, 16, "#fffc"); if (!score && !over && KEYS) label("Space = shoot, 2 or 3 = faster", 130, 660, 14, "#fff9"); if (over) return card(); label("◆ " + bank.cr, 24, 30, 18, "#4cc9f0", "left");
     for (const [k, x, c] of FAST) { g.globalAlpha = me.on ? 0.95 : 0.35; g.fillStyle = c; g.beginPath(); g.roundRect(x, 628, 64, 62, 14); g.fill(); label("×" + k, x + 32, 650, 24); label("speed", x + 32, 674, 12, "#fffc"); g.globalAlpha = 1; }
     if (me.on?.safe && run.n > bank.n) { const can = bank.cr >= cost(run.n); g.globalAlpha = can ? 1 : 0.6; g.fillStyle = can ? "#1b6b52" : "#1d3557"; g.beginPath(); g.roundRect(22, 628, 216, 62, 14); g.fill(); label("Save this zone", 130, 648, 18); label("◆ " + cost(run.n), 130, 672, 15, "#ffd166"); g.globalAlpha = 1; }
     else if (me.on?.safe && run.n && run.n === bank.n) label("Zone saved – no rush here", 130, 660, 15, "#fffc");
   },
 };
 function die() { over = true; endT = 0; me.on = null; shake = 12; burst(me.x, me.y, "#fff", 30, 260); beep(120, 0.4, "sawtooth"); best("orbita", score); keep(); endMenu(); }
+addEventListener("keydown", (e) => { // Space shoots, 2 and 3 are the fast shots, S saves the zone; in the menu 1-4 pick a line
+  const d = +e.key, sp = e.key === " "; if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; let x = 200, y = 350;
+  if (over && menu.length) { const i = sp ? (run.n > bank.n ? -1 : 0) : d - 1; if (sp) e.preventDefault(); if (!menu[i]) return; y = spot(i) + 37; } // Space never spends credits or drops an unsaved zone
+  else if (sp) e.preventDefault(); else if (!over && (d === 2 || d === 3)) { x = FAST[d - 2][1] + 32; y = 659; } else if (!over && e.code === "KeyS" && me.on?.safe && run.n > bank.n) { x = 130; y = 659; } else return;
+  P.x = x; P.y = y; sound(); game.press();
+});
 reset(); if (bank.n) { over = true; endT = 0; run.title = "Planet Skipper"; endMenu(); }
 requestAnimationFrame(frame);

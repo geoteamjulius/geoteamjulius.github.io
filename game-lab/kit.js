@@ -7,8 +7,9 @@ function fit() {
   cv.width = w * d; cv.height = h * d; S = Math.min(w / W, h / H) * d; OX = (w * d - W * S) / 2; OY = (h * d - H * S) / 2;
 }
 addEventListener("resize", fit); fit();
+const sound = () => { actx ||= new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); };
 const pos = (e) => { const d = cv.width / innerWidth; P.x = (e.clientX * d - OX) / S; P.y = (e.clientY * d - OY) / S; };
-cv.addEventListener("pointerdown", (e) => { pos(e); P.down = true; P.sx = P.x; P.sy = P.y; actx ||= new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); game.press?.(); });
+cv.addEventListener("pointerdown", (e) => { pos(e); P.down = true; P.sx = P.x; P.sy = P.y; sound(); game.press?.(); });
 addEventListener("pointermove", pos);
 addEventListener("pointerup", (e) => { if (!P.down) return; pos(e); P.down = false; game.release?.(); });
 addEventListener("pointercancel", () => (P.down = false));
